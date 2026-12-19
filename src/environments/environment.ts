@@ -4,8 +4,9 @@
 
 export const environment = {
   production: false,
-  // apiUrl: 'http://localhost:3000/admin/',
-  apiUrl: 'http://10.0.12.122:3100/admin/',
+  // Local mock API, see mock-server/. Swap these two lines for the real one.
+  apiUrl: 'http://localhost:3000/admin/',
+  // apiUrl: 'http://10.0.12.122:3100/admin/',
   assetsUrl: '',
   // assetsUrl: 'http://10.0.12.29:2012/',
   versionCheckURL: '/version.json',
