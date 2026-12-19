@@ -1,0 +1,136 @@
+.form-class {
+  width: 100%;
+  padding-top: 24px;
+}
+.FormFieldHalfWidth {
+  width: 49%;
+  margin-left: 5px;
+}
+.start-date-width {
+  width: 45%;
+  margin-right: 34px;
+}
+.end-date-width {
+  width: 48%;
+}
+.start-time-width {
+  width: 45%;
+  margin-right: 34px;
+  margin-top: 10px;
+}
+.end-time-width {
+  width: 48%;
+  margin-top: 10px;
+}
+.countWidth {
+  width: 35%;
+  margin-right: 25px;
+}
+.countRecWidth {
+  width: 35%;
+  margin-right: 25px;
+}
+.max-count-width {
+  width: 25%;
+  margin-left: 29px;
+}
+.recurrence-form {
+  width: 25%;
+}
+.formFieldRadioBtn {
+  margin: 5px;
+}
+.formFieldRadioGrp {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.dialog-header {
+  background-color: var(--color5);
+  margin-bottom: 0px;
+  padding: 5px 20px;
+
+  & .title-text {
+    font-size: 14px;
+    color: var(--color22);
+    font-weight: 400;
+    margin-left: 10px;
+  }
+  & .title-text .titleHead {
+    margin-left: 10px;
+  }
+}
+.bottom-stepper-align {
+  background: var(--color5);
+  padding: 5px;
+  & button {
+    color: var(--color1);
+    background-color: var(--primary-color);
+    font-size: 14px;
+    font-weight: 400;
+    margin-right: 15px;
+  }
+}
+.icon-text-details {
+  display: flex;
+  margin: 0px 20px;
+  & .mat-icon {
+    font-size: 20px;
+    margin-right: 5px;
+    color: var(--color25);
+  }
+  .icon-text-intervals {
+    font-size: 14px;
+    font-weight: 400;
+  }
+}
+.student-repeats-details {
+  color: var(--color24);
+  font-size: 16px;
+  font-weight: 400;
+  margin-top: 15px;
+  padding: 15px 0px;
+  border-top: 1px solid var(--color13);
+}
+.repeats-end-details {
+  color: var(--color24);
+  font-size: 16px;
+  font-weight: 400;
+}
+.student-reccuring-ends {
+  color: var(--color2);
+  opacity: 0.4;
+  font-size: 16px;
+  font-weight: 400;
+}
+.hidden {
+  display: none;
+}
+.rec-toggle-batchDetails {
+  width: 98%;
+  border: 1px solid var(--color13);
+  padding: 20px;
+  border-radius: 6px;
+  -webkit-border-radius: 6px;
+  -moz-border-radius: 6px;
+  -ms-border-radius: 6px;
+  -o-border-radius: 6px;
+  & .rec-toggle-batch {
+    display: flex;
+    justify-content: space-between;
+    & .recc-batch {
+      color: var(--color7);
+      font-size: 16px;
+      font-weight: 500;
+    }
+  }
+}
+.custom-detail {
+  margin: 10px 0 0 0 !important;
+  align-items: flex-start;
+  .mat-icon {
+    margin-top: 3px;
+    min-width: 3.5%;
+    color: var(--color12);
+  }
+}

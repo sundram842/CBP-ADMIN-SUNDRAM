@@ -1,0 +1,130 @@
+
+    <ng-container *ngIf="data?.action===batchCancel.BATCH_CANCELLATION">
+        <h2 mat-dialog-title>
+            {{'CANCEL.CANCELLING_BATCH'|translate}} 
+        </h2>
+        <mat-dialog-content >
+            <p>{{'CANCEL.CANCEL_TEXT'|translate}}</p>
+        </mat-dialog-content>
+        <mat-dialog-actions align="end">
+            <button mat-raised-button  color='primary' (click)="dialogClose()" class="noBtn">{{'CANCEL.CANCEL_NO'|translate}}</button>
+            <button  mat-button  color='primary' (click)="dialogOpen()" class="yesBtn">{{'CANCEL.CANCEL_YES'|translate}}</button>
+        </mat-dialog-actions>
+    </ng-container>
+    <ng-container *ngIf="data?.action===batchCancel.UNPUBLISHED">
+        <h2 mat-dialog-title>
+            {{'CLASSES.UNPUBLISH_BATCH'|translate}} 
+               </h2>
+        <mat-dialog-content >
+            <p>{{'UNPUBLISH.UNPUBLISH_TEXT'|translate}}</p>
+        </mat-dialog-content>
+        <mat-dialog-actions align="end">
+            <button mat-raised-button  color='primary' (click)="dialogClose()" class="noBtn">{{'CANCEL.CANCEL_NO'|translate}}</button>
+            <button  mat-button  color='primary' (click)="dialogOpen()" class="yesBtn">{{'CANCEL.CANCEL_YES'|translate}}</button>
+        </mat-dialog-actions> 
+    </ng-container>
+    <div class="publishBatchDetails" *ngIf="data?.action===batchCancel.PUBLISHED">
+        <h2 mat-dialog-title>
+            {{'CLASSES.PUBLISH_BATCH'|translate}} 
+               </h2>
+        <mat-dialog-content >
+            <p class="pub-text">{{'PUBLISH.PUBLISH_TEXT'|translate}}</p>
+            <span class="noteText">{{"PUBLISH.NOTE"|translate}}</span>
+        </mat-dialog-content>
+        <mat-dialog-actions align="end">
+            <button mat-button  (click)="dialogClose()" tabindex="-1">{{'CANCEL.CANCEL'|translate}}</button>
+            <button  mat-raised-button  color='primary' (click)="publishBatch()">{{'CLASSES.PUBLISH_BATCH'|translate}}</button>
+        </mat-dialog-actions> 
+    </div>
+
+    <div class="publishBatchDetails" *ngIf="data?.action===batchCancel.ALLOCATE_STUDENT">
+        <h2 mat-dialog-title>
+            {{'BATCHES.CAPACITY_NEARING_LIMIT_TITLE'|translate}} ({{data.studentCount}}/{{data.maxCapacity}} paid)
+               </h2>
+        <mat-dialog-content >
+            <p class="pub-text">{{'BATCHES.CAPACITY_NEARING_LIMIT_TEXT'|translate : {maxCapacity: data?.maxCapacity ?? 0 , studentCount: remainingSlots ?? 0 , filledSpots: data?.studentCount} }}</p>
+            <!-- <span class="noteText">{{"PUBLISH.NOTE"|translate}}</span> -->
+        </mat-dialog-content>
+        <mat-dialog-actions align="end">
+            <button mat-button  (click)="dialogClose()" tabindex="-1">{{'CANCEL.CANCEL'|translate}}</button>
+            <button  mat-raised-button  color='primary' (click)="popupClose()">{{'BATCHES.OK'|translate}}</button>
+        </mat-dialog-actions> 
+    </div>
+
+    <div class="publishBatchDetails" *ngIf="data?.action===batchCancel.CAPACITY_EXCEEDED">
+        <h2 mat-dialog-title>
+            {{'BATCHES.LIMIT_EXCEED_TITLE'|translate}}
+               </h2>
+        <mat-dialog-content >
+            <p class="pub-text">{{'BATCHES.LIMIT_EXCEED_TEXT'|translate}}</p>
+            <!-- <span class="noteText">{{"PUBLISH.NOTE"|translate}}</span> -->
+        </mat-dialog-content>
+        <mat-dialog-actions align="end">
+            <button  mat-raised-button  color='primary' (click)="popupClose()">{{'BATCHES.OK'|translate}}</button>
+        </mat-dialog-actions> 
+    </div>
+    <ng-container *ngIf="data?.action===batchCancel.CLASS_CANCELLATION">
+        <h2 mat-dialog-title>
+            {{'CANCEL.CANCEL_CLASS'|translate}} 
+        </h2>
+        <mat-dialog-content >
+            <p>{{'CANCEL.CANCEL_CLASS_TEXT'|translate}}</p>
+        </mat-dialog-content>
+        <mat-dialog-actions align="end">
+            <button mat-raised-button  color='primary' (click)="dialogClose()" class="noBtn">{{'CANCEL.CANCEL_NO'|translate}}</button>
+            <button  mat-button  color='primary' (click)="dialogOpen()" class="yesBtn">{{'CANCEL.CANCEL_YES'|translate}}</button>
+        </mat-dialog-actions>
+    </ng-container>
+    <div class="publishBatchDetails" *ngIf="data?.action===batchCancel.CONFLICT_CLASS">
+        <h2 mat-dialog-title>
+            {{'SPECIALDAY.SPECIAL_DAY_CONFLICT'|translate}} 
+               </h2>
+        <mat-dialog-content >
+            <!-- <p class="pub-text">{{'PUBLISH.PUBLISH_TEXT'|translate}}</p> -->
+            <span>{{"SPECIALDAY.NOTE"|translate}}</span>
+        </mat-dialog-content>
+        <mat-dialog-actions align="end">
+            <!-- <button mat-button  mat-dialog-close="" tabindex="-1">{{'CANCEL.CANCEL'|translate}}</button> -->
+            <button  mat-raised-button  color='primary' mat-dialog-close>{{'SPECIALDAY.OKAY_GOT_IT'|translate}}</button>
+        </mat-dialog-actions> 
+    </div>
+    <div class="publishBatchDetails" *ngIf="data?.action===batchCancel.START_CLASS || data?.action===batchCancel.COMPLETE_CLASS">
+        <h2 mat-dialog-title>
+            {{data?.action===batchCancel.START_CLASS ? ('CLASSES.START_CLASS'| translate) : ('CLASSES.FINSISH_CLASS'|translate)}} 
+               </h2>
+        <mat-dialog-content >
+            <p class="pub-text" *ngIf="featureDate">{{'CLASSES.NO_ATTENDANCE'|translate: {date : data.featureDate | date : 'MMM dd, yyyy'
+            } }}</p> 
+            <p class="pub-text" *ngIf="data?.action===batchCancel.COMPLETE_CLASS">{{'CLASSES.FINISH_TEXT'|translate}}</p>
+            <p class="pub-text">{{data?.action===batchCancel.START_CLASS ? ('CLASSES.ARE_YOU_WANT_START_CLASS'|translate): ('CLASSES.ARE_YOU_WANT_FINISH_CLASS'|translate) }}</p>
+        </mat-dialog-content>
+        <mat-dialog-actions align="end">
+            <button mat-button  (click)="dialogClose()" tabindex="-1">{{'CANCEL.CANCEL'|translate}}</button>
+            <button  mat-raised-button  color='primary' (click)="openStartAndMarkDialog()">  {{data?.action===batchCancel.START_CLASS ? ('CLASSES.START_CLASS'| translate) : ('CLASSES.MARK_AS_COMPLETED'|translate)}} </button>
+        </mat-dialog-actions> 
+    </div>
+    <div class="markAttendenceDetails" *ngIf="data?.action===attendance.YET_TO_START">
+        <h2 mat-dialog-title>
+            {{'ATTENDANCE.MARK_ATTENDANCE'|translate}} 
+        </h2>
+        <mat-dialog-content >
+            <p class="pub-text">{{'ATTENDANCE.ATTENDANCE_NOTE' |translate}}</p>
+        </mat-dialog-content>
+        <mat-dialog-actions align="end">
+            <button mat-raised-button  color='primary' (click)="closeConfirmationPopup()">{{'ATTENDANCE.PROCEED_MARK_ATTENDANCE'|translate}}</button>
+            <button mat-button  (click)="dialogClose()" tabindex="-1">{{'CANCEL.CANCEL'|translate}}</button>
+        </mat-dialog-actions>
+    </div>
+
+    <div class="markAttendenceDetails" *ngIf="data?.action===attendance.COMPLETED">
+        <h2 mat-dialog-title>
+            {{'ATTENDANCE.EDIT_ATTENDANCE'|translate}} 
+        </h2>
+        <mat-dialog-content >
+            <p class="pub-text">{{'ATTENDANCE.CLASS_COMPLETED_ATTENDANCE_NOTE' |translate}}</p>
+        </mat-dialog-content>
+        <mat-dialog-actions align="end">
+            <button mat-raised-button  color='primary' (click)="closeConfirmationPopup()">{{'ATTENDANCE.OK'|translate}}</button>
+            <button mat-button  (click)="dialogClose()" tabindex="-1">{{'CANCEL.CANCEL'|translate}}</button>
+        </mat-dialog-actions>
+    </div>

@@ -1,0 +1,24 @@
+<div *ngIf="loader" class="pageLoader">
+  <div class="custom-loader"></div>
+</div>
+<section class="updatesWrap">
+  <div class="commentWrap">
+    <ng-container *ngIf="classCommentsData?.length">
+      <div class="comment" *ngFor="let data of classCommentsData">
+        <p class="title">{{data?.title}}</p>
+        <p class="message">{{data?.message}}</p>
+        <p class="timeStamp">{{ data?.createdAt | amTimeAgo }} <span class="author">{{ data?.instructorDetails?.displayName }}</span></p>
+      </div>
+    </ng-container>
+  </div>
+  <div *ngIf="!classCommentsData?.length" class="noCommentsWrap">
+    <p>{{'CLASS_UPDATES.NO_UPDATES_TEXT' | translate}}</p>
+    <div> <button mat-raised-button color="primary" class="" (click)="addClassUpdates()" *ngIf="classDetails.instructor?.id === permission.userId || (classPermission.ADMIN_CREATE_CLASS_NOTIFICATION | findIndex : permission?.actions?.class)">
+      <mat-icon fontSet="material-symbols-outlined">edit_square</mat-icon>{{'CLASS_UPDATES.POST_UPDATE' | translate}}</button></div>
+  </div>
+
+  <div class="actionsWrap" *ngIf="classCommentsData?.length">
+    <button mat-raised-button color="primary" class="addBtn" *ngIf="classDetails.instructor?.id === permission.userId || (classPermission.ADMIN_CREATE_CLASS_NOTIFICATION | findIndex : permission?.actions?.class)" (click)="addClassUpdates()">
+      <mat-icon fontSet="material-symbols-outlined">edit_square</mat-icon>{{'CLASS_UPDATES.POST_UPDATE' | translate}}</button>
+  </div>
+</section>

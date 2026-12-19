@@ -1,0 +1,18 @@
+<h2 mat-dialog-title>
+  <mat-icon color="primary" fontSet="material-icons-outlined"
+    >hourglass_empty</mat-icon
+  ><span>{{ 'BATCH.WAIT_LIST' | translate }}</span>
+</h2>
+<mat-dialog-content>
+  <p>
+    {{ data.user.firstName }} {{ data.user.lastName }}
+    {{ 'STUDENT_SELECTION.JOINED_WAITLIST' | translate }}
+    {{ data.batch.title }}.
+    <span>{{ 'STUDENT_SELECTION.NOTIFY_SPOT_CONFIRM' | translate }}</span>
+  </p>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button mat-raised-button color="primary" (click)="closeDialog()">
+    {{ 'STUDENT_SELECTION.OK_GOT_IT' | translate }}
+  </button>
+</mat-dialog-actions>

@@ -1,0 +1,59 @@
+.leftsidebar {
+  & .menunav {
+    & .mat-expansion-panel {
+      width: 100%;
+      margin-bottom: 15px;
+    }
+    :nth-child(n):not(:first-child) {
+      margin-top: 10px;
+    }
+    .module {
+      padding: 14px 20px 14px 20px;
+      border: 1px solid var(--color38);
+      border-radius: 14px;
+      -webkit-border-radius: 14px;
+      -moz-border-radius: 14px;
+      -ms-border-radius: 14px;
+      -o-border-radius: 14px;
+      .sectionHeader {
+        font-size: 12px;
+        color: var(--color25);
+        font-weight: 400;
+        text-transform: uppercase;
+        letter-spacing: 0.72px;
+        margin-bottom: 10px;
+      }
+    }
+
+    .module:hover {
+      border-radius: 14px;
+      -webkit-border-radius: 14px;
+      -moz-border-radius: 14px;
+      -ms-border-radius: 14px;
+      -o-border-radius: 14px;
+      background-color: var(--color28);
+    }
+    .module.active {
+      background-color: var(--color15);
+      border-radius: 14px;
+      -webkit-border-radius: 14px;
+      -moz-border-radius: 14px;
+      -ms-border-radius: 14px;
+      -o-border-radius: 14px;
+      border: none;
+    }
+  }
+  .fixedfooter {
+    .locationWrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--color17);
+      :nth-child(1) {
+        display: flex;
+        align-items: center;
+        column-gap: 8px;
+      }
+    }
+  }
+}

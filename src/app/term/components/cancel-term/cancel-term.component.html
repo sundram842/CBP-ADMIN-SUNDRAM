@@ -1,0 +1,39 @@
+<h2 mat-dialog-title class="dialog-header">
+  {{ 'BATCHES.CANCEL_TERM' | translate }}
+  <a class="closeIcon" mat-dialog-close>
+    <mat-icon>cancel</mat-icon>
+  </a>
+</h2>
+<mat-dialog-content>
+  <form [formGroup]="cancelTermForm">
+    <mat-label>{{ 'BATCHES.REASON_TEXT' | translate }}</mat-label>
+    <mat-radio-group class="formFieldRadioGrp" formControlName="cancelReason">
+      <mat-radio-button
+        class="formFieldRadioBtn"
+        *ngFor="let res of reasons"
+        [value]="res.reason"
+        >{{ res.reason }}</mat-radio-button
+      >
+    </mat-radio-group>
+    <mat-form-field appearnce="outline" class="formFieldsWidth">
+      <mat-label>{{ 'BATCHES.REASON_NOTE' | translate }}</mat-label>
+      <textarea matInput formControlName="cancelNote"></textarea>
+    </mat-form-field>
+    <div class="icon-text-details">
+      <div>
+        <span class="icon-text-intervals">{{ 'BATCHES.CANCEL_TERM_NOTE'| translate }}</span>
+      </div>
+    </div>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button
+    [disabled]="!cancelTermForm.valid"
+    mat-raised-button
+    color="primary"
+    class="pull-right"
+    (click)="termCancel()"
+  >
+    {{'BATCHES.CANCEL_TERM_LABEL'| translate}}
+  </button>
+</mat-dialog-actions>

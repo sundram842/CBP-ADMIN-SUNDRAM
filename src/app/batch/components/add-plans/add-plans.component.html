@@ -1,0 +1,88 @@
+<div *ngIf="loader" class="pageLoader">
+  <div class="custom-loader"></div>
+</div>
+<h2  *ngIf="applicapableBatchesList" mat-dialog-title class="dialog-header">
+  <ng-container *ngIf="!batchDetails.plans">{{ 'BATCHES.NEW_PLAN' | translate }}</ng-container>
+  <ng-container *ngIf="batchDetails.plans">{{ 'BATCHES.PRICING_PLANS' | translate }}</ng-container>
+ 
+    <span *ngIf="batchDetails.details?.title" class="title-text">&minus;<span class="titleHead">{{batchDetails.details?.title}}</span></span>
+    <a  [mat-dialog-close]="false"><em></em><em></em></a>
+  </h2>
+  <section *ngIf="applicapableBatchesList">
+    <form [formGroup]="addPlansForm" class="form-class" (ngSubmit)="addPlans()">
+   <mat-dialog-content>
+      <div>
+        <span class="orangeChip">{{ 'BATCHES.BASE_PRICE' | translate }} {{batchDetails.details?.feePerSession ?? 0}} {{ 'BATCHES.PER_CLASS' | translate }}</span>
+      </div>
+      <mat-form-field appearance="outline" class="formFieldsWidth">
+        <mat-label>{{ 'BATCHES.TITLE' | translate }}</mat-label>
+        <input matInput formControlName="title"  placeholder="{{'BATCHES.TITLE' | translate }}" required />
+        <mat-error class="err-adjust" *ngIf="addPlansForm.controls['title'].hasError('required')">
+          {{ 'FORM_VALIDATIONS.REQUIRED' | translate:{ name: 'BATCHES.TITLE' | translate } }}
+              </mat-error>
+              <mat-error *ngIf="addPlansForm.controls['title'].hasError('whitespace')">
+                 {{'FORM_VALIDATIONS.LEADING_WHITESPACE_NOT_ALLOWED'|translate}}
+              </mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="formFieldsWidth">
+        <mat-label>{{ 'BATCHES.APPLICABLE_BATCHES' | translate }}</mat-label>
+        <mat-select [multiple]="true" formControlName="applicableBatches" multiple  > 
+          <mat-select-trigger>
+            {{addPlansForm?.get('applicableBatches')?.value?.[0]?.title}}
+            <span *ngIf="(addPlansForm?.get('applicableBatches')?.value.length || 0) > 1" class="example-additional-selection">
+              (+{{(addPlansForm?.get('applicableBatches')?.value.length || 0) - 1}} more)
+            </span>
+          </mat-select-trigger>
+            <mat-option *ngFor="let applicableBatch of applicapableBatchesList" [value]="applicableBatch">
+                {{ applicableBatch.title }}
+              </mat-option>
+        </mat-select>
+        <mat-error class="err-adjust" *ngIf="addPlansForm.controls['applicableBatches'].hasError('required')">
+          {{ 'FORM_VALIDATIONS.REQUIRED' | translate:{ name: 'BATCHES.APPLICABLE_BATCHES' | translate } }}
+        </mat-error>
+      </mat-form-field>
+      <!-- <app-tag-autocomplete
+        #tagAutoComplete
+        [formGroup]="classDetailsEditForm"
+        (tagsType)="selectedTag($event)"
+      /> -->
+      <mat-form-field appearance="outline" class="formFieldsWidth">
+        <mat-label>{{ 'CLASSES.DISCOUNT_MODE' | translate }}</mat-label>
+        <mat-select formControlName="discountType" placeholder="discount type">
+          <mat-option *ngFor="let discountMode of discountModeData"
+            [value]="discountMode.name">{{
+            discountMode.name
+            }}
+          </mat-option>
+        </mat-select>
+        <mat-error class="err-adjust" *ngIf="addPlansForm.controls['discountType'].hasError('required')">
+           {{ 'FORM_VALIDATIONS.REQUIRED' | translate:{ name: 'CLASSES.DISCOUNT_MODE' | translate } }}
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="formFieldsWidth">
+        <mat-label> {{ 'BATCHES.DISCOUNT_Value' | translate }}</mat-label>
+        <input type="number" matInput formControlName="discountValue" required />
+        <mat-error class="err-adjust" *ngIf="addPlansForm.controls['discountValue'].hasError('required')">
+          {{ 'FORM_VALIDATIONS.REQUIRED' | translate:{ name: 'BATCHES.DISCOUNT_Value' | translate } }}
+         </mat-error>
+         <mat-error class="err-adjust" *ngIf="addPlansForm.controls['discountValue'].hasError('min')">
+          {{ 'VALIDATIONS.MIN_VALUE_CURRENCY' | translate:{  minimumValue: addPlansForm.controls['discountValue'].errors?.min?.min} }}
+         </mat-error>
+      </mat-form-field>
+      <!-- <ng-container *ngIf="addPlansForm.controls?.discountValue?.value">
+        <span class="infoTextMsg" *ngIf="addPlansForm.controls?.discountType?.value === 'flat' "><mat-icon fontSet="material-icons-outlined">info</mat-icon>{{'BATCHES.DISCOUNT_FLAT_TEXT'| translate: { value : addPlansForm.controls?.discountValue?.value} }}</span>
+        <span class="infoTextMsg" *ngIf="addPlansForm.controls?.discountType?.value === 'percentage' "><mat-icon fontSet="material-icons-outlined">info</mat-icon>{{'BATCHES.DISCOUNT_PERCENTAGE_TEXT'| translate: { value : addPlansForm.controls?.discountValue?.value} }}</span>
+      </ng-container> -->
+      
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <!-- <div class="steperbottom"> -->
+    <button mat-raised-button type="submit" color="primary" [disabled]="!updateEnable">
+     <ng-container *ngIf="!batchDetails.plans"> {{ 'BATCHES.ADD' | translate }}</ng-container>
+     <ng-container *ngIf="batchDetails.plans">{{ 'BATCHES.UPDATE' | translate }}</ng-container>
+    </button>
+    <!-- </div> -->
+  </mat-dialog-actions>
+</form>
+  </section>
+  

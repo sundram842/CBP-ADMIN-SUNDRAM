@@ -1,0 +1,137 @@
+<div *ngIf="loader" class="pageLoader">
+  <div class="custom-loader"></div>
+</div>
+<h2 mat-dialog-title *ngIf="data?.action!==BatchCancel.UNPUBLISHED" class="dialog-header">{{'CANCEL.CANCEL_BATCH'|translate:{ title:  data.action === BatchCancel.BATCH_CANCELLATION ? 'batch':'class'} }}
+  <span *ngIf="data?.batchTitle" class="title-text">&minus;<span class="titleHead">{{data?.batchTitle}}</span></span>
+  <a class="customclosebtn" mat-dialog-close><em></em><em></em></a>
+</h2>
+<h2 mat-dialog-title *ngIf="data?.action===BatchCancel.UNPUBLISHED">{{'CLASSES.UNPUBLISH_BATCH'|translate}}
+  <a class="customclosebtn" mat-dialog-close><em></em><em></em></a>
+</h2>
+<form [formGroup]="reasonForm" (ngSubmit)="cancelOrUnpublish()" *ngIf="data.action === BatchCancel.UNPUBLISHED">
+  <mat-dialog-content>
+    <p>{{ 'BATCHES.REASON_TEXT' | translate: { action: reason} }}</p>
+    <mat-radio-group class="formFieldRadioGrp" formControlName="cancelReasonId" color="primary" (change)="onRadioChange($event)">
+      <mat-radio-button class="formFieldRadioBtn" *ngFor="let reason of CancelReasons" [value]="reason.reason"
+        tabIndex="-1">
+        {{reason.reason}}
+      </mat-radio-button>
+      <mat-radio-button class="formFieldRadioBtn" tabIndex="-1" value="others">{{'BATCHES.OTHERS'|translate}}</mat-radio-button>
+    </mat-radio-group>
+    <div class="commentWrap" *ngIf="reasonForm.get('text')?.value">
+      <mat-form-field appearance="outline" tabindex="-1">
+        <mat-label>{{'BATCHES.REASON_NOTE'|translate}}</mat-label>
+        <textarea matInput formControlName="cancelReason"></textarea>
+      </mat-form-field>
+    </div>
+    <p class="note"><span>NOTE</span>{{'BATCHES.CANCEL_TERM_NOTE'|translate}}</p>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-raised-button color="primary" [disabled]="reasonForm.controls?.cancelReasonId?.value === refund.FORM_OTHERS ? (!reasonForm.controls?.cancelReason?.valid) : (!reasonForm.controls?.cancelReasonId?.valid)"
+      >{{'BATCHES.YES_UNPUBLISH'|translate}}</button>
+  </mat-dialog-actions>
+</form>
+<!-- Stepper Template -->
+<mat-dialog-content *ngIf="data.action !== BatchCancel.UNPUBLISHED">
+  <mat-horizontal-stepper #stepper [linear]="true" class="customstepper">
+    <!-- Cancel Reason -->
+    <mat-step [stepControl]="reasonForm" [completed]="reasonForm.controls?.cancelReasonId?.value === refund.FORM_OTHERS ? (reasonForm.controls?.cancelReason?.valid) : (reasonForm.controls?.cancelReasonId?.valid) ">
+      <form [formGroup]="reasonForm">
+        <div class="stpebody">
+          <ng-template matStepLabel>{{"BATCHES.CANCEL_REASON"|translate}}</ng-template>
+          <p>{{"CANCEL.CANCEL_TITLE"|translate:{title: data.action === BatchCancel.BATCH_CANCELLATION ? 'batch':'class'} }}</p>
+          <mat-radio-group class="formFieldRadioGrp" color="primary" formControlName="cancelReasonId" (change)="onRadioChange($event)">
+            <mat-radio-button class="formFieldRadioBtn" *ngFor="let reason of CancelReasons" [value]="reason.id"
+              tabIndex="-1">
+              {{reason.reason | titlecase}}
+            </mat-radio-button>
+            <mat-radio-button class="formFieldRadioBtn" tabIndex="-1" value="others">{{'BATCHES.OTHERS'|translate}}</mat-radio-button>
+          </mat-radio-group>
+          <div class="commentWrap" *ngIf="reasonForm.get('text')?.value">
+            <mat-form-field appearance="outline" tabindex="-1">
+              <mat-label>{{'BATCHES.REASON_NOTE'|translate}}</mat-label>
+              <textarea matInput formControlName="cancelReason"></textarea>
+              <mat-error *ngIf="reasonForm.controls.cancelReason?.errors?.required">{{'FORM_VALIDATIONS.REQUIRED'|translate: {name : 'BATCHES.REASON_NOTE'|translate} }}</mat-error>
+              <mat-error *ngIf="reasonForm.controls.cancelReason?.errors?.invalidText && !reasonForm.controls.cancelReason?.errors?.required">{{'VALIDATIONS.MAX_LENGTH_TITLE' | translate: {
+                maxLength: 200,
+                title: "BATCHES.REASON_NOTE"|translate,
+              } }}</mat-error>
+              <mat-error *ngIf="!reasonForm.controls.cancelReason?.errors?.required && !reasonForm.controls.cancelReason?.errors?.invalidText && reasonForm.controls.cancelReason?.errors?.whitespace">
+                {{'FORM_VALIDATIONS.LEADING_WHITE_SPACES'| translate}}
+              </mat-error>
+            </mat-form-field>
+          </div>
+          <p>{{"CANCEL.CANCEL_NOTE_TEXT"|translate}}</p>
+        </div>
+        <div class="steperbottom">
+          <button [disabled]="reasonForm.controls?.cancelReasonId?.value !== refund.FORM_OTHERS ? (!reasonForm.controls?.cancelReasonId?.valid) : (!reasonForm.controls?.cancelReason?.valid)" mat-raised-button matStepperNext color="primary"
+            class="pull-right">
+            {{ 'BATCHES.NEXT' | translate }}
+          </button>
+        </div>
+      </form>
+    </mat-step>
+    <!--Refund Type -->
+    <mat-step [stepControl]="reasonForm.controls.refundType" [completed]="reasonForm.controls?.refundType?.valid">
+      <form [formGroup]="reasonForm">
+        <div class="stpebody">
+          <ng-template matStepLabel>{{'BATCHES.REFUNDTYPE'|translate}}</ng-template>
+           <section class="steperContent">
+              <mat-button-toggle-group class="listWrapGroup" (click)="onButtonChange(group)" #group="matButtonToggleGroup">
+            <ul class="listswrap">
+                 <li *ngFor="let type of refundType">
+                  <mat-button-toggle [value]="type.name">
+                    <h3>
+                      <a>{{type.name | titlecase}}</a>
+                    </h3>
+                    <h5>
+                      <span *ngIf="type.id === 1">{{"CANCEL.CANCEL_SOURCE_TEXT"|translate}}</span>
+                      <span *ngIf="type.id === 2">{{"CANCEL.CANCEL_REWARD_TEXT"|translate}}</span>
+                    </h5>
+                  </mat-button-toggle>
+              </li>
+            </ul>
+          </mat-button-toggle-group>
+        </section>
+        </div>
+        <div class="steperbottom">
+          <button mat-stroked-button color="primary" matStepperPrevious class="back-btn">{{ 'BATCHES.BACK' | translate
+          }}</button>
+        </div>
+      </form>
+    </mat-step>
+    <mat-step>
+        <form [formGroup]="reasonForm" class="">
+          <ng-template matStepLabel>{{ 'BATCHES.SUMMARY' | translate }}</ng-template>
+          <div class="stpebody">
+            <ng-container *ngIf="enrolledStudents">
+              <div class="enrollStudentsWrap">
+              <div class="studentDetails">
+                <h3>{{'BATCHES.ENROLLED_STUDENTS'|translate}}</h3>
+                 <span>{{enrolledStudents?.paidEnrollments}}</span>
+              </div>
+              <div class="studentDetails">
+                <h3>{{'BATCHES.TRIAL_ENROLLMENTS'| translate}}</h3>
+                 <span>{{enrolledStudents?.trialEnrollments}}</span>
+              </div>
+              <div class="studentDetails noneBorder">
+                <h3 >{{'BATCHES.REFUND'| translate: {paid_students: enrolledStudents?.paidEnrollments, title: reasonForm?.get('refundType')?.value ===  refund.FORM_SOURCE_ACCOUNT ? rewardStudents.REFUND : rewardStudents.REWARD,  students: enrolledStudents?.paidEnrollments === 1 ? rewardStudents.STUDENT : rewardStudents.STUDENTS } }}</h3>
+                 <span>{{reasonForm?.get('refundType')?.value ===  refund.FORM_SOURCE_ACCOUNT ? enrolledStudents?.totalRefundAmount ?? '0$' : enrolledStudents?.totalRefundAmount + ('GLOBAL.PTS'| translate)}}</span>
+              </div>
+          </div>
+          <section class="occurrencesListWrap">
+             <app-enrolled-students-list *ngIf="enrolledStudents && reasonForm.get('refundType')?.value" [dataSource]="dataSource" [enrolledStudents]="enrolledStudents" [refundType]="reasonForm.get('refundType')?.value"></app-enrolled-students-list>
+            </section>
+          </ng-container>
+          <p class="noEnrolled" *ngIf="!enrolledStudents && !loader">{{'BATCHES.NO_ENROLLED_STUDENTS'|translate}}</p>
+          </div>
+          <div class="steperbottom">
+            <button mat-stroked-button color="primary" matStepperPrevious class="back-btn">{{ 'BATCHES.BACK' | translate
+              }}</button>
+            <button mat-raised-button color="primary" class="pull-right" 
+              (click)="cancelOrUnpublish()">{{'BATCHES.CANCEL_TERM_LABEL' | translate:{title : data.action === BatchCancel.BATCH_CANCELLATION ? 'Batch':'Class' } }}</button>
+          </div>
+        </form>
+    </mat-step>
+  </mat-horizontal-stepper>
+</mat-dialog-content>

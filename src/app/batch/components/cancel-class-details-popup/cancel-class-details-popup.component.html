@@ -1,0 +1,108 @@
+<div *ngIf="loader" class="pageLoader">
+  <div class="custom-loader"></div>
+</div>
+<h2 mat-dialog-title>
+   {{cancelClassDetails?.status | titlecase}}
+   <span  class="title-text">&minus;<span class="titleHead">{{cancelClassDetails?.batchId}}</span></span>   
+   <span  [ngClass]="{
+    'greenChip':cancelClassDetails?.status === 'pending',
+    'blueChip': cancelClassDetails?.status === 'inprogress',
+    'grayChip':cancelClassDetails?.status === 'completed',
+    'orangeChip': cancelClassDetails?.status === 'cancelled'}">{{cancelClassDetails?.status}}</span>
+    <a class="customclosebtn" mat-dialog-close><em></em><em></em></a>
+  </h2>
+  <mat-dialog-content>
+    <div class="termDetailsContainer">
+        <div class="termDetailsWrapper">
+        <p class="basicDetails">{{ 'BATCHES.BASIC_DETAILS' | translate }}</p>
+    
+        <div class="termSummaryDetails customMargin custom-aligment">
+          <p class="titleText zeropadding zeromargin">{{'CLASSES.BATCH'|translate}}</p>
+          <p class="titleContent zeromargin">{{cancelClassDetails?.title ?? '-'}}</p>
+        </div>
+        <div class="termSummaryDetails customMargin custom-aligment">
+          <p class="titleText zeropadding zeromargin">{{'BATCHES.SCHEDULE'|translate}}</p>
+          <p class="titleContent zeromargin">{{cancelClassDetails?.from | date: 'MMM dd, YYYY HH:mm '}} {{'GLOBAL.TO'| translate}} {{cancelClassDetails?.to | date: 'HH:mm'}}</p>
+        </div>
+        <div class="termSummaryDetails customMargin custom-aligment">
+          <p class="titleText zeropadding zeromargin">{{'CLASSES.CANCELLED_ON'|translate}}</p>
+          <p class="titleContent zeromargin">{{cancelClassDetails?.cancelledAt | date: 'MMM dd, YYYY HH:mm' ?? '-'}}</p>
+        </div>
+        <div class="termSummaryDetails customMargin custom-aligment">
+          <p class="titleText zeropadding zeromargin">{{'CLASSES.CANCELLED_BY'|translate}}</p>
+          <p class="titleContent zeromargin">{{cancelClassDetails?.cancelledBy ?? '-'}}</p>
+        </div>
+        <div class="termSummaryDetails customMargin custom-aligment">
+            <p class="titleText zeropadding zeromargin">{{'CLASSES.REASON'| translate}}</p>
+            <p class="titleContent zeromargin">{{(cancelClassDetails?.cancelledReason ?? '-')| titlecase}}</p>
+          </div>
+          <div class="termSummaryDetails customMargin custom-aligment">
+            <p class="titleText zeropadding zeromargin">{{'CLASSES.TOTAL_ENROLLED_STUDENTS'| translate}}</p>
+            <p class="titleContent zeromargin">{{cancelClassDetails?.totalExpectedStudents ?? '-'}}</p>
+          </div>
+          <div class="termSummaryDetails customMargin custom-aligment">
+            <p class="titleText zeropadding zeromargin">{{'CLASSES.REFUND_ELIGIBLE_STUDENTS'| translate}}</p>
+            <p class="titleContent zeromargin">{{cancelClassDetails?.totalRefundStudents ?? '-'}}</p>
+          </div>
+          <div class="termSummaryDetails customMargin custom-aligment">
+            <p class="titleText zeropadding zeromargin">{{'CLASSES.TRIAL_CLASS_STUDENTS'| translate}}</p>
+            <p class="titleContent zeromargin">{{cancelClassDetails?.trialClassStudents}}</p>
+          </div>
+      </div>
+    </div>
+    <!-- <div class="enrollWrapper"><span class="enrollStudents">Enrolled Students (56)</span></div> -->
+   
+    <section class="enrollStudentsWrapper">
+      <div class="enrollStudentsDetails">
+        <h3>{{'CLASSES.PAYMENT_REFUNDED'|translate}}</h3>
+        <span>{{cancelClassDetails?.successfullyRefundedStudents}} / {{cancelClassDetails?.totalRefundStudents}}</span>
+      </div>
+      <div class="enrollStudentsDetails">
+        <h3>{{'CLASSES.EMAIL'| translate}}</h3>
+        <span>{{cancelClassDetails?.successfullyEmailStudents}} / {{cancelClassDetails?.totalEmailStudents}}</span>
+      </div>
+     </section>
+    <!-- <section class="scrollTable mat-elevation-z8"> -->
+      <!-- <table mat-table [dataSource]="dataSource"> -->
+
+        <!-- Student Name Column -->
+        <!-- <ng-container matColumnDef="studentName">
+          <th mat-header-cell *matHeaderCellDef> Student Name </th>
+          <td mat-cell *matCellDef="let element"> {{element.studentName}} </td>
+        </ng-container> -->
+      
+        <!-- Cancelled On Column -->
+        <!-- <ng-container matColumnDef="cancelledOn">
+          <th mat-header-cell *matHeaderCellDef> Cancelled On </th>
+          <td mat-cell *matCellDef="let element"> {{element.cancelledOn}} </td>
+        </ng-container> -->
+      
+        <!-- Source Column -->
+        <!-- <ng-container matColumnDef="source">
+          <th mat-header-cell *matHeaderCellDef> Source </th>
+          <td mat-cell *matCellDef="let element"> {{element.source}} </td>
+        </ng-container> -->
+      
+        <!-- Amount Column -->
+        <!-- <ng-container matColumnDef="amount">
+          <th mat-header-cell *matHeaderCellDef> Amount </th>
+          <td mat-cell *matCellDef="let element"> {{element.amount}} </td>
+        </ng-container> -->
+      
+        <!-- Refund Status Column -->
+        <!-- <ng-container matColumnDef="refundStatus">
+          <th mat-header-cell *matHeaderCellDef> Refund Status </th>
+          <td mat-cell *matCellDef="let element"> {{element.refundStatus}} </td>
+        </ng-container> -->
+      
+        <!-- Reasons Column -->
+        <!-- <ng-container matColumnDef="reasons">
+          <th mat-header-cell *matHeaderCellDef> Reasons </th>
+          <td mat-cell *matCellDef="let element"> {{element.reasons}} </td>
+        </ng-container>
+      
+        <tr mat-header-row *matHeaderRowDef="displayedColumns;sticky:true;"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table> -->
+    <!-- </section> -->
+  </mat-dialog-content>

@@ -1,0 +1,51 @@
+.summary-content {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+.summary-content-left {
+  width: 25%;
+  font-size: 14px;
+  color: var(--color7);
+  font-weight: 500;
+}
+.summary-content-right {
+  width: 75%;
+  font-size: 14px;
+  color: #6d6262;
+  font-weight: 400;
+}
+.chip-option-list {
+  display: flex;
+  flex-wrap: wrap;
+  & .mdc-evolution-chip-set {
+    margin-right: 10px;
+  }
+}
+.summary-basic-details {
+  & p {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--color12);
+    text-transform: uppercase;
+  }
+}
+.summary-batch-schedule {
+  & p {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--color12);
+    margin-top: 10px;
+    border-top: 1px solid var(--color23);
+    padding-top: 15px;
+    text-transform: uppercase;
+  }
+}
+.locationBorder {
+  margin-top: 10px;
+  border-top: 1px solid var(--color23);
+  padding-top: 15px;
+}
+.wordBreak {
+  word-break: break-word;
+}

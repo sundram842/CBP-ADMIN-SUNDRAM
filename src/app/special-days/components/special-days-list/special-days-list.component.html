@@ -1,0 +1,100 @@
+<div  class="pageLoader" *ngIf="specialDaysLoading">
+    <div class="custom-loader"></div>
+  </div>
+  <div class="no-content" *ngIf="!specialDaysLoading && !dataSource.data.length">
+    <P>{{'SPECIALDAY.NO_CONTENT' | translate}}</P>
+        <button mat-raised-button color="primary" (click)="createSpecialDay()" *ngIf="batchPermission.ADMIN_CREATE_SPECIAL_DAY | findIndex : permission?.actions?.batch">
+            {{'SPECIALDAY.CREATE_SPECIAL_DAY'|translate}}
+        </button>
+  </div>
+<section class="specialDaysListWrap" *ngIf="dataSource.data.length">
+    <!--?filter section-->
+    <section class="filtersection filter-search">
+        <section class="searchwrapper">
+            <input matInput  (keyup)="applyFilter($event)" placeholder="Search" #input />
+            <mat-icon>search</mat-icon>
+        </section>
+    </section>
+    <!--? special days list Section-->
+    <section class="mat-elevation-z8 listWrap">
+        <table mat-table [dataSource]="dataSource" class="">
+
+            <!-- title Column -->
+            <ng-container matColumnDef="title">
+                <th mat-header-cell *matHeaderCellDef> {{"SPECIALDAY.TITLE"|translate}} </th>
+                <td mat-cell *matCellDef="let element"> {{element.title|titlecase}} </td>
+            </ng-container>
+
+            <!-- startdate Column -->
+            <ng-container matColumnDef="startdate">
+                <th mat-header-cell *matHeaderCellDef> {{"SPECIALDAY.START_DATE"|translate}}</th>
+                <td mat-cell *matCellDef="let element"> {{element.startDate|date}} </td>
+            </ng-container>
+
+            <!-- enddate Column -->
+            <ng-container matColumnDef="enddate">
+                <th mat-header-cell *matHeaderCellDef> {{"SPECIALDAY.END_DATE"|translate}} </th>
+                <td mat-cell *matCellDef="let element"> {{element.endDate|date}} </td>
+            </ng-container>
+
+            <!-- holidaytype Column -->
+            <ng-container matColumnDef="holidaytype">
+                <th mat-header-cell *matHeaderCellDef> {{"SPECIALDAY.HOLIDAY_TYPE"|translate}} </th>
+                <td mat-cell *matCellDef="let element"> {{element.holidayType|titlecase}} </td>
+            </ng-container>
+
+            <!-- source Column -->
+            <ng-container matColumnDef="source">
+                <th mat-header-cell *matHeaderCellDef> {{"SPECIALDAY.SOURCE"|translate}} </th>
+                <td mat-cell *matCellDef="let element"> {{element.source|titlecase}} </td>
+            </ng-container>
+
+            <!-- status Column -->
+            <ng-container matColumnDef="status">
+                <th mat-header-cell *matHeaderCellDef> {{"SPECIALDAY.STATUS"|translate}} </th>
+                <td mat-cell *matCellDef="let element"> {{element.status|titlecase}} </td>
+            </ng-container>
+
+            <!-- actions Column -->
+            <ng-container matColumnDef="actions">
+                <th mat-header-cell *matHeaderCellDef> {{"SPECIALDAY.ACTIONS"|translate}} </th>
+                <td mat-cell *matCellDef="let element">
+                    <ng-container *ngIf="specialDayValid(element.startDate);else noActions">
+                        <button mat-icon-button [matMenuTriggerFor]="menu">
+                            <mat-icon fontSet="material-icons-outlined">more_vert</mat-icon>
+                        </button>
+                        <mat-menu #menu="matMenu" class="actionsMenu">
+                            <button mat-menu-item (click)="updateSpecialDay(element?.id)" *ngIf="batchPermission.ADMIN_UPDATE_SPECIAL_DAY_TITLE | findIndex : permission.actions.batch">Edit</button>
+                          
+                            <button mat-menu-item (click)="changeStatus(element?.status, element?.id)" *ngIf="(element?.status === 'active' && (batchPermission.ADMIN_DISABLE_SPECIAL_DAY_STATUS | findIndex : permission.actions.batch)) || 
+                                                (element?.status !== 'active' && (batchPermission.ADMIN_ENABLE_SPECIAL_DAY_STATUS | findIndex : permission.actions.batch))">
+                                {{element?.status === 'active' && (batchPermission.ADMIN_DISABLE_SPECIAL_DAY_STATUS | findIndex : permission.actions.batch) !== -1 ?
+                                'Deactivate' :
+                                element?.status !== 'active' && (batchPermission.ADMIN_ENABLE_SPECIAL_DAY_STATUS | findIndex : permission.actions.batch) !== -1 ? 'Activate' :
+                                ''}}
+                            </button>
+                        </mat-menu>
+                    </ng-container>
+                    <ng-template #noActions >
+                        <span class="noData">-</span>
+                    </ng-template>
+                </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns;sticky:true;"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+            <tr class="mat-row" *matNoDataRow>
+                <td class="mat-cell text-center noRecordsFound" colspan="7">
+                 {{"BATCHES.NODATAMATCHING"|translate}}
+                </td>
+              </tr>
+        </table>
+    </section>
+
+    <!--? Add a special day-->
+    <section class="actionWrap">
+        <button mat-fab color="primary" (click)="createSpecialDay()" *ngIf="batchPermission.ADMIN_CREATE_SPECIAL_DAY | findIndex : permission?.actions?.batch">
+            <mat-icon fontSet="material-icons-outlined">add</mat-icon>
+        </button>
+    </section>
+</section>

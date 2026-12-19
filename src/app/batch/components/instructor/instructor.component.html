@@ -1,0 +1,70 @@
+<div *ngIf="loader" class="pageLoader">
+  <div class="custom-loader"></div>
+</div>
+<h2 mat-dialog-title class="dialog-header">
+  {{ 'CLASSES.CHANGE_INSTRUCTOR' | translate }}
+  <span *ngIf="instructorDetails?.batchDetails" class="title-text">&minus;<span
+      class="titleHead">{{instructorDetails?.batchDetails?.title}}</span></span>
+  <span *ngIf="instructorDetails?.classDetails?.title" class="title-text">&minus;<span
+      class="titleHead">{{instructorDetails?.classDetails?.title}}</span></span>
+  <a [mat-dialog-close]><em></em><em></em></a>
+</h2>
+<form [formGroup]="instructorForm" class="form-class" (ngSubmit)="updateInstructor()">
+  <mat-dialog-content>
+    <div class="infoIconText">
+      <mat-icon>info</mat-icon>
+      <p>{{'BATCHES.SELECT_AVAILABLE_INSTRUCTOR'|translate}}</p>
+    </div>
+
+    <p>{{"BATCHES.SELECT_INSTRUCTOR"|translate}}</p>
+    <mat-form-field class="formField" appearance="outline" *ngIf="batchInstructors?.length">
+      <mat-label>{{'BATCHES.SELECT' | translate}}</mat-label>
+      <mat-select #select formControlName="instructorId">
+        <ng-container *ngFor="let name of batchInstructors">
+          <mat-option *ngIf="name.eligible && instructorDetails?.batchDetails?.status === status"
+            [value]="name.instructor?.id">{{name.instructor?.displayName}}
+          </mat-option>
+          <mat-option *ngIf="instructorDetails?.batchDetails?.status !== status" [value]="name.instructor?.id">
+            {{name.instructor?.displayName}}
+            <span class="infoText" *ngIf="!name.eligible && name.instructor?.id !== select.value"> <mat-icon
+                fontSet="material-icons-outlined">info</mat-icon> <span>{{'BATCHES.NOT_AVAILABLE_INSTRUCTOR' |
+                translate}}</span></span>
+          </mat-option>
+        </ng-container>
+      </mat-select>
+      <mat-error class="err-adjust" *ngIf="instructorForm.controls.instructorId.invalid">
+        {{
+        getErrorMessage(
+        instructorForm.controls.instructorId,
+        'BATCHES.INSTRUCTOR' | translate
+        )
+        }}
+      </mat-error>
+    </mat-form-field>
+    <p *ngIf="!batchInstructors?.length && instructorDetails?.batchDetails">{{'BATCHES.NO_INSTRUCTOR_TEXT' | translate}}
+    </p>
+    <mat-form-field class="formField" appearance="outline" *ngIf="classInstructors?.length">
+      <mat-label>{{'BATCHES.SELECT' | translate}}</mat-label>
+      <mat-select #select formControlName="instructorId">
+        <ng-container *ngFor="let name of classInstructors">
+          <mat-option [value]="name.id">{{name?.displayName}}
+          </mat-option>
+        </ng-container>
+      </mat-select>
+      <mat-error class="err-adjust" *ngIf="instructorForm.controls.instructorId.invalid">
+        {{
+        getErrorMessage(
+        instructorForm.controls.instructorId,
+        'BATCHES.INSTRUCTOR' | translate
+        )
+        }}
+      </mat-error>
+    </mat-form-field>
+    <p *ngIf="!classInstructors?.length && instructorDetails?.classDetails?.title">{{'BATCHES.NO_INSTRUCTOR_TEXT_CLASS' | translate}}
+    </p>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-raised-button type="submit" color="primary" [disabled]="!updateEnable">{{ 'BATCHES.UPDATE' | translate
+      }}</button>
+  </mat-dialog-actions>
+</form>

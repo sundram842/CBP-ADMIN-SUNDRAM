@@ -1,0 +1,32 @@
+<!-- <p>batch-type works!</p> -->
+<!-- <div *ngIf="loader" class="pageLoader">
+  <div class="custom-loader"></div>
+</div> -->
+<div *ngIf="batches">
+  <section class="steperContent">
+    <section>
+      <mat-button-toggle-group class="listWrapGroup" (click)="onBatchTypeChange(group)" #group="matButtonToggleGroup">
+        <ul class="listswrap">
+          <li *ngFor="let loc of batches">
+            <mat-button-toggle disableRipple [value]="loc" [checked]="isSelectedTerm(loc)" [ngClass]="{'termCard': loc.id === termId}" (click)="handleSelection()">
+              <h3>
+                <a>{{ loc?.title}}</a>
+              </h3>
+              <h5>
+                <a>{{ loc?.startDate | date : 'MMM dd, yyyy'}} - {{loc?.endDate | date: 'MMM dd, yyyy'}}</a>
+              </h5>
+              <h5>
+                <a>{{ loc?.code }}</a>
+              </h5>
+            </mat-button-toggle>
+          </li>
+        </ul>
+      </mat-button-toggle-group>
+    </section>
+  </section>
+</div>
+
+
+  <p *ngIf="!batches.length && !loader">
+    {{'ERRORS.UNBAILABLE_TERMS' | translate}}
+  </p>

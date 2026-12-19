@@ -1,0 +1,166 @@
+<section>
+    <div class="pageLoader" *ngIf="loader">
+        <div class="custom-loader"></div>
+    </div>
+    <section class="filtersWrap">
+        <div class="filterText">
+            <mat-icon fontSet="material-icons-outlined">filter_alt</mat-icon><span>{{'EMPLOYEE.FILTERS'| translate}}</span>
+        </div>
+        <div class="inputsWrap">
+            <!-- <div class="search-box">
+                    <form>
+                        <input type="text" id="searchInput" placeholder="Search by Name, Email ID, Email" #input
+                            (keyup)="applyFilter($event)" />
+                    </form>
+    
+                </div> -->
+            <div class="searchwrapper">
+                <input matInput  placeholder="Search by Name, Emp ID, Email" #input  [formControl]="basicFilter"/>
+                <mat-icon>search</mat-icon>
+            </div>
+            <form [formGroup]="filterGroup">
+                <div>
+                    <mat-form-field appearance="outline" class="status">
+                        <mat-label>{{'EMPLOYEE.SORT_STATUS'| translate}}</mat-label>
+                        <mat-select #statusSelect [multiple]="true" formControlName="statusControl" multiple>
+                            <mat-select-trigger>
+                                {{filterControl.statusControl.value?.[0]?.name}}
+                                <span *ngIf="(filterControl.statusControl?.value?.length || 0) > 1"
+                                    class="example-additional-selection">
+                                    (+{{(filterControl.statusControl.value.length || 0) -1}} more)
+                                </span>
+                            </mat-select-trigger>
+                            <mat-option *ngFor="let status of statusList" [value]="status">{{
+                                status.name
+                                }}</mat-option>
+                            <!-- <div class="sortbyStatus-actionWrap">
+                            <button mat-stroked-button (click)="resetFilter(statusSelect,'statusControl')">{{'GLOBAL.CANCEL'
+                                |
+                                translate}}</button>
+                            <button mat-raised-button color="primary"
+                                [disabled]="!filterControl.statusControl.value || filterControl.statusControl.value.length === 0">{{'GLOBAL.SUBMIT'
+                                | translate}}</button>
+                        </div> -->
+                        </mat-select>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="role">
+                        <mat-label>{{'EMPLOYEE.SORT_ROLE'| translate}}</mat-label>
+                        <mat-select #roleSelect [multiple]="true" formControlName="roleControl" multiple>
+                            <mat-select-trigger>
+                                {{filterControl.roleControl.value?.[0]?.name}}
+                                <span *ngIf="(filterControl.roleControl?.value?.length || 0) > 1"
+                                    class="example-additional-selection">
+                                    (+{{(filterControl.roleControl.value.length || 0) -1}} more)
+                                </span>
+                            </mat-select-trigger>
+                            <mat-option [disabled]="user?.role === role.key" *ngFor="let role of roleList" [value]="role">{{
+                                role.name
+                                }}</mat-option>
+                            <!-- <div class="sortbyStatus-actionWrap">
+                            <button mat-stroked-button>{{'GLOBAL.CANCEL' |
+                                translate}}</button>
+                            <button mat-raised-button color="primary"
+                                [disabled]="!filterControl.roleControl?.value || filterControl.roleControl?.value?.length === 0">{{'GLOBAL.SUBMIT'
+                                | translate}}</button>
+                        </div> -->
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <div class="actionWrap">
+                    <button mat-raised-button color="primary"  (click)="onSubmit(filterGroup.controls.statusControl, filterGroup.controls.roleControl, statusSelect)">{{'EMPLOYEE.APPLY'| translate}}</button>
+                    <button mat-button (click)="clearFilter()">{{'EMPLOYEE.CLEAR'| translate}}</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <div class="no-content" *ngIf="!loader && !dataSource?.data?.length">
+        <P>{{'EMPLOYEE.NO_CONTENT' | translate}}</P>
+        <button mat-raised-button color="primary" (click)="addEmployee()">
+            {{'EMPLOYEE.CREATE_EMPLOYEE' | translate}}
+        </button>
+    </div>
+
+    <section class="employeeListWraper" *ngIf="dataSource?.data?.length">
+        <div class="scrollTable mat-elevation-z8">
+            <table mat-table [dataSource]="dataSource">
+
+                <ng-container matColumnDef="id">
+                    <th mat-header-cell *matHeaderCellDef> {{'EMPLOYEE.EMPLOYEE_ID' | translate}}</th>
+                    <td mat-cell *matCellDef="let element">
+                    <span class="warnForLocationUnassigned"  #tooltip="matTooltip" [matTooltip]="'EMPLOYEE.Employee_Creation_info' | translate" matTooltipPosition="right" *ngIf="invalidLocation(element)">
+                        <mat-icon fontSet="material-icons-outlined">error_outline</mat-icon>
+                    </span>{{element.employmentId}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="name">
+                    <th mat-header-cell *matHeaderCellDef> {{'EMPLOYEE.EMPLOYEE' | translate}} </th>
+                    <td mat-cell *matCellDef="let element"> {{element.displayName|titlecase}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="email">
+                    <th mat-header-cell *matHeaderCellDef> {{'EMPLOYEE.EMAIL' | translate}}</th>
+                    <td mat-cell *matCellDef="let element"> {{element.email}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="role">
+                    <th mat-header-cell *matHeaderCellDef>{{'EMPLOYEE.ROLE' | translate}}</th>
+                    <td mat-cell *matCellDef="let element"> {{'EMPLOYEE.' + element.role |translate}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="gender">
+                    <th mat-header-cell *matHeaderCellDef>{{'EMPLOYEE.GENDER' | translate}}</th>
+                    <td mat-cell *matCellDef="let element"> {{element.gender | titlecase}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="status">
+                    <th mat-header-cell *matHeaderCellDef> {{'EMPLOYEE.STATUS' | translate}} </th>
+                    <td mat-cell *matCellDef="let element">
+                        <span [ngClass]="{
+                    'greenChip': element.status === status.ACTIVE,
+                    'grayChip': element.status === status.INACTIVE,
+                    'saffronChip': element.status === status.REGISTER
+                  }"> {{element.status| titlecase}} </span>
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="actions">
+                    <th mat-header-cell *matHeaderCellDef>{{'EMPLOYEE.ACTION' | translate}}</th>
+                    <td mat-cell *matCellDef="let element">
+                        <button mat-icon-button [matMenuTriggerFor]="menu"
+                            (click)="$event.stopPropagation()"><mat-icon>more_vert</mat-icon></button>
+                        <mat-menu #menu="matMenu">
+                            <button mat-menu-item (click)="updateEmployee(element?.id)">
+                                {{'EMPLOYEE.EDIT_EMPLOYEE' | translate}}
+                            </button>
+                            <button mat-menu-item
+                                (click)="changeStatus(element?.status,element?.id,element?.role,element.displayName,element?.employmentId)">
+                                {{(element?.status === status.ACTIVE || element?.status === status.REGISTER) ?
+                                ('EMPLOYEE.DEACTIVATE' | translate) :
+                                ('EMPLOYEE.ACTIVATE' | translate)}}
+                            </button>
+                            <ng-container *ngIf="element?.role===roleEnum?.TENANT_OPERATOR && element?.status === status.ACTIVE">
+                                <button mat-menu-item (click)="assignLocation(element?.id)">
+                                    {{'EMPLOYEE.ASSIGN_LOCATION'|translate}}
+                                </button>
+                            </ng-container>
+
+
+                        </mat-menu>
+                    </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns;sticky:true;"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;" (click)="employeeDetails(row.id)"></tr>
+                <tr class="mat-row" *matNoDataRow>
+                    <td class="mat-cell text-center norecordsWrap" colspan="7">{{"BATCHES.NODATAMATCHING"|translate}}</td>
+                </tr>
+            </table>
+        </div>
+        <div class="employeeListWraperActions">
+            <button mat-fab color="primary" (click)="addEmployee()"><mat-icon
+                    fontSet="material-icons-outlined">add</mat-icon></button>
+        </div>
+    </section>
+</section>

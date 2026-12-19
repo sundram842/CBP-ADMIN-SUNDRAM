@@ -1,0 +1,17 @@
+
+<div *ngIf="notificationsLoading" class="pageLoader">
+    <div class="custom-loader"></div>
+  </div>
+  <ng-container *ngIf="!notificationsLoading">
+
+    <div class="notificationBox" *ngFor="let notification of notifications; let last = last">
+        <div [ngClass]="[notification.read ? 'notificationContainer' : 'notificationListDetails', last ? 'noBorder' : '']">
+            <a (click)="onNotificationClick(notification)">
+                <app-notification [notification]="notification"></app-notification>
+            </a>
+        </div>
+    </div>
+</ng-container>
+<div *ngIf="showError">
+    <p>{{ errorMessage }}</p>
+</div>

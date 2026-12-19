@@ -1,0 +1,209 @@
+<h2 mat-dialog-title>
+  {{defaultItemTitle ?? "-"}}
+  <a [mat-dialog-close]><em></em><em></em></a>
+</h2>
+<div *ngIf="invoiceLoader" class="pageLoader">
+  <div class="custom-loader"></div>
+</div>
+<ng-container>
+  <mat-dialog-content>
+    <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start" (selectedTabChange)="detailTabChanged($event)">
+      <mat-tab label="DETAILS">
+        <section class="invoiceSection">
+          <!--?Basic Details Section-->
+          <div class="sectionWrap paymentSection">
+            <p class="sectionTitle">{{'BATCHES.BASIC_DETAILS' | translate}}</p>
+            <div class="appointmentDetails">
+              <div class='labels'>
+                <p>{{'INVOICE.ORDER_ID' | translate}}</p>
+              </div>
+              <div class="contentPart">
+                <p>{{invoiceDetails?.orderReference ?? '-'}}</p>
+              </div>
+            </div>
+            <div class="appointmentDetails">
+              <div class='labels'>
+                <p>{{'INVOICE.ENROLLED_BY' | translate}}</p>
+              </div>
+              <div class="contentPart">
+                <p>{{invoiceDetails?.owner?.displayName ?? '-'}}</p>
+              </div>
+            </div>
+            <div class="appointmentDetails">
+              <div class='labels'>
+                <p>{{'INVOICE.ENROLLED_DATE' | translate}}</p>
+              </div>
+              <p class="contentPart">{{invoiceDetails?.paidOn | date:'MMM d, y'}}</p>
+            </div>
+          </div>
+          <!--?Plans Opted Section-->
+          <div class="sectionWrap">
+            <ng-container>
+              <p class="sectionTitle">{{'INVOICE.PLAN_OPTED' | translate}}</p>
+              <div class="planSection">
+                <!--?plan-->
+                <div class="planTitle">{{baseItem?.plan?.title ?? '-'}}</div>
+                <!-- <div class="planTitle">{{plan?.title ?? '-'}}</div> -->
+                <ng-container *ngIf="baseItem?.plan?.title">
+                  <ul>
+                    <li>{{baseItem?.title}} {{ 'CLASSES.MAIN_BATCH'|translate }}</li>
+                  </ul>
+
+                  <ul *ngFor="let item of items">
+                    <li>{{item?.title}} </li>
+                  </ul>
+                </ng-container>
+
+
+              </div>
+            </ng-container>
+
+          </div>
+
+          <div class="sectionWrap paymentSection dottedBorder">
+            <p class="sectionTitle">{{'INVOICE.PAYMENT_DETAILS' | translate}}</p>
+            <div class="appointmentDetails">
+              <div class='labels'>
+                <p>{{'INVOICE.PAID_ON' | translate}}</p>
+              </div>
+              <div class="contentPart">
+                <p>{{invoiceDetails?.paidOn | date:'MMM d, y'}}</p>
+              </div>
+            </div>
+            <div *ngIf="plan?.title" class="appointmentDetails">
+              <div class='labels'>
+                <p>{{plan?.title ?? '-'}}</p>
+              </div>
+              <div class="contentPart">
+                <p>{{planPrice | currency}}</p>
+              </div>
+            </div>
+            <div *ngIf="invoiceDetails?.priceBreakUp?.registrationFee" class="appointmentDetails"
+              style="border-bottom: 2px dashed var(--color14);">
+              <div class='labels'>
+                <p>{{'INVOICE.REGISTRATION_FEE' | translate}}</p>
+              </div>
+              <div class="contentPart">
+                <p>{{invoiceDetails?.priceBreakUp?.registrationFee| currency }}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="sectionWrap paymentSection">
+            <div *ngIf="invoiceDetails?.priceBreakUp?.subTotal" class="appointmentDetails">
+              <div class='labels'>
+                <p>{{'INVOICE.SUBTOTAL' | translate}}</p>
+              </div>
+              <div class="contentPart">
+                <p>{{invoiceDetails?.priceBreakUp?.subTotal | currency }}</p>
+              </div>
+            </div>
+            <div *ngIf="invoiceDetails?.priceBreakUp?.discountAmount" class="appointmentDetails">
+              <div class='labels'>
+                <p>{{'INVOICE.DISCOUNT' | translate}}</p>
+              </div>
+              <div class="contentPart">
+                <p>{{invoiceDetails?.priceBreakUp?.discountAmount | currency }}</p>
+              </div>
+            </div>
+            <div *ngIf="invoiceDetails?.rewardPoints && invoiceDetails.rewardsValue" class="appointmentDetails">
+              <div class='labels'>
+                <p>{{'INVOICE.REWARDS_USED' | translate}}({{invoiceDetails?.rewardPoints ?? '-'}})</p>
+              </div>
+              <div class="contentPart">
+                <p>{{invoiceDetails?.rewardsValue ?? '-'}}</p>
+              </div>
+            </div>
+            <div *ngIf="invoiceDetails?.priceBreakUp?.taxAmount" class="appointmentDetails">
+              <div class='labels'>
+                <p>{{'INVOICE.TAXES' | translate}}</p>
+              </div>
+              <div class="contentPart">
+                <p>{{invoiceDetails?.priceBreakUp?.taxAmount | currency}}</p>
+              </div>
+            </div>
+            <div *ngIf="invoiceDetails?.priceBreakUp?.totalPrice" class="sectionThree">
+              <div class="appointmentDetails">
+                <div class='labels'>
+                  <p>{{'INVOICE.TOTAL_AMOUNT' | translate}}</p>
+                </div>
+                <div class="contentPart">
+                  <p>{{invoiceDetails?.priceBreakUp?.totalPrice | currency}}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!--?Payment Summary Details Accordian-->
+
+        </section>
+
+      </mat-tab>
+      <mat-tab label="ENROLLMENT RESPONSES">
+
+        <section class="enrollmentResponsesWrap">
+          <div class="sectionHeader">{{medicalDetailTitle}}</div>
+          <div class="responsWrap" *ngFor="let item of allergyTitleArr  let i = index">
+            <span class="counter">{{i+1}}</span>
+            <div>
+              <p>{{item.title}}</p>
+
+              <p *ngIf="item.title===enrollmentText.ANY_ALLERGIES">{{enrollmentAnswers?.medicalAllergies}}</p>
+              <p *ngIf="item.title===enrollmentText.MEDICAL_HISTORY">{{enrollmentAnswers?.medicalHistory}} </p>
+            </div>
+          </div>
+
+          <div *ngIf="dataSource.data?.length">
+            <div class="sectionHeader">{{guardianTitle}}</div>
+                      
+            <section class="studentOrdersWrap" >
+              <section class="scrollTable mat-elevation-z8">
+                <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+
+                  <!-- Name Column -->
+                  <ng-container matColumnDef="name">
+                    <th mat-header-cell *matHeaderCellDef>{{'MEMBERS.NAME' | translate}}</th>
+                    <td mat-cell *matCellDef="let guardian"> {{guardian.displayName}} </td>
+                  </ng-container>
+                
+                  <!-- Age Column -->
+                  <ng-container matColumnDef="age">
+                    <th mat-header-cell *matHeaderCellDef> {{'MEMBERS.AGE' | translate}} </th>
+                    <td mat-cell *matCellDef="let guardian"> {{guardian.age}} yrs </td>
+                  </ng-container>
+                
+                  <!-- relation Column -->
+                  <ng-container matColumnDef="relation">
+                    <th mat-header-cell *matHeaderCellDef> {{'MEMBERS.RELATION' | translate}} </th>
+                    <td mat-cell *matCellDef="let guardian"> {{guardian.relation ?? '-'}} </td>
+                  </ng-container>
+                
+                  <!-- Contact Number Column -->
+                  <ng-container matColumnDef="contactNumber">
+                    <th mat-header-cell *matHeaderCellDef class="emgWidth"> {{'MEMBERS.CONTACT_NUMBER' | translate}} </th>
+                    <td mat-cell *matCellDef="let guardian" class="emgWidth">
+                      {{guardian.mobile ? guardian.mobile : '-'}}
+                      <span *ngIf="guardian.isEmergencyContact" class="redChip">{{'MEMBERS.EMERGRNCY_CONATCT' | translate }}</span>
+                    </td>
+                  </ng-container>
+                
+                  <!-- Address Column -->
+                  <ng-container matColumnDef="address">
+                    <th mat-header-cell *matHeaderCellDef> Address </th>
+                    <td mat-cell *matCellDef="let guardian"> 
+                      {{guardian.address?.locationFullName ?? "-"}}
+                    </td>
+                  </ng-container>
+                
+                  <tr mat-header-row *matHeaderRowDef="displayedColumns;sticky:true;"></tr>
+                  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                </table>
+                
+              </section>
+            </section>
+          </div>
+        </section>
+      </mat-tab>
+    </mat-tab-group>
+  </mat-dialog-content>
+</ng-container>

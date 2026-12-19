@@ -1,0 +1,110 @@
+<!--Need to append invalidEmailInput when email is invalid-->
+<section class='loginSection'>
+  <section class='loginWrap'>
+    <div *ngIf="loginLoader" class="pageLoader">
+      <div class="custom-loader"></div>
+    </div>
+    <div *ngIf="!passwordPopup" class='emailBox'>
+      <div class='logoWrap'>
+        <img src={{partnerLogo}} alt="Company Logo" loading='lazy' />
+      </div>
+      <form [formGroup]="userForm" (ngSubmit)="checkEmail()">
+        <div class='inputWrap'>
+          <p>{{'GLOBAL.ENTER_EMAIL' | translate}}</p>
+          <mat-form-field appearance="outline" class="emailInput">
+            <mat-label>{{'GLOBAL.EMAIL' | translate}}</mat-label>
+            <input formControlName="email" matInput placeholder="{{'GLOBAL.PARENT' | translate}}" type="email" autocomplete="email" required >
+            <mat-error class="err-adjust" *ngIf="f['email']?.hasError('required')">
+              {{'GLOBAL.EMAIL_REQUIRED' | translate}}
+            </mat-error>
+            <mat-error class="err-adjust" *ngIf="f['email']?.hasError('email') || f['email']?.hasError('pattern')">
+              {{'GLOBAL.EMAIL_INVALID' | translate}}
+            </mat-error>
+            <mat-error class="err-adjust" *ngIf="f['email']?.hasError('invalidEmail')">
+              {{'LOGIN.EMAIL_NOT_FOUND' | translate}}
+            </mat-error>
+          </mat-form-field>
+          <!-- <div class='socialIconWrap'>
+          <p> {{'GLOBAL.OR' | translate}}</p>
+          <div class='iconWrap'>
+            <a href="https://www.google.com" target="_blank" rel="noopener noreferrer" underline="none">
+              <img src={{googleIcon}} alt="Gmail">
+            </a>
+            <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" underline="none">
+              <img src={{facebook}} alt="facebook">
+            </a>
+            <a href="https://www.ios.com" target="_blank" rel="noopener noreferrer" underline="none">
+              <img src={{appleicon}} alt="ios">
+            </a>
+          </div>
+        </div> -->
+        </div>
+        <div class='actionWrap'>
+          <button type="submit" class="ctnu-btn" mat-raised-button color="primary"
+            [disabled]="emailDisableCondition()">{{'GLOBAL.CONTINUE' | translate}} <mat-icon>east</mat-icon></button>
+        </div>
+      </form>
+
+    </div>
+    <div *ngIf="passwordPopup" class="passwordWraper">
+      <div class='logoWrap'>
+        <img src={{partnerLogo}} alt="Company Logo" loading='lazy' />
+      </div>
+      <form [formGroup]="passwordForm" (ngSubmit)="loginUser()">
+
+        <div class='inputWrap'>
+          <div (click)="displayMailPopup()" class="emailBackWrap"><mat-icon
+              fontSet="material-icons-outlined">arrow_back</mat-icon><span>{{displayEmail}}</span></div>
+          <p> {{'GLOBAL.ENTER_PASSWORD' | translate}}</p>
+          <mat-form-field appearance="outline" class="psdInput">
+            <mat-label>{{'GLOBAL.PASSWORD' | translate}}</mat-label>
+            <input formControlName="password" matInput type="password" required
+              [type]="passwordHide ? 'password' : 'text'" autocomplete="current-password">
+            <button type="button" mat-icon-button matSuffix (click)="passwordHide = !passwordHide"
+              [attr.aria-label]="'Hide password'" [attr.aria-pressed]="passwordHide">
+              <mat-icon>{{ passwordHide ? "visibility_off" : "visibility" }}</mat-icon>
+            </button>
+            <mat-error class="err-adjust" class="err-adjust" *ngIf="passwordCnt['password']?.hasError('required')">
+              {{'GLOBAL.PASSWORD_REQUIRED' | translate}}
+            </mat-error>
+            <mat-error class="err-adjust" *ngIf="passwordCnt['password']?.hasError('minlength')">
+              {{'GLOBAL.PASSWORD_REQUIRED_LENGTH' | translate}}
+            </mat-error>
+            <mat-error class="err-adjust"
+              *ngIf="!passwordCnt['password']?.hasError('minlength') && passwordCnt['password']?.hasError('pattern')">
+              {{'GLOBAL.INVALID_PASSWORD' | translate}}
+            </mat-error>
+            <mat-error class="err-adjust" *ngIf="passwordCnt['password'].hasError('invalid')">{{'GLOBAL.INVALID_PASSWORD_OR_EMAIL' |
+              translate}}
+            </mat-error>
+          </mat-form-field>
+          <div>
+            <a [routerLink]="['/forgot-password']" class="forGotpsd"> {{'GLOBAL.FORGOT_PASSWORD' | translate}}</a>
+          </div>
+        </div>
+        <div class='actionWrap'>
+          <button type="submit" class="ctnu-btn" mat-raised-button
+            color="primary" [disabled]="passwordDisableCondition()">{{'GLOBAL.SUBMIT' | translate}}</button>
+        </div>
+      </form>
+
+    </div>
+    <!-- <div class="footerText">
+      {{"GLOBAL.FOOTER_TEXT" | translate}}
+    </div> -->
+  </section>
+</section>
+
+<ng-template #signupConfirm>
+  <h2 mat-dialog-title>
+    {{"LOGIN.SIGNUP_CONFIRM_TITLE" | translate}}
+  </h2>
+  <mat-dialog-content>
+    <p>{{"LOGIN.SIGNUP_CONFIRM_CONTENT" | translate}}</p>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button (click)="dialogClose(false)" tabindex="-1">{{"LOGIN.SIGNUP_CONFIRM_CANCEL" | translate}}</button>
+    <button mat-raised-button color='primary' (click)="dialogClose(true)">{{"LOGIN.SIGNUP_CONFIRM_TEXT" |
+      translate}}</button>
+  </mat-dialog-actions>
+</ng-template>

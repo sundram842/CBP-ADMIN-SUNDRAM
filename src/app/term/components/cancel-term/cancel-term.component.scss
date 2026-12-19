@@ -1,0 +1,22 @@
+.formFieldRadioGrp {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: 14px;
+}
+.formFieldsWidth {
+  width: 100%;
+}
+.icon-text-details {
+  display: flex;
+  margin-top: 10px;
+  & .mat-icon {
+    font-size: 20px;
+    margin-right: 5px;
+    color: var(--color25);
+  }
+  .icon-text-intervals {
+    color: var(--color25);
+    font-size: 14px;
+  }
+}

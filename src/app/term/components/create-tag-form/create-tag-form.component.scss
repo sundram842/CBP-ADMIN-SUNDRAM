@@ -1,0 +1,30 @@
+.dialog-header {
+  background: var(--color5);
+}
+.createTagForm {
+  width: 100%;
+  padding: 24px;
+}
+.formFieldsWidth {
+  width: 100%;
+  margin-top: 10px;
+}
+.formFieldsWidthCat {
+  width: 100%;
+}
+.bottom-stepper-align {
+  background: var(--color5);
+}
+.steperbottom {
+  padding: 10px 20px 5px 20px;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: right;
+}
+
+.cancel-btn {
+  border: 1px solid var(--primary-color);
+}
+.create-btn {
+  color: var(--color1);
+}

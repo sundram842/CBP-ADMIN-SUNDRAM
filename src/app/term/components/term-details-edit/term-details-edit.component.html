@@ -1,0 +1,39 @@
+<h2 mat-dialog-title class="dialog-header">
+  {{ 'BATCHES.EDIT_DETAILS' | translate }}
+  <span class="title-text" *ngIf="data.code">&minus;<span class="titleHead">{{ data.code }}</span></span>
+  <a  [mat-dialog-close]><em></em><em></em></a>
+</h2>
+<form [formGroup]="termDetailForm" class="batchDetailsForm">
+<mat-dialog-content>
+    <mat-form-field appearance="outline" class="formFieldsWidth">
+      <mat-label>{{ 'BATCHES.TITLE' | translate }}</mat-label>
+      <input matInput formControlName="title" required />
+      <mat-error class="err-adjust" *ngIf="termDetailForm?.controls?.title?.invalid">
+        {{ getErrorMessage(termDetailForm.controls.title, 'BATCHES.TITLE' | translate) }}
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="formFieldsWidth">
+      <mat-label>{{ 'BATCHES.NOTE' | translate }}</mat-label>
+      <textarea matInput formControlName="notes"></textarea>
+      <mat-error class="err-adjust" *ngIf="termDetailForm?.controls?.notes?.invalid">
+        {{ getErrorMessage(termDetailForm.controls.notes, 'BATCHES.NOTE' | translate) }}
+      </mat-error>
+    </mat-form-field>
+    <!-- <app-tag-autocomplete
+      appearance="outline"
+      #tagAutoComplete
+      [formGroup]="termDetailForm"
+      (tagsType)="selectedTag($event)"/> -->
+</mat-dialog-content>
+<mat-dialog-actions  align="end">
+  <button
+    [disabled]="!updatePlans"
+    mat-raised-button
+    color="primary"
+    (click)="editTermDetails()"
+  >
+    {{ 'GLOBAL.UPDATE' | translate }}
+  </button>
+</mat-dialog-actions>
+</form>
+

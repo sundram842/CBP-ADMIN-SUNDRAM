@@ -1,0 +1,137 @@
+<h2 mat-dialog-title class="dialog-header">
+  {{ header | titlecase }}
+  <!-- <span class="underscore" *ngIf="defaultLocation"> &minus;</span>
+  <span *ngIf="defaultLocation" class="title-text">{{ defaultLocation }}</span>
+  <a  [mat-dialog-close]><em></em><em></em></a> -->
+
+  <span class="title-text" *ngIf="LocationName">&minus;<span class="titleHead">{{ LocationName }}</span></span>
+  <a class="customclosebtn" [mat-dialog-close]="false"><em></em><em></em></a>
+</h2>
+
+<mat-dialog-content>
+  <mat-horizontal-stepper #stepper class="customstepper" [linear]="true" (selectionChange)="onStapeChange($event)">
+    <mat-step #batchDetailStep [stepControl]="batchForm" [completed]="detailsEnable">
+      <form [formGroup]="batchForm" class="stepOne">
+        <div class="stpebody">
+          <ng-template matStepLabel>{{ 'BATCHES.TERM_DETAILS' | translate }}</ng-template>
+
+          <mat-form-field appearance="outline" class="title">
+            <mat-label>{{ 'BATCHES.TITLE' | translate }}</mat-label>
+            <input matInput formControlName="title" required />
+            <mat-error *ngIf="batchForm.controls.title.invalid">
+              {{ getErrorMessage(batchForm.controls.title, 'BATCHES.TITLE' | translate) }}
+            </mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="">
+            <mat-label>{{ 'BATCHES.NOTE' | translate }}</mat-label>
+            <textarea matInput formControlName="notes" (focus)="visibility()" (blur)="showDescription()"
+              placeholder="{{ 'BATCHES.TERM_NOTE_DESCRIPTION' | translate }}"></textarea>
+
+            <mat-error *ngIf="batchForm.controls.notes.invalid">
+              {{ getErrorMessage(batchForm.controls.notes, 'BATCHES.NOTE' | translate) }}
+            </mat-error>
+          </mat-form-field>
+        </div>
+        <div class="steperbottom">
+          <button [disabled]="!detailsEnable" mat-raised-button color="primary" class="pull-right" (click)="getTitle()">
+            {{ 'LOGIN.NEXT' | translate }}
+          </button>
+        </div>
+      </form>
+    </mat-step>
+    <mat-step #frequencyStep [stepControl]="batchForm" [completed]="scheduleEnable">
+      <form [formGroup]="batchForm" class="stepTwo">
+        <div class="stpebody">
+          <ng-template matStepLabel>{{ 'BATCHES.SCHEDULE' | translate }}</ng-template>
+          <mat-form-field appearance="outline" class="">
+            <mat-label>{{ 'BATCHES.START_DATE' | translate }}</mat-label>
+            <input matInput [matDatepicker]="picker" [min]="minDate" formControlName="startDate" (click)="picker.open()"
+              (keydown)="onInputKeyDown($event)" placeholder="Start Date" required />
+            <mat-datepicker-toggle appearance="outline" matSuffix [for]="picker"
+              (click)="clearInvalidDate()"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+            <mat-error *ngIf="batchForm?.controls?.startDate?.invalid">
+              {{ getErrorMessage(batchForm.controls.startDate, 'BATCHES.START_DATE' | translate,'BATCHES.END_DATE' |
+              translate,'before') }}
+            </mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="">
+            <mat-label>{{ 'BATCHES.END_DATE' | translate }}</mat-label>
+            <input matInput [min]="batchForm?.controls?.startDate?.value" [matDatepicker]="picker1"
+              (click)="picker1.open()" (keydown)="onInputKeyDown($event)" formControlName="endDate"
+              placeholder="End Date" required />
+            <mat-datepicker-toggle matSuffix [for]="picker1" (click)="clearInvalidDate()"></mat-datepicker-toggle>
+            <mat-datepicker #picker1></mat-datepicker>
+            <mat-error *ngIf="batchForm?.controls?.endDate?.invalid">
+              {{ getErrorMessage(batchForm.controls.endDate, 'BATCHES.END_DATE' | translate,'BATCHES.START_DATE' |
+              translate,'after') }}
+            </mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="">
+            <mat-label class="formFieldRadioGrp">{{ 'BATCHES.PAY_SCALE' | translate }}</mat-label>
+            <mat-select formControlName="payCycle">
+              <mat-option *ngFor="let pay of payCycle" [value]="pay" [disabled]="disablePayCycle && pay.id !== 1" >
+                {{pay.name}}
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="batchForm?.controls?.payCycle?.invalid">
+              {{
+              getErrorMessage(
+              batchForm.controls.payCycle,
+              'BATCHES.PAY_SCALE' | translate
+              )
+              }}
+            </mat-error>
+          </mat-form-field>
+          <div *ngIf="batchForm?.controls?.startDate?.value && batchForm?.controls?.endDate?.value"
+            class="icon-text-details">
+            <div><mat-icon fontSet="material-icons-outlined">info</mat-icon></div>
+            <div>
+              <span class="icon-text-intervals">{{ 'BATCHES.THE_TERM' | translate }}
+                <ng-container>({{header}})</ng-container>
+                <ng-container> {{ 'BATCHES.BATCH_START' | translate }} </ng-container>
+                <ng-container *ngIf="initialDate">{{ initialDate }}</ng-container>
+                <ng-container>-</ng-container>
+                <ng-container *ngIf="finalDate">{{ finalDate }}</ng-container>
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="steperbottom">
+          <button class="back-btn" mat-stroked-button color="primary" matStepperPrevious tabindex="-1">
+            {{ 'GLOBAL.BACK' | translate }}
+          </button>
+          <button [disabled]="!scheduleEnable" mat-raised-button color="primary" class="pull-right"
+            (click)="getDataForSummary()" matStepperNext>
+            {{ 'LOGIN.NEXT' | translate }}
+          </button>
+        </div>
+      </form>
+    </mat-step>
+    <mat-step [stepControl]="batchForm">
+      <form [formGroup]="batchForm" class="">
+        <div class="stpebody">
+          <ng-template matStepLabel>{{ 'BATCHES.SUMMARY' | translate }}</ng-template>
+          <ng-container *ngIf="showError">
+            <div class="termFrequency">
+              <mat-error class="cautionIconDetails"><mat-icon
+                  fontSet="material-icons-outlined">warning_amber</mat-icon><span
+                  class="errmsgText">{{'BATCHES.TERM_FREQUENCY_CONFLICT' | translate}} {{title}}</span></mat-error>
+            </div>
+          </ng-container>
+          <app-term-summary *ngIf="summaryData !== undefined" [summaryData]="summaryData" />
+        </div>
+
+        <div class="steperbottom">
+          <button class="back-btn" mat-stroked-button color="primary" matStepperPrevious tabindex="-1">
+            {{ 'GLOBAL.BACK' | translate }}
+          </button>
+          <button [disabled]="updateDisableCondition()" mat-raised-button color="primary" class="pull-right"
+            (click)="addNewBatch()" matStepperNext>
+            {{ 'GLOBAL.CREATE' | translate }}
+          </button>
+        </div>
+      </form>
+    </mat-step>
+  </mat-horizontal-stepper>
+</mat-dialog-content>

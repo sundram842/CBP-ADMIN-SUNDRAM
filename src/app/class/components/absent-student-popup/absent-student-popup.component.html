@@ -1,0 +1,20 @@
+<!-- <p>absent-student-popup works!</p> -->
+<h2 mat-dialog-title>
+  Absent Student
+  <a [mat-dialog-close]><em></em><em></em></a>
+</h2>
+<mat-dialog-content>
+    <form [formGroup]="absentStudentForm">
+      <mat-label>{{"SESSION.ABSENT_TEXT"| translate}}</mat-label>
+      <mat-radio-group class="formFieldRadioGrp" formControlName="absentReason">
+          <mat-radio-button  class="formFieldRadioBtn" *ngFor="let res of reasons" [value]="res.reason">{{res.reason}}</mat-radio-button>
+      </mat-radio-group>
+      <mat-form-field appearance="outline" class="formFieldsWidth">
+          <mat-label>{{"BATCHES.REASON_NOTE"| translate}}</mat-label>
+          <textarea matInput formControlName="absentNote"></textarea>
+      </mat-form-field>
+    </form>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-raised-button color="primary" class="pull-right" (click)="absentResponse()">Save response</button>
+  </mat-dialog-actions>

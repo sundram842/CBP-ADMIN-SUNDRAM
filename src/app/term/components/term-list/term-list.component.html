@@ -1,0 +1,99 @@
+<ng-container *ngIf="selectedView === termView.LIST_VIEW && terms?.length">
+  <button mat-fab color="primary" class="addBtn" (click)="addBatch()"
+    *ngIf="termPermission.ADMIN_CREATE_TERM | findIndex : permission?.actions?.term">
+    <mat-icon>add</mat-icon>
+  </button>
+</ng-container>
+
+<section class="mat-btn-toggle-grp-details">
+  <div class="mat-btn-toggle-grp">
+    <div class="toggle-btn-grp-sec">
+      <div class="list-grid-btn">
+
+      </div>
+    </div>
+    <div class="date-range">
+      <h3>
+        <ng-container *ngIf="selectedView === termView.LIST_VIEW ">
+          <mat-icon mat-icon-button (click)="previousYear()">chevron_left</mat-icon>
+          {{ viewDate | date:"y"}}
+          <mat-icon (click)="nextYear()">chevron_right</mat-icon>
+        </ng-container>
+        <ng-container *ngIf="selectedView === termView.GRID_VIEW && terms?.length">
+          <mat-icon mat-icon-button mwlCalendarPreviousView [view]="view" [(viewDate)]="viewDate"
+            (viewDateChange)="closeOpenMonthViewDay()">chevron_left</mat-icon>
+          {{ viewDate | date:"MMM y"}}
+          <mat-icon mat-icon-button mwlCalendarNextView [view]="view" [(viewDate)]="viewDate"
+            (viewDateChange)="closeOpenMonthViewDay()">chevron_right</mat-icon>
+        </ng-container>
+      </h3>
+    </div>
+  </div>
+</section>
+<section *ngIf="selectedView === termView.LIST_VIEW && !termsLoading && terms?.length">
+  <section class="scrollTable mat-elevation-z8">
+    <table mat-table [dataSource]="dataSource">
+      <ng-container matColumnDef="code">
+        <th mat-header-cell *matHeaderCellDef>{{ 'BATCHES.TERM_CODE' | translate }}</th>
+        <td mat-cell *matCellDef="let element">{{ element.code }}</td>
+      </ng-container>
+      <ng-container matColumnDef="title">
+        <th mat-header-cell *matHeaderCellDef>{{ 'BATCHES.TERM_TITLE' | translate }}</th>
+        <td mat-cell *matCellDef="let element">{{ element.title }}</td>
+      </ng-container>
+      <ng-container matColumnDef="dates">
+        <th mat-header-cell *matHeaderCellDef>{{ 'BATCHES.TERM_DURATION' | translate }}</th>
+        <td mat-cell *matCellDef="let element">{{ element.startDate| date }} to {{element.endDate| date}}</td>
+      </ng-container>
+      <!-- <ng-container matColumnDef="location">
+        <th mat-header-cell *matHeaderCellDef>{{ 'BATCHES.LOCATION' | translate }}</th>
+        <td mat-cell *matCellDef="let element">{{ element.location }}</td>
+      </ng-container> -->
+      <ng-container matColumnDef="runningStatus">
+        <th mat-header-cell *matHeaderCellDef class="status">{{ 'BATCHES.RUNNING_STATUS' | translate }}</th>
+        <td mat-cell *matCellDef="let element" class="status">
+          <span [ngClass]="{
+            'greenChip': element.runningStatus === 'inprogress',
+            'grayChip': element.runningStatus === 'completed',
+            'blueChip': element.runningStatus === 'upcoming'
+        }">{{element.runningStatus}}</span>
+        </td>
+      </ng-container>
+      <!-- <ng-container matColumnDef="recurringStatus">
+        <th mat-header-cell *matHeaderCellDef>{{ 'BATCHES.RECURRING_TERM' | translate }}</th>
+        <td mat-cell *matCellDef="let element">{{ element.recurring }}</td>
+      </ng-container> -->
+      <ng-container matColumnDef="classes">
+        <th mat-header-cell *matHeaderCellDef class="batch-width">{{ 'BATCHES.BATCH_COUNT' | translate }}</th>
+        <td mat-cell *matCellDef="let element" class="batch-count">{{ element.batches ?? '-' }}</td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns" (click)="openTermDetail(row)"></tr>
+    </table>
+  </section>
+</section>
+<!-- <div>
+  <mat-spinner
+    class="custmloader"
+    *ngIf="termsLoading"
+    diameter="80"
+    strokeWidth="5"
+  ></mat-spinner>
+</div> -->
+
+<div class="no-content" *ngIf="!termsLoading && !terms?.length">
+  <P *ngIf="user?.role !== employeeRole.TENANT_INSTRUCTOR">{{'TERMS.NO_CONTENT' | translate}}</P>
+  <P *ngIf="user?.role === employeeRole.TENANT_INSTRUCTOR">{{'TERMS.YOU_CURRENTLY_HAVE_NO_TERM' | translate}}</P>
+  <button mat-raised-button color="primary" *ngIf="(termPermission.ADMIN_CREATE_TERM | findIndex : permission?.actions?.term) && getDate()" (click)="addBatch()">
+    {{'TERMS.CREATE_TERMS' | translate}}
+  </button>
+</div>
+
+<div *ngIf="termsLoading" class="pageLoader">
+  <div class="custom-loader"></div>
+</div>
+
+<div *ngIf="showError" class="norecord">
+  <p>{{ errorMessage }}</p>
+</div>
+<app-term-calendar *ngIf="selectedView === termView.GRID_VIEW" [viewDate]="viewDate" />

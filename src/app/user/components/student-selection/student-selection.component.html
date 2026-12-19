@@ -1,0 +1,60 @@
+<section class='studentSelectionWrap' *ngIf="eligibleUsers && eligibleUsers.length">
+    <section class='titleWrap'>
+        <button mat-stroked-button (click)="backNavigation()"> 
+            <mat-icon>chevron_left</mat-icon>{{'GLOBAL.BACK' | translate}}</button>
+        <h2 class='title'>{{'STUDENT_SELECTION.SELECT_STUDENT' | translate}}</h2>
+        <div class='carousel-btns' *ngIf="eligibleUsers.length > 4">
+            <button mat-icon-button (click)="navigateCarousel('left')"><mat-icon>chevron_left</mat-icon></button>
+            <div style="height: 22px; border:1px solid var(--color1)"></div>
+            <button mat-icon-button (click)="navigateCarousel('right')"><mat-icon>chevron_right</mat-icon></button>
+        </div>
+        <div class="tempElement" *ngIf="eligibleUsers.length < 4">
+
+        </div>
+    </section>
+    <section class="contentPart">
+        <section class="scheduleWraper">For "{{ batch?.title ?? "-" }}
+            (<ng-container *ngIf="batch?.startDate">{{
+                (batch?.startDate | date : "hh:mm") ?? "-"
+                }}</ng-container>
+            <span>&nbsp;{{ "BATCH.TO" | translate }}&nbsp;</span>
+            <ng-container *ngIf="batch?.endDate">{{
+                (batch?.endDate | date : "hh:mm") ?? "-"
+                }}</ng-container>)"
+        </section>
+        <section class="sliderWrap" >
+            <div class="containersWraper">
+               <div class="studentCardWraper" *ngFor="let student of eligibleUsers ">
+            <app-student-selection-card (isSelectCard)="selectedMember($event)" (studentId)="getStudentId($event)" [studentData]="student"
+                *ngIf="!eligibleUsersLoader && eligibleUsers" [selectedId]="latestSelectedId"></app-student-selection-card>
+            </div>
+            </div>
+        </section>
+        <section class='addStudent-btn'>
+            <button mat-stroked-button color="primary" (click)="addStudent()">&plus;&nbsp;{{'STUDENT_SELECTION.ADD_STUDENT' |
+                translate}}</button>
+        </section>
+        <section class="join-btn" *ngIf="!getEnrollmentAnswers()">
+            <button [disabled]="!selectedUser" mat-raised-button color="primary" (click)="enroll()">
+                {{
+                    (batch?.waitList
+                        ? 'STUDENT_SELECTION.JOIN_WAITLIST'
+                        : 'STUDENT_SELECTION.ENROLL'
+                    ) | translate
+                }}
+            </button>
+        </section>
+        <section class="join-btn" *ngIf="getEnrollmentAnswers()">
+            <button [disabled]="!selectedUser" mat-raised-button color="primary" (click)="navigate()">
+                {{'STUDENT_SELECTION.CONTINUE'| translate }}
+            </button>
+        </section>
+        
+    </section>
+</section>
+<div *ngIf="eligibleUsersLoader" class="pageLoader">
+    <div class="lds-dual-ring"></div>
+</div>
+<div *ngIf="showError">
+{{errorMessage}}
+</div>

@@ -1,0 +1,38 @@
+<div *ngIf="orderLoader" class="pageLoader">
+  <div class="custom-loader"></div>
+</div>
+
+<section class="studentOrdersWrap">
+  <section *ngIf="!orderLoader" class="scrollTable mat-elevation-z8">
+    <table mat-table [dataSource]="dataSource">
+      <ng-container matColumnDef="orderId">
+        <th mat-header-cell *matHeaderCellDef>{{'STUDENTS.ORDER_ID'| translate}}</th>
+        <td mat-cell *matCellDef="let element">#{{ element?.orderReference ?? '-' }}</td>
+      </ng-container>
+      <ng-container matColumnDef="enrolledBatches">
+        <th mat-header-cell *matHeaderCellDef>{{'STUDENTS.ENROLLED_BATCHES'| translate}}</th>
+        <td mat-cell *matCellDef="let element">{{ displayBatchTitle(element.items) }}</td>
+      </ng-container>
+      <ng-container matColumnDef="planOpted">
+        <th mat-header-cell *matHeaderCellDef>{{'STUDENTS.PLAN_OPTED'| translate}}</th>
+        <td mat-cell *matCellDef="let element">{{ displayPlanTitle(element.items) }}</td>
+      </ng-container>
+      <ng-container matColumnDef="enrolledBy">
+        <th mat-header-cell *matHeaderCellDef>{{'STUDENTS.ENROLLED_BY'| translate}}</th>
+        <td mat-cell *matCellDef="let element">{{ element.owner.displayName }}</td>
+      </ng-container>
+      <ng-container matColumnDef="enrolledDate">
+        <th mat-header-cell *matHeaderCellDef>{{'STUDENTS.ENROLLED_DATE'| translate}}</th>
+        <td mat-cell *matCellDef="let element">{{element.paidOn | date}}</td>
+      </ng-container>
+      <ng-container matColumnDef="amount">
+        <th mat-header-cell *matHeaderCellDef>{{'STUDENTS.AMOUNT'| translate}}</th>
+        <td mat-cell *matCellDef="let element">{{element.priceBreakUp.totalPrice | currency}}</td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns;sticky: true"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns" (click)="openEnrollmentDetailsPopup(row.orderId)">
+      </tr>
+    </table>
+    <div class="noClasses" *ngIf="noEnrollments">{{ 'CLASSES.ERROR.no_records' | translate }}</div>
+  </section>
+</section>

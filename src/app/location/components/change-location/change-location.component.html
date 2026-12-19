@@ -1,0 +1,98 @@
+<div *ngIf="loader" class="pageLoader">
+  <div class="custom-loader"></div>
+</div>
+<h2 mat-dialog-title class="dialog-header">
+  <ng-container *ngIf="!data; else manageLocation">
+    {{ 'LOCATION.CHANGE_LOCATION' | translate }}
+  </ng-container>
+  <ng-template #manageLocation>
+    {{'EMPLOYEE.ASSIGN_LOCATION'| translate}}
+      <span class="title-text">&minus;<span class="titleHead">{{ employeeDetails?.employmentId || '-' }}</span></span>
+      <span [ngClass]="{
+        'greenChip': employeeDetails?.status === employeeStatus.ACTIVE,
+        'greyChip': employeeDetails?.status === employeeStatus.INACTIVE,
+        'orangeChip': employeeDetails?.status === employeeStatus.REGISTER
+      }">
+        {{ (employeeDetails?.status || '-') | titlecase }}
+      </span>
+  </ng-template>
+  
+  <a [mat-dialog-close]><em></em><em></em></a>
+</h2>
+<mat-dialog-content>
+  <section class="location-scroll">
+    <div class="add-new-student">
+      <div>
+        <p class="switch-location" *ngIf="locationList && locationList.length && !data">
+          {{ 'LOCATION.change_location_header' | translate }}
+        </p>
+        <p class="switch-location" *ngIf="data">
+          {{ 'EMPLOYEE.ASSIGN_LOCATION_INFO' | translate: { employee: employeeDetails?.firstName || '' } }}
+        </p>
+      </div>
+      <!-- <button class="add-btn-details" (click)="addLocation()">
+      <mat-icon>add</mat-icon>
+      <span class="add-new-loc">{{"LOCATION.ADD_NEW_LOCATION" | translate}}</span>
+    </button> -->
+    </div>
+    <ng-container *ngIf="data; else changeLocation">
+       <ul>
+        <li  class="formFieldRadioGrp">
+        <mat-checkbox color="primary" class="formFieldRadioBtn"
+        *ngFor="let location of locationList" [checked]="isLocationSelected(location.id)" (change)="onCheckboxChange(location.id, $event)"
+         >
+          <div class="locationWrapper">
+            <span class="location-name"
+              >{{ location.displayName.toLocaleLowerCase() | titlecase }}
+              <span class="greenChip" *ngIf="isLocationSelected(location.id)">
+             {{'EMPLOYEE.CURRENTLY_ASSIGNED'| translate}}</span>
+            </span>
+          </div>
+          <div>
+            <span class="loc-address">{{ location.locationFullName }} </span>
+          </div>
+      </mat-checkbox>
+        </li>
+       </ul>
+    </ng-container>
+    <ng-template #changeLocation>
+      <mat-radio-group class="formFieldRadioGrp" [(ngModel)]="selectedLocation">
+        <!-- [disabled]="location.status === 'inactive'" -->
+        <mat-radio-button
+          class="formFieldRadioBtn"
+          *ngFor="let location of locationList"
+          [value]="location"
+        >
+          <div class="locationWrapper">
+            <span class="location-name"
+              >{{ location.displayName }}
+              <span class="redChip" *ngIf="location.status === 'inactive'">{{
+                location.status
+              }}</span>
+            </span>
+            <!-- <button class="edit-btn-details" (click)="editLocation(location)" mat-button color="primary">
+            <span class="loc-edit">{{"GLOBAL.EDIT"| translate}}</span>
+          </button> -->
+            <!-- <a class="edit-btn-details" (click)="editLocation(location)"
+              ><span class="loc-edit">{{ 'GLOBAL.EDIT' | translate }}</span></a
+            > -->
+          </div>
+          <div>
+            <span class="loc-address">{{ location.locationFullName }} </span>
+          </div>
+        </mat-radio-button>
+      </mat-radio-group>
+    </ng-template>
+  </section>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button
+    [disabled]="!selectedLocation"
+    mat-raised-button
+    color="primary"
+    class="pull-right"
+    (click)="updateAndChangeLocation()"
+  >
+    {{ data ? ('EMPLOYEE.ASSIGN'|translate) : ('LOCATION.CHANGE_LOCATION' | translate) }}
+  </button>
+</mat-dialog-actions>

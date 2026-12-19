@@ -1,0 +1,59 @@
+<!-- <div class="containersWraper"> -->
+
+<div (click)="selectCard(studentData)" [ngClass]="{selected: isSelected(studentData.id,studentData.eligible) }">
+  <ng-container *ngIf="studentData">
+    <h2 [ngClass]="{disabled: !studentData.eligible}">
+      {{ (studentData.firstName[0] | uppercase) ?? '-'
+      }}{{ (studentData.lastName[0] | uppercase) ?? '-' }}
+    </h2>
+    <div>
+      <div class="nameWrap" [ngClass]="{disabled: !studentData.eligible}">
+        {{ studentData.firstName  }} {{ studentData.lastName  }}
+      </div>
+      <div class="ageWrap" [ngClass]="{disabled: !studentData.eligible}">
+        {{ (studentData.age | number: '2.0-0') ?? '-' }}
+        {{ 'STUDENT_SELECTION.YEAR' | translate }},
+        {{ (studentData.gender | titlecase) ?? '-' }}
+      </div>
+      <ng-container>
+        <div class="grayChip customChip" [matMenuTriggerFor]="menu" *ngIf="studentData.reasons">
+          <span>{{ 'STUDENT_SELECTION.' + studentData.reasons[0] | translate }} </span>
+          <ng-container *ngIf="(studentData.reasons?.length ?? 0) > 1" (click)="$event.stopPropagation()">
+            <span class="transform-none">&nbsp;&amp; {{"GLOBAL.MORE" | translate}} </span>
+            <mat-icon>chevron_right</mat-icon>
+          </ng-container>
+        </div>
+
+        <!--?More btn-->
+        <!-- <div *ngIf="(studentData.reasons?.length ?? 0) > 1" (click)="$event.stopPropagation()">
+            <a mat-button [matMenuTriggerFor]="menu">
+              <span>&plus;&nbsp;<span>{{(studentData.reasons?.length ?? 0) - 1}}</span>&nbsp;more</span>
+            </a>
+          </div> -->
+
+        <!--?Reasons Menu-->
+
+
+        <mat-menu #menu="matMenu" class="mat-elevation-z4">
+          <!-- <button mat-icon-button (click)="closeMenu(menu)">
+              <mat-icon>close</mat-icon>
+            </button> -->
+          <div class="moreEventMenu" *ngIf="studentDataReasonsLength()">
+            <h6 class="sectionheader">Reasons</h6>
+            <a (click)="closeMenu(menu)" class="customclosebtn"><em></em><em></em></a>
+            <div *ngFor="let reason of studentData.reasons; let i = index">
+              <p class="reasonsTwocolos" *ngIf="i>0">
+                <mat-icon fontSet="material-icons-outlined">info</mat-icon>
+                <span>{{
+                  'STUDENT_SELECTION.' + reason | translate
+                  }}</span>
+              </p>
+            </div>
+          </div>
+        </mat-menu>
+      </ng-container>
+    </div>
+  </ng-container>
+</div>
+
+<!-- </div> -->

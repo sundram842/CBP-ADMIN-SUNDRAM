@@ -1,0 +1,68 @@
+<h2 class="dialog-header">
+  <div class="headerElements">
+    <div class="icon-header">
+      <mat-icon (click)="navigateToBatches()">chevron_left</mat-icon>
+      <div class="time-stamp-details">
+        {{classDetails?.start | date : 'MMM dd, yyyy'}}
+        <span class="time-minus">&minus;</span>
+        <a [href]="'batches/' + classDetails?.batchId" target="_blank" matTooltip = "{{'CLASSES.OPEN_NEW_WINDOW' | translate}}" matTooltipPosition="above">
+          <span class="title-text">
+            {{(classDetails?.title ?? "-") | titlecase}}
+          </span>
+          <span class="new-screen-icon">
+            <!-- <mat-icon>open_in_new</mat-icon> -->
+          </span>
+        </a>
+        <span [ngClass]="{
+            'greenChip': classDetails?.status === classAction.ONGOING,
+            'yellowChip': classDetails?.status === classAction.YET_TO_START ,
+            'grayChip': classDetails?.status === classAction.COMPLETED,
+            'orangeChip': classDetails?.status === classAction.CANCELLED}" class="classStatus">{{classDetails?.status
+          ===
+          classAction.YET_TO_START ? ('CLASSES.YET_TO_START'|translate) :( classDetails?.status |
+          titlecase)}}</span>
+      </div>
+    </div>
+    <div>
+      <ng-container *ngIf="classDetails?.instructor?.id === permission?.userId">
+        <span *ngIf="classDetails?.status === classAction.YET_TO_START && (classPermission.ADMIN_MARK_CLASS_AS_STARTED | findIndex : permission?.actions?.class)"><button class="start-class" mat-button
+            (click)="openStartClassPopup(classCancel.START_CLASS, classDetails.id, classDetails.start)">
+            {{"CLASSES.START_CLASS"| translate}}
+          </button></span>
+        <span *ngIf="classDetails?.status === classAction.ONGOING && (classPermission.ADMIN_MARK_CLASS_AS_COMPLETED | findIndex : permission?.actions?.class)"><button class="mark-as-completed" mat-button
+            (click)="openStartClassPopup(classCancel.COMPLETE_CLASS, classDetails.id, classDetails.start)">
+            {{"CLASSES.MARK_AS_COMPLETED"| translate}} </button></span>
+      </ng-container>
+      <span *ngIf="classDetails?.status !== classAction.CANCELLED && classDetails?.status !== classAction.COMPLETED && (classPermission.ADMIN_CANCEL_CLASS | findIndex : permission?.actions?.class)"><button class="cancel-class" mat-button
+          (click)="cancelSession(classCancel.CLASS_CANCELLATION,classDetails)">
+          {{"CLASSES.CANCEL_SESSION"| translate}} </button></span>
+    </div>
+  </div>
+</h2>
+
+
+
+<mat-tab-group animationDuration="0ms" [(selectedIndex)]="selectedTabIndex" mat-stretch-tabs="false"
+  mat-align-tabs="start">
+  <mat-tab label="OVERVIEW">
+    <div class="scrollTable" *ngIf="selectedTabIndex === 0">
+      <app-class-view [classId]="classId" (details)=getClassDetails($event)></app-class-view>
+    </div>
+  </mat-tab>
+  <mat-tab label="ATTENDANCE">
+    <section *ngIf="selectedTabIndex === 1">
+      <app-attendance [sessionId]="classId" [classDetails]="classDetails" [permission]="permission"></app-attendance>
+    </section>
+  </mat-tab>
+  <mat-tab>
+    <ng-template mat-tab-label>
+      <span class="custom-label">
+        {{ 'CLASS_UPDATES.UPDATES' | translate }} <span class="comments-count">{{ classDetails?.classNotifications || 0
+          }}</span>
+      </span>
+    </ng-template>
+    <section class="customView" *ngIf="selectedTabIndex === 2">
+      <app-class-updates [instructorId]="instructorId" [classDetails]="classDetails" [permission]="permission" (classNotificationCount)="classNotifications($event)"></app-class-updates>
+    </section>
+  </mat-tab>
+</mat-tab-group>

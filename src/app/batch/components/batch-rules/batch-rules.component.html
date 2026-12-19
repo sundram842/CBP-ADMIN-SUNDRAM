@@ -1,0 +1,36 @@
+<h2 mat-dialog-title class="dialog-header">
+  {{ 'CLASSES.EDIT_RULES' | translate }}
+  <span *ngIf="data.title" class="title-text">&minus;<span class="titleHead">{{data.title}}</span></span>
+  <a [mat-dialog-close]><em></em><em></em></a>
+</h2>
+<mat-dialog-content>
+  <form [formGroup]="classRulesForm" class="form-class">
+    <mat-form-field appearance="outline" class="min-age-width">
+      <mat-label>{{ 'CLASSES.MIN_AGE' | translate }}</mat-label>
+      <input type="number" matInput formControlName="minAge" required (keyup)="onAgeChange()" />
+      <mat-error class="err-adjust" *ngIf="classRulesForm.controls.minAge.invalid">
+        {{ getErrorMessage(classRulesForm.controls.minAge, 'CLASSES.MIN_AGE' | translate) }}
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="max-age-width">
+      <mat-label>{{ 'CLASSES.MAX_AGE' | translate }}</mat-label>
+      <input type="number" matInput formControlName="maxAge" required (keyup)="onAgeChange()" />
+      <mat-error class="err-adjust" *ngIf="classRulesForm.controls.maxAge.invalid">
+        {{ getErrorMessage(classRulesForm.controls.maxAge, 'CLASSES.MAX_AGE' | translate) }}
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="gender-width">
+      <mat-label>Gender</mat-label>
+      <mat-select formControlName="gender">
+        <mat-option *ngFor="let qualifier of qualifiers" [value]="qualifier.name">{{ qualifier.name }}</mat-option>
+      </mat-select>
+      <mat-error class="err-adjust" *ngIf="classRulesForm.controls.gender.invalid">
+        {{ getErrorMessage(classRulesForm.controls.gender, 'CLASSES.GENDER' | translate) }}
+      </mat-error>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-raised-button color="primary" [disabled]="!updateEnable" (click)="editRules()">{{ 'BATCHES.UPDATE' |
+    translate }}</button>
+</mat-dialog-actions>

@@ -1,0 +1,14 @@
+<h2 mat-dialog-title>
+    {{"EDIT_CONFIRMATION.CONFIRMATION" | translate}}
+</h2>
+<mat-dialog-content>
+    <p>{{ 'EDIT_CONFIRMATION.CONFIRMATION_MESSAGE' | translate: { conflict: data } }}</p>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-raised-button tabindex="-1" color='primary' class="yesBtn" (click)="dialogOpen(true)">
+        {{"EDIT_CONFIRMATION.YES" | translate}}
+    </button>
+    <button mat-stroked-button tabindex="-1" color='primary' class="noBtn" (click)="dialogClose(false)">
+        {{"EDIT_CONFIRMATION.NO" | translate}}
+    </button>
+</mat-dialog-actions>

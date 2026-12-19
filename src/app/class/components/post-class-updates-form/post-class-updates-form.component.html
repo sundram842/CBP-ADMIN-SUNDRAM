@@ -1,0 +1,53 @@
+<div *ngIf="loader" class="pageLoader">
+  <div class="custom-loader"></div>
+</div>
+
+<h2 mat-dialog-title class="dialog-header">
+  {{'CLASS_UPDATES.NEW_UPDATE' | translate}}
+  <!-- <span class="title-text">&minus;<span class="titleHead"></span>
+    {{(classDetails?.title ?? "-") | titlecase}}
+    <span [ngClass]="{
+      'greenChip': classDetails?.status === classAction.ONGOING,
+      'yellowChip': classDetails?.status === classAction.YET_TO_START ,
+      'grayChip': classDetails?.status === classAction.COMPLETED,
+      'orangeChip': classDetails?.status === classAction.CANCELLED}">{{classDetails?.status ===
+      classAction.YET_TO_START ? ('CLASSES.YET_TO_START'|translate) :( classDetails?.status |
+      titlecase)}}</span>
+  </span> -->
+  <a [mat-dialog-close]><em></em><em></em></a>
+</h2>
+<form [formGroup]="classUpdatesForm" class="batchDetailsForm">
+  <mat-dialog-content>
+    <section class="info-Sticker">
+      <p>{{'BATCHES.UPDATE' | translate}} {{'CLASS_UPDATES.FOR'|translate}}&nbsp;{{(classDetails?.start ?? "-")|
+        date :
+        'MMM dd, yyyy'}} ({{(classDetails?.title ?? "-") | titlecase}})</p>
+    </section>
+    <section class="contentWrap">
+      <mat-form-field appearance="outline" class="formFieldsWidth">
+        <mat-label>{{'CLASS_UPDATES.SUBJECT' | translate}}</mat-label>
+        <input matInput formControlName="subject" required />
+        <mat-error class="err-adjust" *ngIf="classUpdatesForm?.controls?.subject?.invalid">
+          {{ getErrorMessage(classUpdatesForm.controls.subject, 'subject' ) }}
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="formFieldsWidth">
+        <mat-label>{{'CLASS_UPDATES.COMMENT' | translate}}</mat-label>
+        <textarea matInput formControlName="comment" required></textarea>
+        <mat-error class="err-adjust" *ngIf="classUpdatesForm?.controls?.comment?.invalid">
+          {{ getErrorMessage(classUpdatesForm.controls.comment, 'comment') }}
+        </mat-error>
+      </mat-form-field>
+      <div class="icon-text-details">
+        <mat-icon fontSet="material-icons-outlined">info</mat-icon> <span class="icon-text-intervals">
+          {{'CLASS_UPDATES.INFO_TEXT' | translate}}
+        </span>
+      </div>
+    </section>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button [disabled]="!classUpdatesForm.valid" mat-raised-button color="primary" (click)="postClassComment()">
+      {{'CLASS_UPDATES.ADD_COMMENT' | translate}}
+    </button>
+  </mat-dialog-actions>
+</form>

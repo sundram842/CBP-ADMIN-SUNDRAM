@@ -1,0 +1,102 @@
+<!-- <p>sessions works!</p> -->
+<!-- <div>
+    <mat-spinner class="custmloader" *ngIf="classLoader" diameter="80" strokeWidth="5"></mat-spinner>
+</div> -->
+<div *ngIf="classLoader" class="pageLoader">
+    <div class="custom-loader"></div>
+</div>
+<section>
+    <section *ngIf="sessionList && !classLoader" class="scrollTable mat-elevation-z8">
+        <table mat-table [dataSource]="sessionList">
+            <ng-container matColumnDef="serialNumber">
+                <th class="column-alignment" mat-header-cell *matHeaderCellDef>{{"CLASSES.NO"| translate}}</th>
+                <td class="column-alignment" mat-cell *matCellDef="let element; let i = index">{{ i + 1 }}</td>
+            </ng-container>
+            <ng-container matColumnDef="title">
+                <th mat-header-cell *matHeaderCellDef>{{"CLASSES.CLASS_TITLE"| translate}}</th>
+                <td mat-cell *matCellDef="let element">{{element.title}}</td>
+            </ng-container>
+            <ng-container matColumnDef="session">
+                <th mat-header-cell *matHeaderCellDef>{{"CLASSES.SESSION_START"| translate}}</th>
+                <td mat-cell *matCellDef="let element">{{element.startTime | date: 'MMM d, yyyy' }}</td>
+            </ng-container>
+            <ng-container matColumnDef="day">
+                <th mat-header-cell *matHeaderCellDef>{{"CLASSES.DAY"| translate}}</th>
+                <td mat-cell *matCellDef="let element">{{element.startTime | date:'EEEE'}}</td>
+            </ng-container>
+            <ng-container matColumnDef="timings">
+                <th mat-header-cell *matHeaderCellDef>{{"CLASSES.TIMING"| translate}}</th>
+                <td mat-cell *matCellDef="let element">{{element.startTime | date: 'HH:mm'}} to {{element.endTime |
+                    date:
+                    'HH:mm'}}</td>
+            </ng-container>
+            <ng-container matColumnDef="instructor">
+                <th mat-header-cell *matHeaderCellDef>{{"CLASSES.INSTRUCTOR"| translate}}</th>
+                <td mat-cell *matCellDef="let element">{{element.instructor?.displayName ?? "-"}}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="students">
+                <th mat-header-cell *matHeaderCellDef class="expected-students">{{"CLASSES.EXPECTED_STUDENTS"|
+                    translate}}</th>
+                <td mat-cell *matCellDef="let element" class="student-count">{{element.studentsCount}}</td>
+            </ng-container>
+
+            <!-- <ng-container matColumnDef="location">
+                <th mat-header-cell *matHeaderCellDef>{{"BATCHES.LOCATION"| translate}}</th>
+                <td *matCellDef="let element">{{element.location}}</td>
+            </ng-container> -->
+            <ng-container matColumnDef="status">
+                <th mat-header-cell *matHeaderCellDef>{{"GLOBAL.STATUS"| translate}}</th>
+                <td mat-cell *matCellDef="let element"><span [ngClass]="{
+                    'greenChip': element.status === classAction.ONGOING,
+                    'yellowChip': element.status === classAction.YET_TO_START ,
+                    'grayChip': element.status === classAction.COMPLETED,
+                    'redChip': element.status === classAction.CANCELLED}">{{element.status ===
+                        classAction.YET_TO_START ? ('CLASSES.YET_TO_START'|translate) :( element.status |
+                        titlecase)}}</span></td>
+            </ng-container>
+            <ng-container matColumnDef="actions">
+                <th mat-header-cell *matHeaderCellDef>{{"SERVICE.ACTIONS"| translate}}</th>
+                <td mat-cell *matCellDef="let element">
+                    <ng-container
+                        *ngIf="element.status === classAction.COMPLETED || element.status === classAction.CANCELLED ; else actionButtons">
+                        <span class="noData"> - </span>
+                    </ng-container>
+                    <ng-template #actionButtons>
+                        <button mat-icon-button [matMenuTriggerFor]="menu" (click)="$event.stopPropagation()">
+                            <mat-icon>more_vert</mat-icon>
+                            <mat-menu #menu="matMenu">
+                                <ng-container
+                                    *ngIf="permission.role === employeeRole.TENANT_ADMIN || permission.userId === element.instructor.id || permission.role === employeeRole.TENANT_OPERATOR ">
+                                    <button mat-menu-item
+                                        *ngIf="element.status === classAction.YET_TO_START && (classPermission.ADMIN_MARK_CLASS_AS_STARTED | findIndex : permission?.actions?.class)"
+                                        (click)="openStartClassPopup(batchAction.START_CLASS, element.id,element.startTime)">{{"CLASSES.START_CLASS"|
+                                        translate}}</button>
+                                    <button mat-menu-item
+                                        *ngIf="element?.status === classAction.ONGOING && (classPermission.ADMIN_MARK_CLASS_AS_COMPLETED | findIndex : permission?.actions?.class)"
+                                        (click)="openStartClassPopup(batchAction.COMPLETE_CLASS, element.id, element.startTime)">{{"CLASSES.MARK_AS_COMPLETED"|
+                                        translate}}</button>
+                                </ng-container>
+                                <button mat-menu-item (click)="cancelSession(BatchCancel.CLASS_CANCELLATION,element)"
+                                    *ngIf="classPermission.ADMIN_CANCEL_CLASS | findIndex : permission?.actions?.class">{{"CLASSES.CANCEL_SESSION"|
+                                    translate}}</button>
+                                <button mat-menu-item
+                                    *ngIf="element?.status !== classAction.COMPLETED && (classPermission.ADMIN_UPDATE_CLASS_INSTRUCTOR | findIndex : permission?.actions?.class)"
+                                    (click)="changeInstructor(element)">{{'CLASSES.CHANGE_INSTRUCTOR'|translate}}</button>
+
+                                <button mat-menu-item
+                                    *ngIf="!element?.trialStatus && element.status === classAction?.YET_TO_START && element.startTime >=date && (classPermission.ADMIN_UPDATE_TRIAL_CLASS_ENABLE | findIndex : permission?.actions?.class)"
+                                    (click)="enableTrialClass(element?.id)">{{
+                                    'CLASSES.ENABLE_TRIAL'|translate}}</button>
+                            </mat-menu>
+                        </button>
+                    </ng-template>
+
+                </td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="displayedColumns;sticky:true;"></tr>
+            <tr mat-row (click)="sessionSelect.emit(row)" *matRowDef="let row; columns: displayedColumns"></tr>
+        </table>
+        <div class="noClasses" *ngIf="!sessionList.data.length">{{ 'CLASSES.ERROR.no_content' | translate }}</div>
+    </section>
+</section>

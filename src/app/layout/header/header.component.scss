@@ -1,0 +1,19 @@
+.mainheader {
+  align-items: center;
+  & .userdata {
+    margin-left: auto;
+    padding-right: 30px;
+    & span.usericon {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-color);
+      border: 1px solid var(--primary-color);
+      background-color: var(--secondary-color);
+      cursor: pointer;
+    }
+  }
+}

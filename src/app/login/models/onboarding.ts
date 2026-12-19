@@ -1,0 +1,109 @@
+import { Injectable } from '@angular/core';
+import { Adapter } from 'src/app/global/utils/adapter';
+
+export class Register {
+  firstName!: string;
+
+  lastName!: string;
+
+  email!: string;
+
+  mobile?: string;
+
+  password!: string;
+
+  registerSource?: string;
+
+  isStudent?: true;
+
+  dob?: string;
+
+  gender?: string;
+
+  constructor(onboardingResult?: any) {
+    if (!onboardingResult) {
+      return;
+    }
+
+    this.firstName = onboardingResult.firstName;
+    this.lastName = onboardingResult.lastName;
+    this.email = onboardingResult.email;
+    this.mobile = onboardingResult.mobile;
+    this.password = onboardingResult.password;
+    this.registerSource = onboardingResult.registerSource;
+    this.isStudent = onboardingResult.isStudent;
+    this.dob = onboardingResult.dob;
+    this.gender = onboardingResult.gender;
+  }
+}
+
+@Injectable({
+  providedIn: 'root',
+})
+export class RegisterAdapter implements Adapter<Register> {
+  adapt(data: any): Register {
+    const register = new Register();
+    try {
+      register.firstName = data.firstName;
+      register.lastName = data.lastName;
+      register.email = data.email;
+      register.mobile = data.mobile;
+      register.password = data.password;
+      register.registerSource = data.registerSource;
+      register.isStudent = data.isStudent;
+      register.dob = data.dob;
+      register.gender = data.gender;
+    } catch (e) {
+      console.log(e);
+      throw e;
+    }
+    return register;
+  }
+}
+
+export class Onboarding {
+  howDidYouHear!: string;
+
+  street!: string;
+
+  suite!: string;
+
+  city?: string;
+
+  stateCode!: string;
+
+  postalCode?: number;
+
+  constructor(onboardingResult?: any) {
+    if (!onboardingResult) {
+      return;
+    }
+
+    this.howDidYouHear = onboardingResult.howDidYouHear;
+    this.street = onboardingResult.street;
+    this.suite = onboardingResult.suite;
+    this.city = onboardingResult.city;
+    this.stateCode = onboardingResult.stateCode;
+    this.postalCode = onboardingResult.postalCode;
+  }
+}
+@Injectable({
+  providedIn: 'root',
+})
+export class OnboardingAdapter implements Adapter<Onboarding> {
+  adapt(data: any): Onboarding {
+    const onboarding = new Onboarding();
+    try {
+      onboarding.howDidYouHear = data.howDidYouHear;
+      onboarding.street = data.street;
+      onboarding.suite = data.suite;
+      onboarding.city = data.city;
+      onboarding.stateCode = data.stateCode;
+      onboarding.postalCode = data.postalCode;
+    } catch (e) {
+      console.log(e);
+      throw e;
+    }
+    return onboarding;
+  }
+}

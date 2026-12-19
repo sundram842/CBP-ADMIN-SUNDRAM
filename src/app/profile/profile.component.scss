@@ -1,0 +1,31 @@
+.bgblock {
+  background: var(--color1);
+  width: 100%;
+  float: left;
+  padding: 10px;
+}
+
+.formblock {
+  & ul.flexdouble {
+    max-width: 700px;
+  }
+
+  & ul {
+    display: flex;
+    flex-wrap: wrap;
+    & li {
+      padding: 0 10px;
+      width: 50%;
+      & .mat-form-field {
+        width: 100%;
+      }
+    }
+  }
+
+  & ul.flexsmall {
+    max-width: 900px;
+    & li {
+      width: 33%;
+    }
+  }
+}

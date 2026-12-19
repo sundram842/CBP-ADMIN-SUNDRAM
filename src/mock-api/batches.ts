@@ -1,0 +1,60 @@
+export const BatchData = {
+  data: [
+    {
+      id: 299,
+      status: 'published',
+      batchCode: 'RUDLON299',
+      title: 'Long-Form',
+      description: '',
+      maxCapacity: 10,
+      recurring: false,
+      studentsCount: 2,
+      from: '2024-08-20T09:00:00.000Z',
+      to: '2024-08-24T12:00:00.000Z',
+      term: {
+        id: 133,
+        code: 'RUDAUG133',
+        title: 'August Special',
+      },
+      recurringPattern: null,
+      feePerClass: '$100,024.00',
+      plans: [
+        {
+          title: 'CurrentTerm',
+          planId: '01bcfbde-893c-4706-a7e0-d3321497044a',
+          default: true,
+          discountType: 'percentage',
+          discountValue: 0,
+          applicableBatchIds: [],
+        },
+        {
+          title: 'Year plan',
+          planId: '84ce276d-5cd5-4e42-8cd5-73cb3df334f4',
+          default: false,
+          discountType: 'flat',
+          discountValue: 5,
+          applicableBatchIds: [301],
+        },
+      ],
+      eligibilityCriteria: [
+        {
+          key: 'age',
+          value: 5,
+          compareOperator: 'greater_than',
+        },
+      ],
+      classesCount: 5,
+      batchFees: 500120,
+      allowEnrollmentDuringTenure: true,
+      chargeForCompleteClasses: false,
+      instructor: {
+        id: '76123ff4-2022-4c0a-a761-2c9f4332abe1',
+        email: 'fransiscokraven11@yopmail.com',
+        contactNumber: '(123)-456-7890',
+        firstName: 'MrFransisco',
+        lastName: 'kraven',
+        displayName: null,
+      },
+    },
+  ],
+};

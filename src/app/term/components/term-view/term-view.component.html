@@ -1,0 +1,79 @@
+<section><div class="termDetailsContainer">
+  <div  *ngIf="termLoading" class="pageLoader">
+    <div class="custom-loader"></div>
+  </div>
+  <div class="termDetailsWrapper">
+    <p class="basicDetails">{{ 'BATCHES.BASIC_DETAILS' | translate }}</p>
+    <div class="termSummaryDetails">
+      <p class="titleText">{{ 'BATCHES.TITLE' | translate }}</p>
+      <p class="titleContent">{{ termDetails?.title ? termDetails?.title : '' }}</p>
+    </div>
+    <!-- <div class="termSummaryDetails">
+      <p class="titleText">{{ 'BATCHES.TAGS' | translate }}</p>
+      <p class="chip-option-list"><mat-chip-listbox *ngFor="let tag of batchDetailData.tags "
+          aria-label="Fish selection">
+          <mat-chip>{{tag}}</mat-chip>
+        </mat-chip-listbox></p>
+    </div> -->
+    <div class="termSummaryDetails">
+      <p class="titleText">{{ 'BATCHES.NOTE' | translate }}</p>
+      <p class="titleContent">{{ termDetails?.description ? termDetails?.description : '' }}</p>
+    </div>
+    <div class="termSummaryDetails">
+      <p class="titleText">{{ 'BATCHES.BATCH_COUNT' | translate }}</p>
+      <p class="titleContent">{{ termDetails?.batches ? termDetails?.batches : '-' }}</p>
+    </div>
+  </div>
+  <div *ngIf="termPermission.ADMIN_UPDATE_TERM | findIndex : permission?.actions?.term">
+    <button class="add-btn-details" (click)="editDetails()">
+      <span>{{"GLOBAL.EDIT"| translate}}</span>
+    </button>
+  </div>
+</div>
+<div class="termDetailsContainer">
+  <div class="termDetailsWrapper">
+    <p class="basicDetails">{{ 'BATCHES.SCHEDULE' | translate }}</p>
+    <div class="termSummaryDetails">
+      <p class="titleText">{{ 'BATCHES.START_DATE' | translate }}</p>
+      <p class="titleContent">{{ termDetails?.startDate | date }}</p>
+    </div>
+    <div class="termSummaryDetails">
+      <p class="titleText">{{ 'BATCHES.END_DATE' | translate }}</p>
+      <p class="titleContent">{{ termDetails?.endDate| date }}</p>
+    </div>
+  </div>
+  <div *ngIf="termPermission.ADMIN_UPDATE_TERM | findIndex : permission?.actions?.term">
+    <button *ngIf="termDetails?.runningStatus !== termStatus.INPROGRESS && termDetails?.runningStatus !== termStatus.COMPLETED" class="add-btn-details" (click)="editFrequency()">
+      <span>{{"GLOBAL.EDIT"| translate}}</span>
+    </button>
+  </div>
+</div>
+<div class="termDetailsContainer">
+  <div class="termDetailsWrapper">
+    <p class="basicDetails">{{'BATCHES.PAYMENT' | translate}}</p>
+    <div class="termSummaryDetails">
+      <p class="titleText">{{ 'BATCHES.PAY_SCALE' | translate }}</p>
+
+      <!-- <p class="titleContent text-center" *ngFor="let cycle of payCycleType">
+        {{ termDetails?.payCycle === cycle.id ? cycle.name :'' }}
+      </p> -->
+      <p class="titleContent">
+        {{ getCycleName(termDetails) }}
+      </p>
+    </div>
+  </div>
+  <!-- <div>
+    <button class="add-btn-details" (click)="editPayCycle()">
+      <span>{{"GLOBAL.EDIT"| translate}}</span>
+    </button>
+  </div> -->
+</div>
+<div class="termDetailsContainer">
+  <div class="termDetailsWrapper">
+    <p class="basicDetails">{{ 'BATCHES.LOCATION' | translate }}</p>
+    <div class="termSummaryDetails">
+      <p class="titleText">{{ 'BATCHES.LOCATION' | translate }}</p>
+      <p class="titleContent">{{ location?.locationFullName }}</p>
+    </div>
+</div>
+</div>

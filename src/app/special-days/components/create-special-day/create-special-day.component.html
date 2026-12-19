@@ -1,0 +1,174 @@
+<div *ngIf="loader" class="pageLoader">
+  <div class="custom-loader"></div>
+</div>
+
+<h2 mat-dialog-title>{{specialDay?.formStatus
+  === status.UPDATE ? ('SPECIALDAY.EDIT_SPECIALDAY' | translate) : ('SPECIALDAY.CREATE_SPECIALDAY' | translate) }}<a
+    [mat-dialog-close]><em></em><em></em></a></h2>
+<form [formGroup]="specialDayForm" class="stepOne" (ngSubmit)="register()" *ngIf="isFormVisible()">
+
+  <mat-dialog-content>
+
+
+    <!--?Title Input-->
+    <mat-form-field appearance="outline">
+      <mat-label> {{"SPECIALDAY.TITLE"|translate}}</mat-label>
+      <input formControlName="title" matInput>
+      <mat-error class="err-adjust" *ngIf="specialDayForm.controls['title'].hasError('required')">
+        {{ 'FORM_VALIDATIONS.REQUIRED' | translate:{ name: 'SPECIALDAY.TITLE' | translate } }}
+      </mat-error>
+
+      <mat-error *ngIf="specialDayForm.controls['title'].hasError('pattern')">
+        {{'FORM_VALIDATIONS.PATTERN'| translate:{ name: 'SPECIALDAY.TITLE' | translate } }}
+      </mat-error>
+      <mat-error class="err-adjust" *ngIf="specialDayForm.controls['title'].hasError('maxlength')">
+        {{ 'VALIDATIONS.MAX_LENGTH_TITLE' | translate:{ title: 'SPECIALDAY.TITLE' | translate , maxLength:
+        specialDayForm.controls.title.errors?.maxlength?.requiredLength ?? 100,} }}
+      </mat-error>
+    </mat-form-field>
+
+    <!--?Days Selection Input-->
+    <mat-radio-group class="" color="primary" (change)="dayTypeChange()" formControlName="dayType">
+      <mat-radio-button [disabled]="readonlyData" class="" *ngFor="let day of daytype" [value]="day"
+        [checked]="day === selectDay.SINGLE_DAY ">
+        {{day}}
+      </mat-radio-button>
+
+    </mat-radio-group>
+
+    <!--?Date Selection-->
+    <div class="dateSelectionContainer">
+      <mat-form-field appearance="outline" class="">
+        <mat-label>{{"SPECIALDAY.SELECT_DATE"|translate}}</mat-label>
+        <input [readonly]="readonlyData" [disabled]="readonlyData" [min]="minDate" formControlName="startDate" matInput
+          [matDatepicker]="picker">
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker [disabled]="readonlyData"></mat-datepicker>
+        <mat-error class="err-adjust" *ngIf="specialDayForm.controls['startDate'].hasError('required')">
+          {{ 'FORM_VALIDATIONS.REQUIRED' | translate:{ name: 'SPECIALDAY.START_DATE' | translate } }}
+        </mat-error>
+        <mat-error class="err-adjust"
+          *ngIf="!specialDayForm.controls['startDate'].hasError('required') && specialDayForm.controls['startDate'].hasError('dateRangeInvalid')">{{'FORM_VALIDATIONS.DATERANGE'
+          | translate : { name : ('GLOBAL.STARTDATE' | translate ), timeline : ('GLOBAL.BEFORE'| translate) ,
+          compareDate: ('GLOBAL.ENDDATE'|translate)} }}</mat-error>
+      </mat-form-field>
+      <ng-container *ngIf="multipleDays">
+        <span class="middleText">{{"GLOBAL.TO"|translate}}</span>
+        <mat-form-field appearance="outline" class="">
+          <mat-label>{{"SPECIALDAY.SELECT_DATE"|translate}}</mat-label>
+          <input [readonly]="readonlyData" [disabled]="readonlyData" [min]="maxDate" formControlName="endDate" matInput
+            [matDatepicker]="picker">
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker [disabled]="readonlyData"></mat-datepicker>
+          <mat-error class="err-adjust" *ngIf="specialDayForm.controls['endDate'].hasError('required')">
+            {{ 'FORM_VALIDATIONS.REQUIRED' | translate:{ name: 'SPECIALDAY.END_DATE' | translate } }}
+          </mat-error>
+          <mat-error class="err-adjust"
+            *ngIf="!specialDayForm.controls['endDate'].hasError('required') &&specialDayForm.controls['endDate'].hasError('dateRangeInvalid')">{{'FORM_VALIDATIONS.DATERANGE'
+            | translate : { name : ('GLOBAL.ENDDATE'|translate) , timeline : ('GLOBAL.AFTER'| translate) , compareDate:
+            ('GLOBAL.STARTDATE' | translate ) } }}</mat-error>
+        </mat-form-field>
+      </ng-container>
+    </div>
+
+    <!--?Holiday Type-->
+    <mat-form-field appearance="outline">
+      <mat-label> {{"SPECIALDAY.HOLIDAY_TYPE"|translate}}</mat-label>
+      <mat-select formControlName="holidayType">
+        <mat-option [disabled]="readonlyData" *ngFor="let holiday of holidays" [value]="holiday.value">
+          {{holiday.key}}
+        </mat-option>
+      </mat-select>
+      <mat-error class="err-adjust" *ngIf="specialDayForm.controls['holidayType'].hasError('required')">
+        {{ 'FORM_VALIDATIONS.REQUIRED' | translate:{ name: 'SPECIALDAY.HOLIDAY_TYPE' | translate } }}
+      </mat-error>
+    </mat-form-field>
+
+    <!--?Special Days With Locations-->
+    <section class="specialDayWithLocationWrap">
+      <div>{{"SPECIALDAY.TOGGLE"|translate}}</div>
+      <div><mat-slide-toggle color="primary" (change)="toggleSlide($event)"
+          [disabled]="readonlyData ? true : multipleDays ?   !(this.specialDayForm.controls.startDate.valid &&
+          this.specialDayForm.controls.endDate.valid) : (!this.specialDayForm.controls.startDate.valid)"></mat-slide-toggle></div>
+    </section>
+    <div class="conflictClass" *ngIf="conflictClasses?.length">
+      <span>{{'SPECIALDAY.CONFLICT_CLASSES'|translate}}</span>
+    </div>
+    <!-- Batches -->
+    <div class="icon-text-details"
+      *ngIf="!multipleDays && specialDayForm?.get('startDate')?.valid && conflictClasses?.length">
+      <div><mat-icon fontSet="material-icons-outlined">info</mat-icon></div>
+      <div><span class="icon-text-intervals">{{'SPECIALDAY.ONE_SPECIAL_DAY'|translate :
+          {NumberOfClasses:conflictClasses?.length, NumberOfBatches: conflictBatches?.length, date :
+          specialDayForm?.get('startDate')?.value | date: 'MMM dd', class : conflictClasses?.length === 1 ?
+          specialInfo.CLASS : specialInfo.CLASSES, batch:conflictBatches?.length === 1 ? specialInfo.BATCH :
+          specialInfo.BATCHES } }}</span></div>
+    </div>
+    <div class="icon-text-details"
+      *ngIf="multipleDays && specialDayForm?.get('startDate')?.valid && specialDayForm?.get('endDate')?.valid && conflictClasses?.length">
+      <div><mat-icon fontSet="material-icons-outlined">info</mat-icon></div>
+      <div><span class="icon-text-intervals">{{'SPECIALDAY.SPECIAL_DAYS'|translate :
+          {NumberOfClasses:conflictClasses?.length, NumberOfBatches: conflictBatches?.length, fromdate :
+          specialDayForm?.get('startDate')?.value | date: 'MMM dd', endDate:specialDayForm?.get('endDate')?.value |
+          date: 'MMM dd', class : conflictClasses?.length === 1 ? specialInfo.CLASS : specialInfo.CLASSES,
+          batch:conflictBatches?.length === 1 ? specialInfo.BATCH : specialInfo.BATCHES} }}</span></div>
+    </div>
+    <section class="batchSelectionWrap" *ngIf="conflictBatches?.length">
+      <mat-form-field appearance="outline">
+        <mat-label>{{"BATCHES.SELCTED_BATCHES"|translate}}</mat-label>
+        <mat-select>
+          <mat-option value="selecteAllBatches" (click)="getConflictClasses()">
+            {{'GLOBAL.SELECTED_ALL_BATCHES'| translate}}
+          </mat-option>
+          <mat-option *ngFor="let batch of conflictBatches" [value]="batch.batchName"
+            (click)="getConflictClasses(batch.batchId)">
+            {{batch.batchName}}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </section>
+    <!-- conflict classes  -->
+    <section *ngIf="conflictClasses?.length" class="scrollTable">
+      <table mat-table [dataSource]="dataSource">
+        <ng-container matColumnDef="title">
+          <th mat-header-cell *matHeaderCellDef>{{"CLASSES.CLASS_TITLE"| translate}}</th>
+          <td mat-cell *matCellDef="let element">{{element.batchName}}</td>
+        </ng-container>
+        <ng-container matColumnDef="session">
+          <th mat-header-cell *matHeaderCellDef>{{"CLASSES.SESSION_START"| translate}}</th>
+          <td mat-cell *matCellDef="let element">{{element.fromDate | date: 'MMM d, yyyy' }}</td>
+        </ng-container>
+        <ng-container matColumnDef="timings">
+          <th mat-header-cell *matHeaderCellDef>{{"CLASSES.TIMING"| translate}}</th>
+          <td mat-cell *matCellDef="let element">{{element.fromDate | date: 'HH:mm'}} to {{element.toDate | date:
+            'HH:mm'}}</td>
+        </ng-container>
+        <ng-container matColumnDef="instructor">
+          <th mat-header-cell *matHeaderCellDef>{{"CLASSES.INSTRUCTOR"| translate}}</th>
+          <td mat-cell *matCellDef="let element">{{element.classInstructor?.displayName ?? "-"}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>{{"SERVICE.ACTIONS"| translate}}</th>
+          <td mat-cell *matCellDef="let element">
+            <button type="button" mat-icon-button [matMenuTriggerFor]="menu">
+              <mat-icon>more_vert</mat-icon>
+              <mat-menu #menu="matMenu">
+                <button type="button" [disabled]="element.status === 'cancelled'" mat-menu-item
+                  (click)="cancelSession(BatchCancel.CLASS_CANCELLATION,element)">{{"CLASSES.CANCEL_SESSION"|
+                  translate}}</button>
+              </mat-menu>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns;sticky:true;"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+    </section>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button type="submit" [disabled]="!disableButton" mat-raised-button color="primary">{{specialDay?.formStatus
+      === status.UPDATE ? ('PROFILE.UPDATE' | translate) : ('GLOBAL.SUBMIT' | translate) }}</button>
+  </mat-dialog-actions>
+</form>

@@ -1,0 +1,75 @@
+<div *ngIf="termsLoading" class="pageLoader">
+  <div class="custom-loader"></div>
+</div>
+<h2 mat-dialog-title class="dialog-header">
+  {{ 'CLASSES.EDIT_FREQUENCY' | translate }}
+  <span class="title-text" *ngIf="data.code">&minus;<span class="titleHead">{{ data.code }}</span></span>
+  <a  [mat-dialog-close]><em></em><em></em></a>
+</h2>
+<mat-dialog-content>
+  <form [formGroup]="batchFrequencyForm" class="form-details">
+    <mat-form-field appearance="outline" class="start-date-width">
+      <mat-label>{{ 'BATCHES.START_DATE' | translate }}</mat-label>
+      <input 
+        matInput
+        [matDatepicker]="picker"
+        formControlName="from"
+        placeholder="Start Date"
+        required
+        (click)="picker.open()"
+        (keydown)="onInputKeyDown($event)"
+      />
+      <mat-datepicker-toggle matSuffix [for]="picker" (click)="clearInvalidDate()"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+      <mat-error class="err-adjust" *ngIf="batchFrequencyForm.get('from')?.invalid">
+        {{
+          getErrorMessage(batchFrequencyForm.controls.from, 'BATCHES.START_DATE' | translate,'BATCHES.END_DATE' | translate,'before')
+        }}
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="end-date-width">
+      <mat-label>{{ 'BATCHES.END_DATE' | translate }}</mat-label>
+      <input
+        matInput    
+        [matDatepicker]="picker1"
+        formControlName="to"
+        placeholder="End Date"
+        required
+        (click)="picker.open()"
+        (keydown)="onInputKeyDown($event)"
+      />
+      <mat-datepicker-toggle matSuffix [for]="picker1" (click)="clearInvalidDate()"></mat-datepicker-toggle>
+      <mat-datepicker #picker1></mat-datepicker>
+      <mat-error class="err-adjust" *ngIf="batchFrequencyForm?.controls?.to?.invalid">
+        {{ getErrorMessage(batchFrequencyForm.controls.to, 'BATCHES.END_DATE' | translate,'BATCHES.START_DATE' | translate,'after') }}
+      </mat-error>
+    </mat-form-field>
+    <ng-container *ngIf="showError">
+      <div class="termFrequency">
+        <mat-error class="cautionIconDetails" ><mat-icon fontSet="material-icons-outlined">warning_amber</mat-icon><span class="errmsgText">{{'BATCHES.TERM_FREQUENCY_CONFLICT' | translate}} {{title}}</span></mat-error>
+      </div>
+    </ng-container>
+
+    <div *ngIf="batchFrequencyForm.get('from')?.valid && batchFrequencyForm?.get('to')?.valid && !showError" class="icon-text-details">
+      <mat-icon fontSet="material-icons-outlined">info</mat-icon>
+        <span class="icon-text-intervals"
+          >{{"BATCHES.HERE"| translate}}
+          <span>{{data.title}}</span>
+          <span> {{"BATCHES.BATCH_START"| translate}}&nbsp;</span>
+          <span *ngIf="batchFrequencyForm.get('from')?.valid">{{ batchFrequencyForm.get('from')?.value | date:'MMM d, y' }}</span>
+          <span>&nbsp;&amp;&nbsp;</span>
+          <span *ngIf="batchFrequencyForm.get('to')?.valid">{{ batchFrequencyForm.get('to')?.value | date:'MMM d, y' }}</span>
+        </span>
+    </div>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button
+    [disabled]="!updatePlans || updateDisableCondition()"
+    mat-raised-button
+    color="primary"
+    (click)="editTermFrequency()"
+  >
+    {{"GLOBAL.UPDATE"| translate}}
+  </button>
+</mat-dialog-actions>

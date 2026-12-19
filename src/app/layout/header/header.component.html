@@ -1,0 +1,111 @@
+<header>
+  <section class="mainheader">
+    <div><img class="logo" src="assets/images/Rudralogo-black@2x.png" title="" /></div>
+    <div>
+      <h1 class="pagetitle">
+        {{ headerContent.title }}
+        <span *ngIf="headerContent.count && headerContent.count > 0"
+          >({{ headerContent.count }})</span
+        >
+      </h1>
+    </div>
+   
+  
+    <div class="userdata">
+      <span class="notificationsIconWrap">
+        <!-- <button mat-icon-button aria-label="notificationBell" (click)="toggleOffcanvas()"  >
+          <mat-icon class="material-icons-outlined" [matBadge]="notificationsCount ? notificationsCount: '' " matBadgeColor="primary">
+              notifications
+          </mat-icon>
+      </button> -->
+      </span>
+      <span class="usericon" (click)="toggleSidebar()">
+      {{
+        user?.displayLetters | uppercase
+      }}
+      <!-- <mat-icon>person</mat-icon> -->
+      </span>
+
+      <!-- <mat-menu #menu="matMenu">
+        
+        <a routerLink="" (click)="changePassword()" mat-menu-item><mat-icon fontSet="material-icons-outlined">lock</mat-icon> {{
+          'HEADERS.CHANGE_PASSWORD' | translate
+        }}</a>
+        <a (click)="logout()" mat-menu-item><mat-icon>logout</mat-icon> {{ 'HEADERS.LOGOUT' | translate }}</a>
+        
+      </mat-menu> -->
+    </div>
+  </section>
+</header>
+
+<!--? Notifications Section-->
+<section class="notificationBar">
+
+  <!-- Offcanvas content -->
+
+  <div [ngClass]="{'notificationcanvas': true, 'open': isOpen}" id="customOffcanvas">
+    <div class="notificationWrapper" *ngIf="isOpen">
+        <div class="headerPart">
+            <span class="notiFicationDrawerClose" (click)="toggleOffcanvas()">
+                <mat-icon>close</mat-icon>
+            </span>
+            <h3>{{"HEADER.NOTIFICATIONS"| translate}} <span *ngIf="notificationsCount">({{notificationsCount>0 ? notificationsCount : '' }})</span></h3>
+           
+        </div>
+        <div class="contentPart">
+                <app-notification-list/>              
+        </div>
+        <div class="footerPart">
+            <button mat-button color="primary" (click)="navigateToNotifications()">{{"HEADER.VIEW"| translate}}</button>
+        </div>
+    </div>
+</div>
+
+
+
+
+  <!-- Backdrop -->
+  <div class="sidebar_backdrop" [ngClass]="{'open': isOpen}" id="offcanvasBackdrop"></div>
+</section>
+
+<!--? Profile Sidebar-->
+<section class="profileBar">
+  <!-- Offcanvas content -->
+  <div [ngClass]="{'profilecanvas': true, 'open': isprofileOpen}">
+      <div class='responsiveProfileWraper'>
+              <div class="contentWraper">
+                  <div class="topPart">
+                      <span class="draWerClose" (click)="toggleSidebar()"><mat-icon>close</mat-icon></span>
+                      <div class="profileImageWrap">
+                          <!-- <img src={companyLogo} alt="profile" loading='lazy' /> -->
+                          <h1>{{ user?.firstName?.[0] | uppercase
+                              }}{{ user?.lastName?.[0] | uppercase }}</h1>
+                      </div>
+                      <div class='details'>
+                          <p>{{user?.firstName??"-"}} {{user?.lastName??"-"}}</p>
+                          <p><span><mat-icon fontSet="material-icons-outlined">mail</mat-icon></span>{{user?.maskedEmail ??
+                              "-"}}</p>
+                          <p><span><mat-icon
+                                      fontSet="material-icons-outlined">phone</mat-icon></span>{{user?.maskedContactNumber
+                              ?? "-"}}</p>
+                      </div>
+
+                  </div>
+                  <div class="bottomPart">
+                   
+                      <div class="menuItem">
+                          <a (click)="changePassword()"><span><mat-icon>lock</mat-icon></span><span>{{"HEADER.CHANGE_PASSWORD"|
+                                  translate}}</span></a>
+                      </div>
+                     
+                     
+                  </div>
+                  <div class="footer" (click)="logout()">
+                      <p><mat-icon>logout</mat-icon><span>{{"HEADERS.LOGOUT"| translate}}</span></p>
+                  </div>
+              </div>
+      </div>
+  </div>
+  <!-- Backdrop -->
+  <div class="sidebar_backdrop" [ngClass]="{'open': isprofileOpen}"></div>
+</section>

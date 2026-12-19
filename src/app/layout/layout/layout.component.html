@@ -1,0 +1,11 @@
+<div *ngIf="loader" class="pageLoader">
+  <div class="custom-loader"></div>
+</div>
+<app-header></app-header>
+<section class="mainwrapper">
+  <app-sidebar  [loginRole]="role" *ngIf="isShowSidebar && !loader"></app-sidebar>
+  <section class="main-content">
+    <router-outlet></router-outlet>
+  </section>
+</section>
+<footer></footer>

@@ -1,0 +1,23 @@
+<h2 mat-dialog-title>
+  {{ 'MEMBERS.ADD_MEMBER' | translate }}
+  <a [mat-dialog-close] class="customclosebtn"><em></em><em></em></a>
+</h2>
+
+<mat-dialog-content *ngIf="isReference">
+  <ng-container>
+    <mat-stepper *ngIf="pages" #stepper linear="true" (selectionChange)="onStepChange($event)"
+      [orientation]="(stepperOrientation | async)!">
+      <mat-step *ngFor="let page of pages; let i = index">
+        <ng-template matStepLabel>{{(i === 0 ? 'MEMBERS.BASIC_DETAILS' : 'MEMBERS.REFERRAL') | translate
+        }}</ng-template>
+        <survey *ngIf="survey" [model]="survey" id="surveyContainer"></survey>
+      </mat-step>
+    </mat-stepper>
+    <div *ngIf="memberLoader" class="pageLoader">
+      <div class="lds-dual-ring"></div>
+    </div>
+  </ng-container>
+
+</mat-dialog-content>
+
+<survey *ngIf="survey && !isReference" [model]="survey" id="surveyContainer"></survey>

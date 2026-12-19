@@ -1,0 +1,48 @@
+<h2 mat-dialog-title>{{"INVITE.REFER&EARN"|translate}} <a [mat-dialog-close]><em></em><em></em></a></h2>
+<div *ngIf="referralCodeLoading" class="pageLoader">
+  <div class="lds-dual-ring"></div>
+
+</div>
+<mat-dialog-content>
+  <section class="scrollBarAdjust">
+    <div class='referralSwitchWrap'>
+      <p>
+        {{ (memberId ? "INVITE.MEMBER_CONTENT" : "INVITE.REFERRAL_CONTENT") | translate }}
+        &nbsp;
+        <span>
+        </span>
+      </p>
+      
+    </div>
+    <div class="selectionBox">
+      <p class="headerLeabel" *ngIf="!memberId">{{"INVITE.REFERRAL_SELECT_STUDENT"|translate}}</p>
+      <app-select-member (memberId)="reciveId($event)" [context] = "member.INVITE_MEMBER" *ngIf="!memberId"/>
+      <!-- <app-select-member></app-select-member> -->
+
+    </div>
+    <div class='referralBox' *ngIf="!memberReferralData">
+      <h3>{{"INVITE.SELECT_REFERRAL"|translate}}</h3>
+      <h4 [innerHTML]="'INVITE.REFERRAL_TEXT' | translate:{ referralClaim: referralClaim}">
+      </h4>
+    </div>
+
+    <div class='referralBox' *ngIf="memberReferralData  && !showError" >
+
+      <h3 *ngIf="!referralId?.isPrimary || memberId">{{"INVITE.REFERRAL_NAME"|translate}} {{memberReferralData?.displayName}}</h3>
+      <h3 *ngIf="referralId?.isPrimary">{{"INVITE.MY_SELF"|translate}} {{memberReferralData?.displayName}} {{"INVITE.ME"|translate}}</h3>
+      <h4 [innerHTML]="'INVITE.REFERRAL_TEXT' | translate:{ referralClaim: referralClaim}">
+      </h4>
+      <h6 *ngIf="!referralCodeLoading">{{"INVITE.REFERRAL_CODE"|translate}}</h6>
+      <h2 class="refCodeText">{{memberReferralData?.referralCode}}</h2>
+      <div class='linkGenerate'>
+        <!-- <button mat-raised-button color="primary" (click)="copyButton()" [matTooltipPosition]="'above'"
+              matTooltip="{{tooltipMessage}}"><mat-icon>content_copy</mat-icon>{{"INVITE.COPY_CODE"|translate}}</button> -->
+        <button mat-raised-button color="primary" (click)="copyButton()"
+          [cdkCopyToClipboard]="referralCode" *ngIf="memberReferralData.isStudent"><mat-icon>content_copy</mat-icon>{{"INVITE.COPY_CODE"|translate}}</button>
+      </div>
+      <div class="warningText" *ngIf="!memberReferralData.isStudent"><mat-icon fontSet="material-icons-outlined">warning_amber</mat-icon><span>{{"INVITE.REFERRAL_WARNING"|translate}}</span></div>
+      <!-- <p class='message'>Generated link will be expired in 24 hrs</p> -->
+    </div>
+  </section>
+</mat-dialog-content>
+<!-- <mat-dialog-actions></mat-dialog-actions> -->

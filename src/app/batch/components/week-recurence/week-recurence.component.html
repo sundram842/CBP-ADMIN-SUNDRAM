@@ -1,0 +1,8 @@
+  <div *ngFor="let item of weekRecurrences" class="checkbox-container">
+    <label class="checkbox-label">
+      <input type="checkbox" [disabled]="batchContext"  (change)="onCheckboxSelected($event,item)" [checked]="getColorForDay(item.day) === customWeek.SELECTED ? true : false">
+      <span class="checkbox-custom">
+      {{ item.day.charAt(0) }}
+    </span>
+    </label>
+  </div>

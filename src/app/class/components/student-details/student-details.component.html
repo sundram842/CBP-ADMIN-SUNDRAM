@@ -1,0 +1,94 @@
+<section class="student-details-container">
+  <p class="basic-details">{{'STUDENT_DETAILS.BASIC_DETAILS' | translate | titlecase}}</p>
+  <div class="summary-content">
+    <div class="replace-img">
+      <img src="../../../../assets/images/bg@2x.jpg" loading="lazy" />
+      <div class="replace-img-text">
+        <p class="replace" (click)="uploadImage()">{{'STUDENT_DETAILS.REPLACE' | translate}}</p>
+      </div>
+    </div>
+    <div class="summary-content-left">
+      <p>{{ 'STUDENTS.AGE' | translate }}</p>
+      <p>{{ 'CLASSES.GENDER' | translate }}</p>
+      <p>{{ 'STUDENTS.ALLERGIES' | translate }}</p>
+      <p>{{ 'STUDENTS.EMAIL' | translate }}</p>
+      <p>{{ 'STUDENTS.MOBILE' | translate }}</p>
+      <p>{{ 'STUDENTS.ADDRESS' | translate }}</p>
+      <!-- <p>{{ 'STUDENTS.PLAN' | translate }}</p> -->
+    </div>
+    <div class="summary-content-right">
+      <p>{{studentDetails?.age ?? '-'}} {{'STUDENT_DETAILS.YEARS' | translate}}</p>
+      <p>{{studentDetails?.gender ?? '-'|titlecase}}</p>
+      <p>{{studentDetails?.allergies ?? '-'}}</p>
+      <p>{{studentDetails?.email ?? '-'}}</p>
+      <p>{{studentDetails?.mobile ?? '-'}}</p>
+      <p>{{studentFullAddress ?? '-'}}</p>
+
+
+      <!-- <span class="blueChip">Full year</span> -->
+    </div>
+  </div>
+  <div class="attendance-reward-batch-container">
+    <span *ngIf="context === student.ATTENDANCE" class="basic-details">{{'STUDENT_DETAILS.ATTENDANCE_REWARDS' |
+      translate | titlecase}}</span>
+    <span *ngIf="context === student.STUDENT_LIST" class="basic-details">{{'STUDENT_DETAILS.REWARDS' | translate |
+      titlecase}}</span>
+    <div class="attendance-reward-batch">
+      <div *ngIf="context === student.ATTENDANCE" class="attendance-batch">
+        <span class="basic-details">{{'STUDENT_DETAILS.ATTENDANCE' | translate | titlecase}}</span>
+        <div class="cur-prev-batch">
+          <div class="current-batch">
+            <p>{{className ?? '-'}}</p>
+            <span>{{studentDetails?.currentBatchAttendedClasses}}/<span
+                class="batch-attend">{{studentDetails?.currentBatchTotalClasses}}</span></span>
+            <p class="session-attend">{{'STUDENT_DETAILS.CLASS_ATTENDED' | translate}}</p>
+          </div>
+          <!-- <div class="prev-batch">
+            <p>Previous batch</p>
+            <span>12/<span class="batch-attend">14</span></span>
+            <p class="session-attend">sessions attended</p>
+          </div> -->
+        </div>
+      </div>
+      <div [ngClass]="context ===student.ATTENDANCE ? 'reward-batch' : 'attendance-batch'">
+        <span *ngIf="context === student.ATTENDANCE" class="basic-details">{{'STUDENT_DETAILS.REWARDS' |
+          translate}}</span>
+        <p>{{studentDetails?.rewards | currency}}</p>
+        <a href="#" (click)="rewardsTab(); $event.preventDefault()">{{'STUDENT_DETAILS.VIEW_REWARDS' | translate}}</a>
+      </div>
+    </div>
+  </div>
+  <p class="basic-details">{{'STUDENT_DETAILS.OTHER_DETAILS' | translate | titlecase}}</p>
+  <div>
+    <div class="otherDetails">
+      <p>{{ 'STUDENTS.FIRST_ENROLLED_ON' | translate }}</p>
+    </div>
+    <div class="otherDetailsList">
+      <p>{{(studentDetails?.firstEnrolledOn | date: 'MMM dd, yyyy HH:mm') ?? '-'}}</p>
+    </div>
+  </div>
+  <div>
+    <div class="otherDetails">
+      <p>{{ 'STUDENTS.MEMBER_CREATED_AT' | translate }}</p>
+    </div>
+    <div class="otherDetailsList">
+      <p>{{(studentDetails?.memberCreatedAt | date: 'MMM dd, yyyy HH:mm') ?? '-'}}</p>
+    </div>
+  </div>
+  <div>
+    <div class="otherDetails">
+      <p>{{ 'STUDENTS.LAST_UPDATED_BY' | translate }}</p>
+    </div>
+    <div class="otherDetailsList" (click)="employeeDetails()">
+      <p>{{studentDetails?.lastUpdatedBy?.displayName ?? '-'}}</p>
+    </div>
+  </div>
+  <div>
+    <div class="otherDetails">
+      <p>{{ 'STUDENTS.LAST_UPDATED_AT' | translate }}</p>
+    </div>
+    <div class="otherDetailsList">
+      <p>{{(studentDetails?.lastUpdatedAt| date: 'MMM dd, yyyy HH:mm') ?? '-'}}</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,108 @@
+
+<div *ngIf="loader" class="pageLoader">
+  <div class="custom-loader"></div>
+</div>
+<div class="no-enrollments" *ngIf="batchDetails?.status === studentSource.DRAFT">
+  <span>{{'BATCHES.NO_ENROLLMENTS'|translate}}</span>
+</div>
+<div *ngIf="batchDetails?.status !== studentSource.DRAFT" class="info-details">
+  <mat-icon fontSet="material-icons-outlined">info</mat-icon>
+  <span class="info-details-text">{{"BATCHES.INFO_TEXT" | translate}}</span>
+</div>
+<div  *ngIf="batchDetails?.status !== studentSource.DRAFT" class="outer-container">
+  <div class="dragdrop-container">
+    <p class="enroll-count">{{"BATCHES.ENROLLED_LIST" |
+      translate}}({{paidCount ?? 0}}/{{batchDetails?.maxCapacity}})</p>
+
+    <div cdkDropList #todoList="cdkDropList" [cdkDropListData]="paidStudentsList" [cdkDropListConnectedTo]="[doneList]"
+      class="dragdrop-list" (cdkDropListDropped)="drop($event)">
+      <ng-container *ngIf="paidStudentsList">
+        <ng-container *ngFor="let item of paidStudentsList">
+          <div class="dragdrop-box" cdkDrag [cdkDragDisabled]="isDragEnabled" >
+            <div>
+              <span *ngIf="item.displayName" class="item-name-details">{{item.displayName}}</span>
+              <span *ngIf="item.studentDetails?.displayName"
+                class="item-name-details">{{item.studentDetails?.displayName}}</span>
+              <p *ngIf="item.age" class="year-details">{{item.age}} {{"BATCHES.YEARS" | translate}}, {{item.gender}}</p>
+              <p *ngIf="!item.age" class="year-details">{{item.studentDetails?.age}} {{"BATCHES.YEARS" | translate}},
+                {{item.studentDetails?.gender}}</p>
+  
+            </div>
+            <div class="status-chips">
+              <span *ngIf="item.source === studentSource.PAID" class="greenChip">{{item.source}}</span>
+              <span *ngIf="item.unPaid" class="redChip">{{"BATCHES.UNPAID" | translate}}</span>
+              <p class="enroll-date">{{"BATCHES.ENROLLED_ON" | translate}} {{item.createdAt | date:'MMM dd'}}</p>
+            </div>
+        </div>
+        </ng-container>
+      </ng-container>
+      <ng-container *ngIf="!paidStudentsList?.length">
+        <p>{{"BATCHES.NO_CONTENT_FOR_ENROLLMENT_LIST" | translate}}</p>
+
+      </ng-container>
+
+    </div>
+  </div>
+  <div class="dragdrop-container">
+    <p class="enroll-count">{{"BATCHES.TRIAL_CLASS_LIST" |
+      translate}}({{trialCount ?? 0}})</p>
+
+    <div cdkDropList #doneList="cdkDropList" [cdkDropListData]="trialStudentsList" [cdkDropListConnectedTo]="[todoList]"
+      class="dragdrop-list" (cdkDropListDropped)="drop($event)">
+      <ng-container *ngIf="trialStudentsList">
+        <div class="dragdrop-box" *ngFor="let item of trialStudentsList" cdkDrag [cdkDragDisabled]="isDragEnabled" (cdkDragEnded)="trialStudentDetails(item)">
+          <div>
+            <span *ngIf="item.studentDetails?.displayName"
+              class="item-name-details">{{item.studentDetails?.displayName}}</span>
+            <span *ngIf="item.displayName" class="item-name-details">{{item.displayName}}</span>
+            <p *ngIf="item.studentDetails?.age" class="year-details">{{item.studentDetails?.age}} {{"BATCHES.YEARS" |
+              translate}}, {{item.studentDetails?.gender}}</p>
+            <p *ngIf="!item.studentDetails?.age" class="year-details">{{item.age}} {{"BATCHES.YEARS" | translate}},
+              {{item.gender}}</p>
+          </div>
+          <div class="status-chips">
+            <span class="greenChip">{{item.source}}</span>
+            <p class="enroll-date">{{"BATCHES.ADDED_ON" | translate}} {{item.createdAt | date:'MMM dd'}}</p>
+          </div>
+        </div>
+      </ng-container>
+      <ng-container *ngIf="!trialStudentsList?.length">
+        <p>{{"BATCHES.NO_CONTENT_FOR_TRIAL_LIST" | translate}}</p>
+
+      </ng-container>
+
+    </div>
+
+  </div>
+
+  <div class="dragdrop-container">
+    <p class="enroll-count">{{"BATCHES.WAITLIST" | translate}}({{waitingList?.length ? waitingList?.length : 0}})</p>
+
+    <div cdkDropList #doneList="cdkDropList" [cdkDropListData]="waitingList" [cdkDropListConnectedTo]="[todoList]"
+      class="dragdrop-list" (cdkDropListDropped)="drop($event)">
+      <ng-container *ngIf="waitingList">
+        <div class="dragdrop-box" *ngFor="let item of waitingList" [cdkDragDisabled]="isDragEnabled" cdkDrag (cdkDragEnded)="studentDetails(item)">
+          <div>
+            <span *ngIf="item.studentDetails?.displayName"
+              class="item-name-details">{{item.studentDetails?.displayName}}</span>
+            <span *ngIf="item.displayName" class="item-name-details">{{item.displayName}}</span>
+            <p *ngIf="item.studentDetails?.age" class="year-details">{{item.studentDetails?.age}} {{"BATCHES.YEARS" |
+              translate}}, {{item.studentDetails?.gender}}</p>
+            <p *ngIf="!item.studentDetails?.age" class="year-details">{{item.age}} {{"BATCHES.YEARS" | translate}},
+              {{item.gender}}</p>
+          </div>
+          <div class="status-chips">
+            <span class="greenChip">{{item.source}}</span>
+            <p class="enroll-date">{{"BATCHES.ADDED_ON" | translate}} {{item.createdAt | date:'MMM dd'}}</p>
+          </div>
+        </div>
+      </ng-container>
+      <ng-container *ngIf="!waitingList?.length">
+        <p>{{"BATCHES.NO_CONTENT_FOR_WAITING_LIST" | translate}}</p>
+
+      </ng-container>
+
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,63 @@
+<h2 *ngIf="headerTitle==='New Location'" matDialogTitle class="dialog-header">
+  {{ headerTitle }}
+  <span *ngIf="data" class="title-text">&minus;<span class="titleHead">Edison NJ</span></span>
+  <a  [mat-dialog-close]><em></em><em></em></a>
+</h2>
+<h2 *ngIf="headerTitle==='Edit Location'" matDialogTitle class="dialog-header">
+  {{ headerTitle }} 
+  <span *ngIf="data.name" class="title-text">&minus;<span class="titleHead">{{data.name}}</span></span>
+  <a  [mat-dialog-close]><em></em><em></em></a>
+</h2>
+<mat-dialog-content>
+  <form [formGroup]="locationForm">
+    <mat-form-field appearance="outline" class="formFieldsWidth">
+      <mat-label>{{ 'LOCATION.ADDRESS' | translate }}</mat-label>
+      <input matInput formControlName="street" required />
+      <mat-error class="err-adjust" *ngIf="locationForm.controls.street.invalid">
+        {{ getErrorMessage(locationForm.controls.street, 'LOCATION.ADDRESS' | translate) }}
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="formFieldsWidth">
+      <mat-label>{{ 'LOCATION.SUITE' | translate }}</mat-label>
+      <input matInput formControlName="suite" />
+    </mat-form-field>
+    <div class="locAddressDetails">
+    <mat-form-field appearance="outline" class="FormFieldHalfWidth">
+      <mat-label>{{ 'LOCATION.CITY' | translate }}</mat-label>
+      <input matInput formControlName="city" required />
+      <mat-error class="err-adjust" *ngIf="locationForm.controls.city.invalid">
+        {{ getErrorMessage(locationForm.controls.city, 'LOCATION.CITY' | translate) }}
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="FormFieldHalfWidth">
+      <mat-label>{{ 'LOCATION.STATE' | translate }}</mat-label>
+      <mat-select formControlName="state" required>
+        <mat-option *ngFor="let state of stateData" [value]="state.name">{{
+          state.name
+        }}</mat-option>
+      </mat-select>
+      <mat-error class="err-adjust" *ngIf="locationForm.controls.state.invalid">
+        {{ getErrorMessage(locationForm.controls.state, 'LOCATION.STATE' | translate) }}
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="FormFieldHalfWidth">
+      <mat-label>{{ 'LOCATION.POSTAL_CODE' | translate }}</mat-label>
+      <input type="text" matInput formControlName="postalCode" min="1" required />
+      <mat-error class="err-adjust" *ngIf="locationForm.controls.postalCode.invalid">
+        {{ getErrorMessage(locationForm.controls.postalCode, 'LOCATION.POSTAL_CODE' | translate) }}
+      </mat-error>
+    </mat-form-field>
+    </div>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions class="bottom-stepper-align" align="end">
+  <button
+    [disabled]="!locationForm.valid"
+    mat-raised-button
+    color="primary"
+    class="pull-right"
+    (click)="postLocation()"
+  >
+    {{ actionLabel }}
+  </button>
+</mat-dialog-actions>

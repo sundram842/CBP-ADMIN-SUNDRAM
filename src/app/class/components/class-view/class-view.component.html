@@ -1,0 +1,59 @@
+<div *ngIf="loader" class="pageLoader">
+  <div class="custom-loader"></div>
+</div>
+
+<section class="enrollStudentsWrapper">
+    <div class="enrollStudentsDetails">
+      <h3>{{'CLASS_UPDATES.ENROLLED_STUDENTS' | translate}}</h3>
+      <span>{{classDetails?.classEnrollments?.paidEnrollments ?? '-'}}</span>
+    </div>
+    <div class="enrollStudentsDetails">
+      <h3>{{'CLASS_UPDATES.TRIAL_CLASS_STUDENTS' | translate}}</h3>
+      <span>{{classDetails?.classEnrollments?.trialEnrollments ?? '-'}}</span>
+    </div>
+    <div class="enrollStudentsDetails">
+      <h3>{{'CLASS_UPDATES.STUDENT_ATTENDED' | translate}}</h3>
+      <span>{{classDetails?.classAttendence?.presentStudents ?? '-'}}</span>
+    </div>
+    <div class="enrollStudentsDetails">
+      <h3>{{'CLASS_UPDATES.STUDENT_ABSENT' | translate}}</h3>
+      <span>{{classDetails?.classAttendence?.absentStudents ?? '-'}}</span>
+    </div>
+   </section>
+<div class="classDetailsContainer">
+    <div class="classDetailsWrapper">
+    <p class="basicDetails">{{ 'BATCHES.BASIC_DETAILS' | translate }}</p>
+
+    <div class="classSummaryDetails customMargin custom-aligment">
+      <p class="titleText zeropadding zeromargin">{{ 'CLASSES.TITLE' | translate }}</p>
+      <p class="titleContent zeromargin">{{classDetails?.title ?? '-'}}</p>
+    </div>
+    <div class="classSummaryDetails customMargin custom-aligment">
+      <p class="titleText zeropadding zeromargin">{{ 'CLASSES.CLASS_NUMBER' | translate }}</p>
+      <p class="titleContent zeromargin">{{classDetails?.classNumber ?? '-'}}</p>
+    </div>
+    <div class="classSummaryDetails customMargin custom-aligment">
+      <p class="titleText zeropadding zeromargin">{{'CLASSES.INSTRUCTOR'|translate}}</p>
+      <p class="titleContent zeromargin">{{classDetails?.instructor?.displayName ?? '-'}}</p>
+    </div>
+    <div class="classSummaryDetails customMargin custom-aligment">
+      <p class="titleText zeropadding zeromargin">{{'CLASSES.DATE'|translate}}</p>
+      <p class="titleContent zeromargin">{{classDetails?.start | date: 'MMM dd, yyyy'}}
+      </p>
+    </div>
+    <div class="classSummaryDetails customMargin custom-aligment">
+      <p class="titleText zeropadding zeromargin">{{'CLASSES.TIME'|translate}}</p>
+      <p class="titleContent zeromargin">{{classDetails?.start | date: 'HH:mm'}} {{'GLOBAL.TO'|translate}} {{classDetails?.end | date: 'HH:mm'}}</p>
+    </div>
+    <div class="classSummaryDetails customMargin custom-aligment">
+        <p class="titleText zeropadding zeromargin">{{'CLASSES.AGES'|translate}}</p>
+        <p class="titleContent zeromargin">
+          <app-eligibility-criteria [eligibilityCriteria]="classDetails?.eligibilityCriteria" />
+        </p>
+      </div>
+       <div class="classSummaryDetails customMargin custom-aligment">
+      <p class="titleText zeropadding zeromargin">{{'CLASSES.LOCATION'|translate}}</p>
+      <p class="titleContent zeromargin">{{classDetails?.location?.locationFullName}}</p>
+    </div>
+  </div>
+</div>

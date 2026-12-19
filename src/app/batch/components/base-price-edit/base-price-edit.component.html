@@ -1,0 +1,26 @@
+<div *ngIf="loader" class="pageLoader">
+  <div class="custom-loader"></div>
+</div>
+<h2 mat-dialog-title class="dialog-header">
+    {{ 'CLASSES.BASE_PRICE' | translate }}
+      <span *ngIf="batchDetails?.title" class="title-text">&minus;<span class="titleHead">{{batchDetails?.title}}</span></span>
+      <a  [mat-dialog-close]><em></em><em></em></a>
+    </h2>
+    <form [formGroup]="batchFeeForm" class="form-class" (ngSubmit)="updateBatchFee()">
+    <mat-dialog-content>
+        <mat-form-field appearance="outline" class="formFieldsWidth">
+          <mat-label>{{ 'CLASSES.FEE_PER_CLASS' | translate }}</mat-label>
+          <span class="dollar-sign" matPrefix>$ &nbsp;</span>
+          <input matInput formControlName="feePerClass" required />
+          <mat-error class="err-adjust" *ngIf="batchFeeForm.controls.feePerClass.invalid">
+                  {{
+                    getErrorMessage(batchFeeForm.controls.feePerClass, 'CLASSES.FEE_PER_CLASS' | translate)
+                  }}
+                </mat-error>
+        </mat-form-field>
+    </mat-dialog-content>
+    <mat-dialog-actions align="end">
+      <button mat-raised-button type="submit" color="primary" [disabled]="!updateEnable">{{ 'BATCHES.UPDATE' | translate }}</button>
+    </mat-dialog-actions>
+  </form>
+    

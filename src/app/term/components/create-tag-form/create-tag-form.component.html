@@ -1,0 +1,54 @@
+<!-- <p>create-tag-form works!</p> -->
+<h2 matDialogTitle class="dialog-header">{{"TAG.NEW_TAG"| translate}}</h2>
+<div class="customstepper">
+<mat-dialog-content appearance="outline">
+  <form [formGroup]="tagForm" class="createTagForm">
+    <div class="stpebody">
+    <mat-form-field appearance="outline" class="formFieldsWidth">
+      <mat-label>{{"TAG.NAME"| translate}}</mat-label>
+      <input matInput #name formControlName="tagName" required />
+      <mat-hint *ngIf="name.value.length > 0" align="end"
+        >{{ name.value.length }} / {{ tagMaxLength }}
+      </mat-hint>
+      <mat-error
+        *ngIf="
+          tagNameInputControl.hasError('maxlength') && !tagNameInputControl.hasError('required')
+        "
+      >
+        {{ 'TAG.error_tag_name_max_characters' | translate }}
+      </mat-error>
+      <mat-error *ngIf="tagNameInputControl.hasError('required')" class="customErrorWrap">
+        {{ 'TAG.error_tag_name_required' | translate }}
+      </mat-error> </mat-form-field
+    ><br />
+    <mat-form-field appearance="outline" class="formFieldsWidthCat">
+      <mat-label>{{"TAG.CATEGORY" | translate}}</mat-label>
+      <input
+        matInput
+        #tagCategoryInput
+        formControlName="category"
+        [formControl]="categoryInputControl"
+        [matAutocomplete]="auto"
+      />
+      <mat-hint *ngIf="tagCategoryInput.value.length > 0" align="end"
+        >{{ tagCategoryInput.value.length }} / {{ tagCategoryMaxLength }}
+      </mat-hint>
+      <mat-error *ngIf="categoryInputControl.hasError('maxlength')">
+        {{ 'TAG.error_tag_name_max_characters' | translate }}
+      </mat-error>
+      <mat-autocomplete #auto="matAutocomplete">
+        <mat-option *ngFor="let cat of catagories" [value]="cat.name">
+          <span>{{ cat.name }}</span>
+        </mat-option>
+      </mat-autocomplete>
+    </mat-form-field>
+    </div>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions class="bottom-stepper-align">
+<div class="steperbottom">
+  <button mat-stroked-button color="primary" type="button" class="cancel-btn" mat-dialog-close>Cancel</button>
+  <button class="create-btn" mat-raised-button type="button" color="primary">Create</button>
+</div>
+</mat-dialog-actions>
+</div>

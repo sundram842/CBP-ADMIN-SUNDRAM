@@ -1,0 +1,76 @@
+
+<section class='profileWraper' *ngIf="!showError">
+    <section class='titleWrap'>
+        <h2 class='title'>{{"USER.MY_PROFILE"| translate}}</h2>
+<button mat-stroked-button class="profile-back-btn" (click)="navigateBack()"><mat-icon>chevron_left</mat-icon>Back</button>
+    </section>
+    <section class="profileContentWrap">
+        <div class="profile">
+            <div class="partOne">
+                <h1>{{ user?.firstName?.[0] | uppercase
+                }}{{ user?.lastName?.[0] | uppercase }}</h1>
+                <div class="details">
+                    <p>
+                        <span class='name'>{{user?.firstName | titlecase}} {{user?.lastName | titlecase}}</span>
+                        <span>
+
+                           
+                                <mat-icon class="editIcon">edit</mat-icon>
+                            
+                        </span>
+                    </p>
+                    <div class='email-sub'>{{ user?.email ?? '-' }} <a class="verify" href="" *ngIf="!user?.isEmailVerified">
+                        {{"USER.VERIFY"| translate}}
+                    </a></div>
+                    <a  class='changePWD' (click)="changePassword()">{{ 'USER.CHANGE_PASSWORD' | translate }}</a>
+                </div>
+            </div>
+            <div class="partTwo">
+                <button mat-stroked-button color="primary" class="invite-btn" (click)="inviteMember()"
+                    ><mat-icon>link</mat-icon>{{ 'USER.INVITE' | translate }}</button>
+                    
+                <button mat-stroked-button color="secondary" class="resp-Edit-btn">
+                    <mat-icon>edit</mat-icon>{{"USER.EDIT"| translate}}
+                </button>
+
+            </div>
+        </div>
+        <div class="tablistWraper">
+            <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start">
+                <mat-tab label="Details">
+                    <div *ngIf="user && user?.id" class='detailsTab'>
+                        <app-member-basic-details [detailContext]="detailContext" [impersonationId]="user.id" />
+                        <!-- <p class='labels'><span>{{ 'USER.NAME' | translate }}</span>
+                            <span>{{ 'USER.EMAIL' | translate }}</span>
+                            <span>{{ 'USER.MOBILE' | translate }}</span>
+                            <span>{{ 'USER.ADDRESS' | translate }}</span>
+                        </p>
+                        <p class='values'> <span>{{user?.firstName | titlecase}} {{user?.lastName | titlecase}}</span>
+                            <span>{{ user?.email ?? '-' }}</span>
+                            <span>{{ user?.contactNumber ?? '-' }}</span>
+                            <span>{{ user?.address?.locationFullName ?? '-' }}</span>
+                        </p> -->
+                    </div>
+                </mat-tab>
+                <mat-tab label="Members">
+                    <div class="membersList">
+                        <app-members-list [memberContext]="memberContext"/>
+                        <button mat-fab color="primary" class='add-btn'>
+                           
+                            <!--Need to add component selector for member list-->
+                            <mat-icon>add</mat-icon>
+                        </button>
+                    </div>
+                </mat-tab>
+            </mat-tab-group>
+        </div>
+        <!-- <app-change-password></app-change-password> -->
+
+    </section>
+</section>
+<div *ngIf="userLoading" class="pageLoader">
+    <div class="lds-dual-ring"></div>
+  </div>
+  <div *ngIf="showError">
+    <p>{{ errorMessage }}</p>
+  </div>

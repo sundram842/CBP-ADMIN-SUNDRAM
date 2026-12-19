@@ -1,0 +1,16 @@
+.dialog-header {
+  & .title-text {
+    font-size: 14px;
+    color: var(--color22);
+    font-weight: 400;
+    margin-left: 10px;
+  }
+  & .title-text .titleHead {
+    margin-left: 10px;
+  }
+}
+.formFieldRadioGrp {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}

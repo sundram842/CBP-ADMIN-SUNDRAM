@@ -1,0 +1,78 @@
+<div class="summary-basic-details">
+  <p>{{ 'BATCHES.BASIC_DETAILS' | translate }}</p>
+</div>
+
+<div class="summary-content">
+  <div class="summary-content-left">
+    <p>{{ 'BATCHES.TITLE' | translate }}</p>
+  </div>
+  <div class="summary-content-right">
+    <p>{{ summaryData?.title ? summaryData?.title : '' }}</p>
+  </div>
+</div>
+<div class="summary-content">
+  <div class="summary-content-left">
+    <p>{{ 'BATCHES.NOTE' | translate }}</p>
+  </div>
+  <div class="summary-content-right wordBreak">
+    <p>{{ summaryData?.notes ? summaryData?.notes : '' }}</p>
+  </div>
+</div>
+<div *ngIf="false" class="summary-content">
+  <div class="summary-content-left">
+    <p>{{ 'BATCHES.TAGS' | translate }}</p>
+  </div>
+  <div class="summary-content-right">
+    <p class="chip-option-list">
+      <mat-chip-listbox *ngFor="let tag of summaryData?.tags" aria-label="Fish selection">
+        <mat-chip-option>{{ tag }}</mat-chip-option>
+      </mat-chip-listbox>
+    </p>
+  </div>
+</div>
+<div *ngIf="false" class="summary-content">
+  <div class="summary-content-left">
+    <p>{{ 'BATCHES.BATCH_COUNT' | translate }}</p>
+  </div>
+  <div class="summary-content-right">
+    <p>1</p>
+  </div>
+</div>
+<div class="summary-batch-schedule">
+  <p>{{ 'BATCHES.BATCH_SCHEDULE' | translate }}</p>
+</div>
+<div class="summary-content">
+  <div class="summary-content-left">
+    <p>{{ 'BATCHES.START_DATE' | translate }}</p>
+  </div>
+  <div class="summary-content-right">
+    <p>{{ summaryData?.startDate | date }}</p>
+  </div>
+</div>
+<div class="summary-content">
+  <div class="summary-content-left">
+    <p>{{ 'BATCHES.END_DATE' | translate }}</p>
+  </div>
+  <div class="summary-content-right">
+    <p>{{ summaryData?.endDate | date }}</p>
+  </div>
+</div>
+
+<div *ngIf="summaryData?.payCycle" class="summary-content">
+  <div class="summary-content-left">
+    <p>{{ 'BATCHES.PAY_SCALE' | translate }}</p>
+  </div>
+  <div class="summary-content-right">
+    <p>
+      {{ summaryData?.payCycle?.name }}
+    </p>
+  </div>
+</div>
+<div class="summary-content locationBorder">
+  <div class="summary-content-left">
+    <p>{{ 'BATCHES.LOCATION' | translate }}</p>
+  </div>
+  <div class="summary-content-right">
+    <p>{{location}}</p>
+  </div>
+</div>

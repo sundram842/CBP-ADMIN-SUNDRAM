@@ -1,0 +1,272 @@
+<div *ngIf="loader" class="pageLoader">
+  <div class="custom-loader"></div>
+</div>
+<div class="termDetailsContainer">
+  <div class="termDetailsWrapper">
+    <p class="basicDetails">{{ 'BATCHES.BASIC_DETAILS' | translate }}</p>
+
+    <div class="termSummaryDetails customMargin custom-aligment">
+      <p class="titleText zeropadding zeromargin">{{ 'BATCHES.TITLE' | translate }}</p>
+      <p class="titleContent zeromargin">{{ batchDetails?.title}}</p>
+    </div>
+    <div class="termSummaryDetails customMargin custom-aligment">
+      <p class="titleText zeropadding zeromargin">{{ 'BATCHES.CODE' | translate }}</p>
+      <p class="titleContent zeromargin">{{ batchDetails?.batchCode }}</p>
+    </div>
+    <div class="termSummaryDetails customMargin custom-aligment">
+      <p class="titleText zeropadding zeromargin">{{ 'BATCHES.NOTE' | translate }}</p>
+      <p class="titleContent zeromargin">{{ batchDetails?.description || '-' }}
+
+      </p>
+    </div>
+    <div class="termSummaryDetails customMargin custom-aligment">
+      <p class="titleText zeropadding zeromargin">{{ 'CLASSES.MAX_STUDENTS' | translate }}</p>
+      <p class="titleContent zeromargin">{{ batchDetails?.maxCapacity ?? '-' }}</p>
+    </div>
+  </div>
+  <button class="add-btn-details" (click)="editDetails()"
+    *ngIf="((batchPermission.ADMIN_UPDATE_BATCH_DETAILS | findIndex : permission?.actions?.batch)) && buttonStatus">
+    <span>{{"GLOBAL.EDIT"| translate}}</span>
+  </button>
+</div>
+<div class="termDetailsWrapper">
+  <p class="basicPlans">{{ 'BATCHES.PLANS' | translate }}</p>
+</div>
+<div class="termPlansContainer">
+  <div class="termDetailsWrapper">
+    <div class="price-edit-details">
+      <p class="basePrice">{{ 'BATCHES.BASE_PRICE' | translate }}</p>
+      <button mat-button color='primary' (click)="editBaseFee()"
+        *ngIf="(batchPermission.ADMIN_UPDATE_BATCH_BASE_FEE | findIndex : permission?.actions?.batch) && buttonStatus">
+        {{"GLOBAL.EDIT"| translate}}
+      </button>
+    </div>
+  </div>
+  <div class="termSummaryDetails">
+    <p class="basePriceCurrency">{{ batchDetails?.feePerSession ?? '-' }}</p>
+    <p class="perClass">{{ 'BATCHES.PER_CLASS' | translate }}</p>
+  </div>
+</div>
+<div class="addingNewPlans" *ngIf="batchDetails?.plans && !checkNoPlansWithDefaultFalse()">
+  <p class="PricingPlans">{{ 'BATCHES.PRICING_PLANS' | translate }}</p>
+  <button mat-button class="add-new-plans" (click)="addPlans()"
+    *ngIf="(batchPermission.ADMIN_ADD_BATCH_PLANS | findIndex : permission?.actions?.batch) && buttonStatus">
+    <span>{{ 'BATCHES.ADD_NEW_PLANS' | translate }}</span>
+  </button>
+</div>
+<div class="plan-info-details" *ngIf="batchDetails?.plans && !checkNoPlansWithDefaultFalse()">
+  <mat-icon fontSet="material-icons-outlined">info</mat-icon>
+  <span class="plan-info-details-text">{{ 'BATCHES.PLAN_TEXT' | translate }}</span>
+</div>
+<div class="termDetailsContainer noPlansWrap" *ngIf="batchDetails?.plans && checkNoPlansWithDefaultFalse()">
+  <div class="plan-info-details-text" *ngIf="batchDetails?.status !== batchAction.DRAFT && userRole !== employeeRole.TENANT_INSTRUCTOR" >{{'BATCHES.NOPLANS'|translate}}</div>
+  <div class="plan-info-details-text" *ngIf="batchDetails?.status !== batchAction.DRAFT && userRole === employeeRole.TENANT_INSTRUCTOR" >{{'BATCHES.DO_NOT_HAVE_ANY_PLANS'|translate}}</div>
+  <div class="plan-info-details-text" *ngIf="batchDetails?.status === batchAction.DRAFT" >{{'BATCHES.NO_PLANS_FOR_DRAFT'|translate}}</div>
+  <button mat-stroked-button color="primary" (click)="addPlans()"
+    *ngIf="(batchPermission.ADMIN_ADD_BATCH_PLANS | findIndex : permission?.actions?.batch)&&buttonStatus && batchDetails?.status !== planStatus.DRAFT">
+    <mat-icon fontSet="material-icons-outlined">add</mat-icon>{{'BATCHES.Add_new_plan' |translate}}
+  </button>
+</div>
+<div class="plansDetailsWrapper">
+  <ng-container *ngFor="let plan of batchDetails?.plans">
+    <div class="plansDetails" *ngIf="!plan.default">
+      <div class="termPricingPlansDetails">
+        <div class="plansMonthlyDetails">{{plan.title}}<mat-icon class="plansEdit" (click)="editBatchPlans(plan)"
+            *ngIf="(batchPermission.ADMIN_UPDATE_BATCH_PLANS | findIndex : permission?.actions?.batch) &&buttonStatus">edit</mat-icon>
+        </div>
+        <div class="disc-list">
+          <p>${{plan.finalPrice}}</p><span class="grayChip disc-adjust">{{ plan.discountType === 'percentage' ?
+            plan.discountValue + '%' : '$' + plan.discountValue }}
+            {{ 'BATCHES.DISCOUNT_ON_VALUE' | translate}} ${{plan.basePrice}}</span>
+        </div>
+        <p class="comboBatches">{{ 'BATCHES.COMBO_BATCHES_APPLIED' | translate }}</p>
+        <div *ngFor="let applicableBatch of  plan.applicableBatches">
+          <div>
+            <ul class="list-items">
+              <div class="weeklyplansBollywood">
+                <li><span>{{applicableBatch.title}} ({{applicableBatch.code}})</span></li>
+              </div>
+              <div>
+                <span
+                  [ngClass]="{'greenChip': applicableBatch.status === planStatus.PUBLISHED, 'orangeChip': applicableBatch.status !== planStatus.PUBLISHED}">{{applicableBatch.status}}</span>
+              </div>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</div>
+<div class="termDetailsContainer">
+  <div class="termDetailsWrapper">
+    <p class="scheduleText">{{ 'BATCHES.SCHEDULE' | translate }}</p>
+    <div class="termSummaryDetails">
+      <mat-icon class="icon-bgClr">date_range</mat-icon>
+      <span class="date-time-age-text">{{ batchDetails?.from | date }} {{ 'BATCHES.TO' | translate }}
+        {{ batchDetails?.to | date
+        }}</span>
+    </div>
+    <div class="left-date-details">
+      <mat-icon class="icon-bgClr">schedule</mat-icon>
+      <span class="date-time-age-text">{{ batchDetails?.recurringPattern?.from ?? batchDetails?.from | date:'HH:mm' }}
+        {{ 'BATCHES.SCHEDULE_TIME' | translate }} {{ batchDetails?.recurringPattern?.to ?? batchDetails?.to |
+        date:'HH:mm' }}</span>
+    </div>
+    <div class="weekDetails">
+      <!-- <p class="title-text">Every {{weekCount}} weeks</p> -->
+      <app-week-recurence *ngIf="batchDetails" [specialDays]="batchDetails" [batchContext]="batchContextDetails" />
+    </div>
+    <div class="left-date-details">
+      <mat-icon class="icon-bgClr">event_available</mat-icon>
+      <span *ngIf="batchDetails?.status !== batchAction.DRAFT" class="date-time-age-text">{{batchDetails?.classesCount}} {{ 'CLASSES.CLASSES' |
+        translate }}</span>
+         <span *ngIf="batchDetails?.status === batchAction.DRAFT" class="date-time-age-text"> {{ 'BATCHES.0CLASSES_TEXT' | translate }}</span>
+    </div>
+  </div>
+
+  <div>
+    <button class="add-btn-details" (click)="editFrequency()"
+      *ngIf="(batchPermission.ADMIN_UPDATE_BATCH_FREQUENCY | findIndex : permission?.actions?.batch) && buttonStatus">
+      <span>{{"GLOBAL.EDIT"| translate}}</span>
+    </button>
+  </div>
+
+</div>
+
+<div class="termDetailsContainer">
+  <div class="termDetailsWrapper">
+    <p class="scheduleText">{{ 'BATCHES.ELIGIBILITY_CRITERIA' | translate }}</p>
+    <div class="termSummaryDetails">
+      <!-- <p class="titleText">{{"BATCHES.GENDER" | translate | titlecase}}</p> -->
+      <p class="titleContent">
+        <app-eligibility-criteria [eligibilityCriteria]="batchDetails?.eligibilityCriteria" />
+      </p>
+    </div>
+
+  </div>
+  <button class="add-btn-details" (click)="editEligibility()"
+    *ngIf="(batchPermission.ADMIN_UPDATE_BATCH_ELIGIBILITY_CRITERIA | findIndex : permission?.actions?.batch) && buttonStatus">
+    <span>{{"GLOBAL.EDIT"| translate}}</span>
+  </button>
+</div>
+
+<div class="termDetailsContainer">
+  <div class="termDetailsWrapper">
+    <p class="scheduleText">{{ 'CLASSES.INSTRUCTOR' | translate }}</p>
+    <div class="instructorDetails">
+      <!-- <p class="titleText">{{ 'CLASSES.INSTRUCTOR' | translate }}</p> -->
+      <!-- <p>Sandeep Shetty</p> -->
+      <img src="../../../../assets/images/bg.jpg" loading="lazy" alt="profile-image" />
+      <p class="">{{batchDetails?.instructor?.displayName}}</p>
+    </div>
+    <span *ngIf="batchDetails?.classesCount === 0">{{'BATCHES.NO_CLASSES_FOR_INSTRUCTOR'|translate}}</span>
+  </div>
+  <!-- <button class="add-btn-details" (click)="editInstructor()">
+    <span>{{"GLOBAL.EDIT"| translate}}</span>
+  </button> -->
+  <div *ngIf="batchDetails?.classesCount !== 0">
+    <button class="add-btn-details" (click)="changeInstructor()"
+      *ngIf="(batchPermission.ADMIN_UPDATE_BATCH_INSTRUCTOR | findIndex : permission?.actions?.batch) && buttonStatus ">
+      <span>{{"GLOBAL.CHANGE"| translate}}</span>
+    </button>
+  </div>
+</div>
+<!-- <div class="termDetailsContainer">
+  
+      <div class="termDetailsWrapper">
+        <p class="basicDetails">{{ 'CLASSES.INSTRUCTOR' | translate }}</p>
+        <div class="termSummaryDetails">
+          <p class="titleText">{{ 'CLASSES.INSTRUCTOR' | translate }}</p>
+          <p class="titleContent">{{ batchDetailData.instructor ?? '-' }}</p>
+        </div>
+       
+      </div>
+      <div>
+        <button class="add-btn-details" (click)="editInstructor()">
+          <span>{{"GLOBAL.EDIT"| translate}}</span>
+        </button>
+      </div>
+      </div> -->
+<div class="termDetailsContainer">
+
+  <div class="termDetailsWrapper">
+    <p class="scheduleText">{{ 'CLASSES.VISIBILITY' | translate }}</p>
+    <div class="termSummaryDetails">
+      <p class="titleContent">{{ 'CLASSES.TOGGLE_TURN_ON' | translate}}</p>
+      <!-- <p class="titleContent">{{ batchDetailData.location ? batchDetailData.location : '' }}</p> -->
+    </div>
+
+  </div>
+  <div>
+    <mat-slide-toggle (change)="patchVisibility()" [checked]="batchDetails?.visibility" color="primary"
+      *ngIf="(batchPermission.ADMIN_UPDATE_BATCH_VISIBILITY | findIndex : permission?.actions?.batch) &&buttonStatus"></mat-slide-toggle>
+  </div>
+</div>
+
+<div class="termDetailsContainer">
+
+  <div class="termDetailsWrapper">
+    <p class="scheduleText">{{ 'BATCHES.LOCATION' | translate }}</p>
+    <div class="termSummaryDetails">
+
+      <p class="titleContent">{{ batchDetails?.location?.locationFullName }}</p>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- <section class="scrollTable">
+<div class="parent-container">
+  <div class="left-container">
+    <div class="left-date-details">
+      <mat-icon>date_range</mat-icon>
+      <span class="date-time-age-text">Aug 01,2023 to Nov 30,2023</span>
+    </div>
+    <div class="left-date-details">
+      <mat-icon>schedule</mat-icon>
+      <span class="date-time-age-text">16:00 to 17:00</span>
+    </div>
+    <div>
+      <p class="title-text">Every {{weekCount}} weeks</p>
+        <app-week-recurence/>
+    </div>
+    
+    <div class="left-date-details">
+      <mat-icon fontSet="material-icons-outlined">account_circle</mat-icon>
+      <span class="date-time-age-text">Ages 4 to 5</span>
+    </div>
+    <div class="left-date-details">
+      <mat-icon>event_available</mat-icon>
+      <span class="date-time-age-text">13/{{totalClasses}} classes</span>
+    </div>
+
+    <button mat-menu-item (click)="editFrequency()">
+      {{ 'BATCHES.EDIT' | translate }}
+    </button>
+    
+  </div>
+  <div class="right-container">
+    <div>
+      <h2 class="head-name">
+        By
+        <ng-container>Sandesh Shetty</ng-container>
+      </h2>
+    </div>
+    <div>
+      <span class="head-text"
+        >Description about this dance class & about the instructor's with this dance style
+      </span>
+      <span class="head-text">description or notes</span>
+    </div>
+      <p class="loc-text">Location</p>
+      <div class="location-details">
+        <mat-icon fontSet="material-icons-outlined">location_on</mat-icon>
+        <span class="loc-map-details">Evolution Dance Center, 161 NJ-27 2nd floor,Edison, NJ 08820</span>
+      </div>
+    <div>
+      <h2 class="cur-rate">$230.00</h2>
+    </div>
+  </div>
+</div>
+</section> -->

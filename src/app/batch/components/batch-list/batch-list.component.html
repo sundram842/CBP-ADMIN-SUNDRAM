@@ -1,0 +1,20 @@
+<!-- <mat-button-toggle-group name="fontStyle" aria-label="Font Style">
+  <mat-button-toggle value="day" (click)="getSessionListTable()">Day</mat-button-toggle>
+  <mat-button-toggle value="week" (click)="getClassListTable()">Week</mat-button-toggle>
+</mat-button-toggle-group>
+<hr /> -->
+<!-- <app-sessions *ngIf="sessionListEnable"></app-sessions> -->
+<!-- <app-batch *ngIf="classListEnable"></app-batch> -->
+<app-batch #batchList (isContent)="receiveContent($event)" (userDetails)=" userDetails = $event"/>
+  <div class="no-content" *ngIf="!isContent">
+      <p *ngIf="userDetails?.role !== employeeRole.TENANT_INSTRUCTOR">{{'BATCHES.NO_CONTENT' | translate}}</p>
+      <p *ngIf="userDetails?.role === employeeRole.TENANT_INSTRUCTOR">{{'BATCHES.YOU_CURRENTLY_HAVE_NO_BATCH' | translate}}</p>
+      <button mat-raised-button color="primary" (click)="addClass()" *ngIf="batchPermission.ADMIN_CREATE_BATCH | findIndex : permission?.actions?.batch">
+        {{'BATCHES.CREATE_BATCHES' | translate}}
+      </button>
+</div>
+<ng-container *ngIf="isContent">
+  <button mat-fab color="primary" class="addBtn" (click)="addClass()" *ngIf="batchPermission.ADMIN_CREATE_BATCH | findIndex : permission?.actions?.batch">
+    <mat-icon>add</mat-icon>
+  </button>
+</ng-container>

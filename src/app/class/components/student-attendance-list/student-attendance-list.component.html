@@ -1,0 +1,42 @@
+<form [formGroup]="attendanceForm" *ngIf="studentBatches?.length">
+  <section class="batchSelectionWrap">
+    <mat-form-field appearance="outline">
+      <mat-label>{{"BATCHES.SELCTED_BATCHES"|translate}}</mat-label>
+      <mat-select formControlName='batch'>
+        <mat-select-trigger>{{seletedbatch}}</mat-select-trigger>
+        <mat-option *ngFor="let batch of studentBatches" [value]="batch.batchId" (click)="getAttendanceList(batch)">
+         {{batch.batchTitle}}
+          <!--?TODO Display BatchCode in Term and Term Name -->
+          <div class="termCodeWrap" *ngIf="batch.batchTitle && batch.batchCode">{{'STUDENT_DETAILS.BATCH_DETAILS' | translate : {batchCode: batch.batchCode ?? '', termName: batch.termTitle ?? ''} }}</div>
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </section> 
+  <section class="scrollTable mat-elevation-z8" >
+    <table mat-table [dataSource]="dataSource">
+      <ng-container matColumnDef="day">
+        <th mat-header-cell *matHeaderCellDef>{{"BATCHES.DAY"|translate}}</th>
+        <td mat-cell *matCellDef="let element">{{ element.fromDate |date:'MMM dd, yyyy'}}</td>
+      </ng-container>
+      <ng-container matColumnDef="timing">
+        <th mat-header-cell *matHeaderCellDef>{{"BATCHES.TIMINGS"|translate}}</th>
+        <td mat-cell *matCellDef="let element">{{ element.fromDate | date:'HH:mm' }} {{'GLOBAL.TO'|translate}} {{element.endDate | date:'HH:mm'}}</td>
+      </ng-container>
+      <ng-container matColumnDef="attendence">
+        <th mat-header-cell *matHeaderCellDef>{{"BATCHES.ATTENDED"|translate}}</th>
+        <td mat-cell *matCellDef="let element">{{ element.attended |titlecase}}</td>
+      </ng-container>
+      <!-- <ng-container matColumnDef="reason">
+        <th mat-header-cell *matHeaderCellDef>Reason</th>
+        <td mat-cell *matCellDef="let element">{{ element.reason ? element.reason:"-" }}</td>
+      </ng-container>
+      <ng-container matColumnDef="documents">
+        <th mat-header-cell *matHeaderCellDef>Uploaded documents</th>
+        <td mat-cell *matCellDef="let element">{{element.uploaded ? element.uploaded :"-"}}</td>
+      </ng-container> -->
+      <tr mat-header-row *matHeaderRowDef="displayedColumns;sticky: true"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+    <div class="noClasses" *ngIf="!attendanceList?.length">{{ 'CLASSES.ERROR.no_records' | translate }}</div>
+  </section>
+</form>

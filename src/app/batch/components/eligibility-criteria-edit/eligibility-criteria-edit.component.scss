@@ -1,0 +1,94 @@
+.dialog-header {
+  background-color: #f5f5f5;
+  margin-bottom: 0px;
+  padding: 5px 20px;
+
+  & .title-text {
+    font-size: 14px;
+    color: #949494;
+    font-weight: 400;
+    margin-left: 10px;
+  }
+  & .title-text .titleHead {
+    margin-left: 10px;
+  }
+}
+
+.form-class {
+  width: 100%;
+  padding-top: 40px;
+}
+.bottom-stepper-align {
+  background: #f5f5f5;
+  padding: 5px;
+  & button {
+    color: #fff;
+    background-color: var(--primary-color);
+    font-size: 14px;
+    font-weight: 400;
+    margin-right: 15px;
+  }
+}
+
+.discount-stepper-details {
+  display: flex;
+  align-items: center;
+  margin-top: 15px;
+}
+.discount-stepper-content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  .mat-mdc-form-filed {
+    width: calc((100% / 3));
+  }
+}
+
+.count {
+  width: 23px;
+  height: 23px;
+  background: #ececec;
+  display: flex;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.buttonIcon {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: #c9c5c5;
+  margin-bottom: 20px;
+  & .mat-icon {
+    font-size: 20px;
+  }
+}
+
+.plan-info-details {
+  position: absolute;
+  left: 0;
+  top: 50px;
+  right: 0;
+  padding: 6px 0 6px 24px;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  background-color: #fff8cb;
+  & .mat-icon {
+    color: #d98515;
+    margin-right: 5px;
+  }
+  & .plan-info-details-text {
+    color: #d98515;
+    font-weight: 400;
+    font-size: 12px;
+  }
+}
+.eligibilityList {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+}

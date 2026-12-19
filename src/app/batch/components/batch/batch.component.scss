@@ -1,0 +1,41 @@
+.scrollTable {
+  width: 100%;
+  max-height: calc(100vh - 220px);
+  overflow: auto;
+  & table {
+    width: 100%;
+    table-layout: fixed;
+    background-color: var(--color1);
+    & th {
+      font-size: 12px;
+      font-weight: 400;
+      background-color: var(--color1);
+      color: var(--color12);
+      pointer-events: none;
+    }
+    tr {
+      cursor: pointer;
+      &:hover:not(th) {
+        background-color: var(--color5);
+      }
+    }
+    .noRecordsFound {
+      padding: 16px;
+      min-height: 48px;
+      &:hover {
+        pointer-events: none;
+        cursor: default;
+      }
+    }
+    .customColoumnGap {
+      width: 20%;
+    }
+    .customTimeCol {
+      width: 12%;
+    }
+    .enroll-list,
+    .enroll-list-count {
+      text-align: center;
+    }
+  }
+}

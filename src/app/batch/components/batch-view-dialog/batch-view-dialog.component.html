@@ -1,0 +1,97 @@
+<!-- <p>batch-view-dialog works!</p> -->
+<h2 class="dialog-header">
+  <div class="headerElements">
+    <div class="icon-header">
+      <mat-icon (click)="navigateToBatches()">chevron_left</mat-icon>
+      <div *ngIf="batchDetails">
+        <span class="title" #tooltip="matTooltip" matTooltip="{{ batchDetails.title }}" matTooltipPosition="above"
+          [ngClass]="{'customBatchTitle': isLongText(batchDetails.title)}" *ngIf="batchDetails.title">{{
+          batchDetails.title }}</span>
+        <span class="title-text">&minus;<span class="titleHead">{{ batchDetails.term?.title }}</span></span>
+        <span [ngClass]="{
+          'greenChip': batchDetails.status === batchStatus.PUBLISHED,
+          'blueChip': batchDetails.status === batchStatus.DRAFT,
+          'yellowChip': batchDetails.status === batchStatus.UNPUBLISHED ,
+          'orangeChip': batchDetails.status === batchStatus.CANCELLED ,
+          'grayChip':batchDetails.status ===batchStatus.COMPLETED
+
+        }">{{ batchDetails.status ?? '-' }}</span>
+      </div>
+    </div>
+    <!-- <button class="editFrequency" mat-button (click)="editFrequency()">
+    {{ 'CLASSES.EDIT_FREQUENCY' | translate }}
+  </button> -->
+    <div>
+      <span *ngIf="batchDetails?.status === 'published' "><button class="cancel-batch" mat-button
+          (click)="cancel(BatchCancel.BATCH_CANCELLATION)"
+          *ngIf="batchPermission.ADMIN_CANCEL_BATCH | findIndex: permission?.actions?.batch">
+          {{ 'CLASSES.CANCEL_BATCH' | translate }}
+        </button></span>
+      <span><button class="clone-batch" mat-button (click)="clone()"
+          *ngIf="batchPermission.ADMIN_CREATE_BATCH | findIndex: permission?.actions?.batch">
+          <mat-icon fontSet="material-icons-outlined">content_copy</mat-icon> {{ 'CLASSES.CLONE' | translate }}
+        </button></span>
+      <span *ngIf="batchDetails?.status === 'published' "><button class="unpublish-batch" mat-button
+          (click)="cancel(BatchCancel.UNPUBLISHED)"
+          *ngIf="batchPermission.ADMIN_UNPUBLISH_BATCH | findIndex: permission?.actions?.batch">
+          {{ 'CLASSES.UNPUBLISH_BATCH' | translate }}
+        </button></span>
+      <span *ngIf="(batchDetails?.status === 'draft') && compareDates()" (click)="publishBatch(BatchCancel.PUBLISHED)"><button
+          class="unpublish-batch" mat-button
+          *ngIf="batchPermission.ADMIN_UNPUBLISH_BATCH | findIndex: permission?.actions?.batch">
+          {{ 'CLASSES.PUBLISH_BATCH' | translate }}
+        </button></span>
+    </div>
+  </div>
+</h2>
+
+
+<!--? Details Tab-->
+<mat-tab-group [(selectedIndex)]="selectedTabIndex">
+  <mat-tab label="DETAILS">
+    <ng-template matTabContent>
+      <section *ngIf="selectedTabIndex === 0" class="scrollTable">
+        <app-batch-view #batchView [batchId]="batchId" (batchDetailsEvent)="batchDetails = $event"
+          (dialogClosed)="batchView.getBatchDetails(this.batchId)" [permission]="permission" />
+      </section>
+    </ng-template>
+  </mat-tab>
+
+  <!--?Enrollments Tab-->
+  <mat-tab label="ENROLLMENTS">
+    <ng-template matTabContent>
+      <section *ngIf="selectedTabIndex === 1" class="scrollTable">
+        <app-enrollments [batchId]="batchId" [batchDetails]="batchDetails"
+          [permission]="batchPermission.ADMIN_ALLOCATE_STUDENT | findIndex: permission?.actions?.batch" />
+      </section>
+    </ng-template>
+  </mat-tab>
+
+  <!--?Occurence Of Classes Tab-->
+  <mat-tab label="BATCHES">
+    <ng-template matTabContent>
+      <!--? Instructor Name Wrap-->
+      <section *ngIf="selectedTabIndex === 2" class="classeWrap">
+        <!--?Todo Dynaminc Instrutor Name-->
+        <!-- <div class="instructorTitleWrap">All the below classes will be instructed by Sandesh Shetty</div> -->
+        <section class="enrollStudentsWrapper" *ngIf="cancelClassDetails && batchDetails?.status === 'cancelled' ">
+          <div class="enrollStudentsDetails">
+            <h3>{{'BATCHES.PAYMENT_REFUNDED'|translate}}</h3>
+            <span>{{cancelClassDetails?.successfullyRefundedStudents}} /
+              {{cancelClassDetails?.totalRefundStudents}}</span>
+          </div>
+          <div class="enrollStudentsDetails">
+            <h3>{{'BATCHES.EMAIL'| translate}}</h3>
+            <span>{{cancelClassDetails?.successfullyEmailStudents}} / {{cancelClassDetails?.totalEmailStudents}}</span>
+          </div>
+         </section>
+            <section class="classesTabListWrap">
+              <app-sessions [batchId]="batchId" (sessionSelect)="handleEvent($event)"
+                (cancelClassDetails)="cancelClassDetails = $event" [batchDetails]="batchDetails"></app-sessions>
+              <!-- <app-class-status [batchId]="batchId"></app-class-status> -->
+            </section>
+        </section>
+    </ng-template>
+  </mat-tab>
+
+</mat-tab-group>

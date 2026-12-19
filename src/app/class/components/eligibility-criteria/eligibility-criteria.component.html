@@ -1,0 +1,14 @@
+<section class="eligibilityCriteriaWrap">
+    <div class="grpIconDetails" [class.valueFor]="i > 0" *ngFor="let type of eligibilityTypes; let i = index">
+        <span *ngIf="eligibilityInfo[type]">{{ i === 0 ? (displayAge ? ('BATCHES.ELIGIBILITY.FOR_AGE' | translate) : ('BATCHES.ELIGIBILITY.' + (type |
+            uppercase) |
+            translate) ): (displayFor
+              ? ('BATCHES.ELIGIBILITY.GENDER' | translate | lowercase) 
+              : '') }}
+        </span>
+        <span *ngIf="eligibilityInfo[type]">{{ i === 0 ? (type === eligibility.GENDER ? (eligibilityInfo[type].content |
+            titlecase) : eligibilityInfo[type].content) : (eligibilityInfo[type].content
+            | lowercase) }}
+        </span>
+    </div>
+</section>

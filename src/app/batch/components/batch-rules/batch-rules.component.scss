@@ -1,0 +1,26 @@
+.form-class {
+  padding-top: 20px;
+}
+.dialog-header {
+  & .title-text {
+    font-size: 14px;
+    color: var(--color22);
+    font-weight: 400;
+    margin-left: 10px;
+  }
+  & .title-text .titleHead {
+    margin-left: 10px;
+  }
+}
+.min-age-width {
+  width: 45%;
+  margin-right: 34px;
+}
+.max-age-width {
+  width: 48%;
+}
+.gender-width {
+  width: 45%;
+  margin-right: 34px;
+  margin-top: 10px;
+}

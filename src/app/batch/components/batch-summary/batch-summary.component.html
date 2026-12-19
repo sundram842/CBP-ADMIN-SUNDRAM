@@ -1,0 +1,218 @@
+<div *ngIf="loader" class="pageLoader">
+  <div class="custom-loader"></div>
+</div>
+<div class="summary-basic-details">
+  <p>{{ 'BATCHES.BASIC_DETAILS' | translate }}</p>
+</div>
+
+<div class="summary-content">
+  <div class="summary-content-left">
+    <p>{{ 'BATCHES.CLASS_TITLE' | translate }}</p>
+  </div>
+  <div class="summary-content-right">
+    <p>{{ summaryData?.title ?? '-' }}</p>
+  </div>
+</div>
+<div class="summary-content">
+  <div class="summary-content-left">
+    <p>{{ 'BATCHES.NOTE' | translate }}</p>
+  </div>
+  <div class="summary-content-right">
+    <!-- <p>{{ summaryData.notes ? summaryData.notes : '' }}</p> -->
+    <p>{{ (summaryData?.description) || '-' }}</p>
+  </div>
+</div>
+<div class="summary-content">
+  <div class="summary-content-left">
+    <p>{{ 'CLASSES.INSTRUCTOR' | translate }}</p>
+  </div>
+  <div class="summary-content-right">
+    <p>{{ instructor?.displayName ?? '-' }}</p>
+  </div>
+</div>
+<div class="summary-content">
+  <!-- <div class="summary-content-left">
+    <p>{{ 'BATCHES.TAGS' | translate }}</p>
+  </div> -->
+  <!-- <div class="summary-content-right">
+    <p class="chip-option-list">
+      <mat-chip-listbox *ngFor="let tag of summaryData?.tags" aria-label="Fish selection">
+        <mat-chip-option>{{ tag }}</mat-chip-option>
+      </mat-chip-listbox>
+    </p>
+  </div> -->
+</div>
+
+<div class="summary-content">
+  <div class="summary-content-left">
+    <p>{{ 'CLASSES.MAX_STUDENTS' | translate }}</p>
+  </div>
+  <div class="summary-content-right">
+    <p>{{ summaryData?.maxCapacity ?? '-' }}</p>
+    <!-- <p>{{ summaryData.maxStudents ? summaryData.maxStudents : '' }}</p> -->
+  </div>
+</div>
+<div class="summary-content">
+  <div class="summary-content-left">
+    <p>{{ 'CLASSES.FEE_PER_CLASS' | translate }}</p>
+  </div>
+  <div class="summary-content-right">
+    <p>{{ summaryData?.feePerClass | currency }}</p>
+  </div>
+</div>
+<div class="summary-content">
+  <div class="summary-content-left">
+    <p>{{ 'CLASSES.NO_OF_CLASSES' | translate }}</p>
+  </div>
+  <div class="summary-content-right">
+    <p>{{ classesCount ?? '-' }}</p>
+  </div>
+</div>
+
+<div class="summary-content">
+  <div class="summary-content-left">
+    <p>{{ 'CLASSES.TOTAL_FEE' | translate }}</p>
+  </div>
+  <div class="summary-content-right">
+    <p>{{ batchTotalFee(classesCount ?? 0,summaryData?.feePerClass ?? 0) |currency }}</p>
+  </div>
+</div>
+<div class="summary-content">
+  <div class="summary-content-left">
+    <p>{{ 'CLASSES.LOCATION' | translate }}</p>
+  </div>
+  <div class="summary-content-right">
+    <p>{{ (fullAddress ? fullAddress : location) ?? '-' }}</p>
+  </div>
+</div>
+
+<!-- <div class="summary-content">
+  <div class="summary-content-left">
+    <p>{{ 'BATCHES.AGES' | translate }}</p>
+  </div>
+  <div class="summary-content-right">
+    <p>{{ summaryData.ages ? summaryData.ages : '' }}</p>
+    <p>{{ summaryData?.maxAge ?? '-' }}</p>
+  </div>
+</div> -->
+<!-- <div class="summary-content">
+  <div class="summary-content-left">
+    <p>{{"CLASSES.MAX_AGE" | translate}}</p>
+  </div>
+  <div class="summary-content-right">
+    <p>{{ summaryData.maxAge ? summaryData.maxAge : '' }}</p>
+  </div>
+</div>
+<div class="summary-content">
+  <div class="summary-content-left">
+    <p>{{"CLASSES.MIN_AGE" | translate}}</p>
+  </div>
+  <div class="summary-content-right">
+    <p>{{ summaryData.minAge ? summaryData.minAge : '' }}</p>
+  </div>
+</div> -->
+<div class="summary-batch-schedule">
+  <p>{{ 'BATCHES.ELIGIBILITY_CRITERIA' | translate }}</p>
+</div>
+<div>
+  <!-- <ul class="list-items">
+    <li>{{ 'BATCHES.FOR_AGES' | translate }}</li>
+  </ul> -->
+  <app-eligibility-criteria [eligibilityCriteria]="summaryData?.eligibilityCriteria" />
+</div>
+<div class="summary-batch-schedule">
+  <p>{{ 'BATCHES.BATCH_SCHEDULE' | translate }}</p>
+</div>
+<div class="summary-content">
+  <div class="summary-content-left">
+    <p>{{ 'BATCHES.START_DATE' | translate }}</p>
+  </div>
+  <div class="summary-content-right">
+    <p>{{ summaryData?.from | date }}</p>
+  </div>
+</div>
+<div class="summary-content">
+  <div class="summary-content-left">
+    <p>{{ 'BATCHES.END_DATE' | translate }}</p>
+  </div>
+  <div class="summary-content-right">
+    <p *ngIf="summaryData?.to && !summaryData?.recurring">{{ summaryData?.to | date}}</p>
+    <p *ngIf="endDate && summaryData?.endAfterOccurrences && summaryData?.recurring">{{endDate | date}}</p>
+    <p *ngIf="summaryData?.endDate && summaryData?.recurring">{{summaryData?.endDate | date: 'MMM dd, yyyy'}}</p>
+  </div>
+</div>
+<div class="summary-content">
+  <div class="summary-content-left">
+    <p>{{ 'BATCHES.TIMING' | translate }}</p>
+  </div>
+  <div *ngIf="summaryData?.startTime && summaryData?.endTime " class="summary-content-right">
+    <p>{{ startTime }}&nbsp;</p>
+    <p *ngIf="summaryData?.endTime">{{'BATCHES.TO' | translate }}</p>
+    <p>&nbsp;{{ endTime }}</p>
+  </div>
+</div>
+<div class="summary-content" *ngIf="summaryData?.recurring">
+  <div class="summary-content-left">
+    <!-- <p>{{ 'BATCHES.FREQUENCY' | translate }}</p> -->
+    <p>{{ 'BATCHES.REPEATS' | translate }}</p>
+  </div>
+  <div class="summary-content-right">
+    <p *ngIf="summaryData?.frequency === 1">
+      {{ 'BATCHES.INTERVAL_TEXT' | translate }}
+      {{ summaryData?.repeatEvery }} {{ summaryData?.repeatEvery === 1 ? ('BATCHES.DAY' | translate) : ('BATCHES.DAYS'
+      |
+      translate) }}
+    </p>
+    <p *ngIf="summaryData?.frequency === 2">
+      {{ 'BATCHES.INTERVAL_TEXT' | translate }}
+      {{ summaryData?.repeatEvery }} {{ summaryData?.repeatEvery === 1 ? ('BATCHES.WEEK' | translate) :
+      ('BATCHES.WEEKS'
+      | translate) }}
+    </p>
+  </div>
+</div>
+<div class="summary-content" *ngIf="enableWeekRecurrence">
+  <div class="summary-content-left">
+    <p>{{'BATCHES.WEEK_PREFERENCES' | translate}}</p>
+  </div>
+  <div  class="summary-content-right">
+    <p>  <app-week-recurence [selectedDay]="selectedDay ? selectedDay : summaryData?.repeatOn" [batchContext]="batchContextDetails" /></p>
+  </div>
+</div>
+<!-- <div class="summary-content">
+  <div class="summary-content-left">
+    <p>{{ 'CLASSES.MIN_AGE' | translate }}</p>
+  </div>  
+  <div class="summary-content-right">
+    <p>{{ summaryData?.minAge ?? '-' }}</p>
+  </div>
+</div>
+<div class="summary-content">
+  <div class="summary-content-left">
+    <p>{{ 'CLASSES.MAX_AGE' | translate }}</p>
+  </div>
+  <div class="summary-content-right">
+    <p>{{ summaryData?.maxAge ?? '-' }}</p>
+  </div>
+</div> -->
+
+
+<!-- <div class="pricing-plan">
+  <p>{{ 'CLASSES.PRICING_PLANS' | translate }}</p>
+</div>
+<div class="plan-discount-price-content">
+  <div
+    *ngFor="let plans of summaryData?.plans; let i = index"
+    class="plan-discount-price-details"
+  >
+    <p class="plans">{{ 'CLASSES.PLAN' | translate }} {{ i + 1 }}</p>
+    <p class="monthly-plan">{{ plans.title }}</p>
+    <p *ngIf="plans.discountType === discountMode.FLAT" class="plan-discount">
+      {{ plans.discountValue | currency }} {{ 'CLASSES.DISC' | translate }}
+    </p>
+    <p *ngIf="plans.discountType === discountMode.PERCENTAGE" class="plan-discount">
+      {{ plans.discountValue }} % {{ 'CLASSES.DISC' | translate }}
+    </p>
+    <p class="plan-price">{{ discounts(i) | currency }}</p>
+  </div>
+</div> -->

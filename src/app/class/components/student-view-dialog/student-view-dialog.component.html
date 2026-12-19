@@ -1,0 +1,25 @@
+<div *ngIf="loader" class="pageLoader">
+  <div class="custom-loader"></div>
+</div>
+<h2 mat-dialog-title>
+  {{(studentDisplayName ?? '-') | titlecase}}
+  <span *ngIf="data.className" class="title-text">&minus;<span class="titleHead">{{(data.className ?? '-') | titlecase}}</span></span>
+  <a [mat-dialog-close]><em></em><em></em></a>
+</h2>
+<mat-dialog-content>
+  <mat-tab-group #tabGroup mat-stretch-tabs="false" mat-align-tabs="start" (selectedTabChange)="onTabChange($event)">
+    <mat-tab [label]="'STUDENT_DETAILS.DETAILS'| translate" *ngIf="data"> <app-student-details
+        [className]="data.className" (studentName)="receiveStudentName($event)" [studentId]="data.studentId"
+        [context]="data.context" [classId]="data.classId" [selectedTab]="selectedTab" (loader)="loader =
+      $event" (rewardsTabIndex)="setRewardsTabIndex()"></app-student-details> </mat-tab>
+    <mat-tab [label]="'STUDENT_DETAILS.ATTENDANCE'| translate">
+      <app-student-attendance-list [studentId]="data.studentId" [batchTitle]="data.className"
+        (loader)=" loader = $event " [selectedTab]="selectedTab" [context]="data.context"></app-student-attendance-list>
+    </mat-tab>
+    <mat-tab [label]="'STUDENT_DETAILS.REWARDS'| translate"> <app-student-rewards [selectedTab]="selectedTab"
+        [impersonationId]="data.studentId" [studentDisplayName]="studentDisplayName" [permission]="permission"
+        (loader)=" loader = $event "></app-student-rewards> </mat-tab>
+    <mat-tab [label]="'STUDENT_DETAILS.ENROLLMENTS'|translate"> <app-student-orders [selectedTab]="selectedTab"
+        [impersonationId]="data.studentId" (loader)=" loader = $event "></app-student-orders> </mat-tab>
+  </mat-tab-group>
+</mat-dialog-content>

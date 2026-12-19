@@ -1,0 +1,63 @@
+<div *ngIf="classLoader" class="pageLoader">
+    <div class="custom-loader"></div>
+</div>
+<section class="mat-btn-toggle-grp-details">
+  <div class="mat-btn-toggle-grp">
+    <div class="toggle-btn-grp-sec">
+      <div class="list-grid-btn">
+        <mat-button-toggle-group name="fontStyle" aria-label="Font Style" [(ngModel)]="selectedView"
+          (change)="updateRoute()">
+          <mat-button-toggle value="listView"><mat-icon>list</mat-icon></mat-button-toggle>
+          <mat-button-toggle value="gridView"><mat-icon>grid_view</mat-icon></mat-button-toggle>
+        </mat-button-toggle-group>
+      </div>
+      <div class="day-week-btn">
+        <mat-button-toggle-group name="fontStyle" aria-label="Font Style" [(ngModel)]="view" (change)="updateRoute()">
+          <mat-button-toggle value="day" [class.active]="view === CalendarView.Day">Day</mat-button-toggle>
+          <mat-button-toggle value="week" [class.active]="view === CalendarView.Week">Week</mat-button-toggle>
+        </mat-button-toggle-group>
+      </div>
+    </div>
+    <div class="date-range">
+      <h3>
+        <mat-icon mat-icon-button mwlCalendarPreviousView [view]="view" [(viewDate)]="viewDate"
+          (viewDateChange)="updateRoute()">chevron_left</mat-icon>
+        <span class="dateRangeWrap">{{ viewDate | calendarDate: view + 'ViewTitle':'en'}}</span>
+        <mat-icon mat-icon-button mwlCalendarNextView [view]="view" [(viewDate)]="viewDate"
+          (viewDateChange)="updateRoute()">chevron_right</mat-icon>
+      </h3>
+    </div>
+  </div>
+</section>
+
+<app-sessions *ngIf="selectedView === 'listView'" [view]="view" [viewDate]="viewDate"
+  [sessions]="events" (sessionSelect)="handleEvent($event)"></app-sessions>
+<div *ngIf="selectedView === 'gridView'" [ngSwitch]="view" class="calendar-week-details">
+  <app-mwl-demo-utils-calendar-header [view]="view" [(viewDate)]="viewDate">
+  </app-mwl-demo-utils-calendar-header>
+
+  <mwl-calendar-week-view *ngSwitchCase="CalendarView.Week" [viewDate]="viewDate" [events]="events" [refresh]="refresh"
+    (eventClicked)="handleEvent($event.event)" (eventTimesChanged)="eventTimesChanged()" [locale]="'en'"
+    [hourSegmentHeight]="60" [hourSegments]="1">
+  </mwl-calendar-week-view>
+  <!-- <ng-template
+    #customCellTemplate
+    let-dayEvent="dayEvent"
+    let-tooltipPlacement="tooltipPlacement"
+    let-eventClicked="eventClicked"
+    let-tooltipTemplate="tooltipTemplate"
+    let-tooltipAppendToBody="tooltipAppendToBody"
+  >
+  
+  <div *ngFor="let x of dayEvent">
+{{x.title}}
+  </div>
+  </ng-template> -->
+  <mwl-calendar-day-view *ngSwitchCase="CalendarView.Day" [viewDate]="viewDate" [events]="events" [refresh]="refresh"
+    (eventClicked)="handleEvent($event.event)" (eventTimesChanged)="eventTimesChanged()" [hourSegmentHeight]="60"
+    [hourSegments]="1" [locale]="'en'">
+    <!-- <div>
+      {{ viewDate | date: 'HH:mm' }}
+    </div> -->
+  </mwl-calendar-day-view>
+</div>

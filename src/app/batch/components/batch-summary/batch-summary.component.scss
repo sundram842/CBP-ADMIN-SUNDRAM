@@ -1,0 +1,99 @@
+.summary-content {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+.summary-content-left {
+  width: 25%;
+  font-size: 14px;
+  color: var(--color2);
+  font-weight: 400;
+  opacity: 0.4;
+}
+.summary-content-right {
+  width: 75%;
+  display: flex;
+  font-size: 14px;
+  color: var(--color2);
+  font-weight: 400;
+}
+.chip-option-list {
+  display: flex;
+  flex-wrap: wrap;
+  & .mdc-evolution-chip-set {
+    margin-right: 10px;
+  }
+}
+.pricing-plan {
+  padding-top: 20px;
+  border-top: 1px solid var(--color23);
+  margin-top: 10px;
+  & p {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--color7);
+    text-transform: uppercase;
+  }
+}
+.summary-basic-details {
+  & p {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--color7);
+    text-transform: uppercase;
+  }
+}
+.summary-batch-schedule {
+  & p {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--color7);
+    margin-top: 15px;
+    border-top: 1px solid var(--color23);
+    padding-top: 15px;
+    text-transform: uppercase;
+  }
+}
+.plan-discount-price-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  & .plan-discount-price-details {
+    width: 31%;
+    border: 1px solid var(--color23);
+    border-radius: 15px;
+    padding: 15px;
+    & .plans {
+      color: var(--color12);
+      opacity: 0.4;
+      font-size: 13px;
+      border-bottom: 1px dashed var(--color12);
+      padding-bottom: 10px;
+    }
+    & .plan-discount,
+    .plan-price {
+      color: var(--color12);
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    & .monthly-plan {
+      color: var(--color12);
+      font-size: 17px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+  }
+}
+.list-items li {
+  list-style-type: none;
+  position: relative;
+  padding-left: 20px;
+}
+
+.list-items li::before {
+  content: '\00B7'; /* Use any character you want before the list item */
+  position: absolute;
+  left: 0;
+  font-size: 60px;
+  color: var(--color12);
+}

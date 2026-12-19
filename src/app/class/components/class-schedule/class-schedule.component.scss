@@ -1,0 +1,53 @@
+.mat-btn-toggle-grp-details {
+  & .mat-btn-toggle-grp {
+    width: 75%;
+    display: flex;
+    justify-content: space-between;
+    & .toggle-btn-grp-sec {
+      display: flex;
+      justify-content: space-between;
+      & .list-grid-btn {
+        width: 15%;
+        & .mat-button-toggle-group {
+          border-radius: 4px;
+          & .mat-button-toggle {
+            & .mat-icon {
+              font-size: 20px;
+              height: auto;
+              width: auto;
+            }
+          }
+        }
+      }
+      & .day-week-btn {
+        width: 15%;
+        & .mat-button-toggle-group {
+          border-radius: 4px;
+          & .mat-button-toggle {
+            & .mat-icon {
+              font-size: 20px;
+              height: auto;
+              width: auto;
+            }
+          }
+        }
+      }
+    }
+    & .date-range {
+      width: 45%;
+      & h3 {
+        display: flex;
+        color: var(--color10);
+        font-size: 24px;
+        font-weight: 600;
+        & mat-icon {
+          color: var(--primary-color);
+          cursor: pointer;
+          font-size: 30px;
+          width: 30px;
+          height: 30px;
+        }
+      }
+    }
+  }
+}

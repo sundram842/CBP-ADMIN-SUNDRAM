@@ -1,0 +1,28 @@
+<ng-container *ngIf="!maxOccurenceError">
+  <p class="occurrencesList">{{ 'BATCHES.TOTAL_OCCURRENCES' | translate }} ({{totalNoOfOccurrences}})</p>
+<section class="occurrencesListWrap">
+  <div class="infoWrap"><mat-icon fontSet="material-icons-outlined">info</mat-icon>{{'BATCHES.SPECIAL_DAYS_NOT_IN'|translate}}</div>
+    <section class="scrollTable">
+      <table mat-table [dataSource]="dataSource">
+        <ng-container matColumnDef="date">
+          <th mat-header-cell *matHeaderCellDef>{{ 'BATCHES.DATE' | translate }}</th>
+          <td mat-cell *matCellDef="let element" [ngClass]="{'strikethrough': element.skipped}">{{element.start | date:'MMM dd, yyyy' }}</td>
+        </ng-container>
+        <ng-container matColumnDef="day">
+          <th mat-header-cell *matHeaderCellDef>{{ 'BATCHES.DAY' | translate }}</th>
+          <td mat-cell *matCellDef="let element" [ngClass]="{'strikethrough': element.skipped}">{{ element.start | date: 'EEEE' }}</td>
+        </ng-container>
+        <ng-container matColumnDef="timing">
+          <th mat-header-cell *matHeaderCellDef>{{ 'BATCHES.TIMING' | translate }}</th>
+          <td mat-cell *matCellDef="let element" [ngClass]="{'strikethrough': element.skipped}">{{element.start | date:'HH:mm'}} To {{element.end | date:'HH:mm'}}</td>
+        </ng-container>
+        <ng-container matColumnDef="reason">
+          <th mat-header-cell *matHeaderCellDef class="batch-width">{{ 'BATCHES.REASON' | translate }}</th>
+          <td mat-cell *matCellDef="let element">{{ element.skipReason?.title ?? '-' }}</td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+    </section>
+  </section>
+</ng-container>

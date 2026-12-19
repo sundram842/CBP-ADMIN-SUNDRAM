@@ -1,0 +1,12 @@
+<!-- <p>assign-student-popup works!</p> -->
+<h2 mat-dialog-title>
+  Add Student
+  <span class="title-text">&minus;<span class="titleHead">Hollywood on Tuesday</span></span>
+  <a  [mat-dialog-close]><em></em><em></em></a>
+</h2>
+<mat-dialog-content>
+<app-student-list (selectedStudents)="selectedStudents = $event"></app-student-list>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-raised-button color="primary" class="pull-right" >Add Student</button>
+</mat-dialog-actions>

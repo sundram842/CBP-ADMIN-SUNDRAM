@@ -1,0 +1,117 @@
+.dialog-header {
+  background-color: var(--color5);
+  margin-bottom: 0px;
+  padding: 5px 20px;
+
+  & .title-text {
+    font-size: 14px;
+    color: var(--color22);
+    font-weight: 400;
+    margin-left: 10px;
+  }
+
+  & .title-text .titleHead {
+    margin-left: 10px;
+  }
+}
+
+.formFieldRadioGrp {
+  font-size: 14px;
+}
+
+.error-msg {
+  font-size: 75%;
+}
+
+.summary-content {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.summary-content-left {
+  width: 35%;
+}
+
+.summary-content-right {
+  width: 65%;
+}
+
+.verifybtn {
+  position: relative;
+  width: 100%;
+
+  & a {
+    position: absolute;
+    top: 16px;
+    right: -1px;
+    color: var(--primary-color);
+    font-size: 14px;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+}
+
+.customerror {
+  position: absolute;
+  bottom: -20px;
+  font-size: 12px;
+  margin-left: -15px;
+}
+
+.recc-batch {
+  font-size: 16px;
+  color: var(--color7);
+  font-weight: 500;
+}
+
+.no-of-days {
+  font-size: 12px;
+  margin-left: 10px;
+  color: var(--color12);
+}
+
+.batch-interval {
+  font-size: 14px;
+  margin-right: 10px;
+  color: var(--color12);
+}
+
+.icon-text-details {
+  display: flex;
+  margin-top: 10px;
+
+  & .mat-icon {
+    font-size: 20px;
+    margin-right: 5px;
+    color: var(--color25);
+  }
+
+  .icon-text-intervals {
+    color: var(--color25);
+    font-size: 14px;
+  }
+}
+
+.stepOne {
+  .title.mat-mdc-form-field {
+    margin-bottom: 12px;
+  }
+
+  .mat-mdc-form-field {
+    width: 100%;
+  }
+}
+
+.stepTwo {
+  .stpebody {
+    display: flex;
+    align-content: flex-start;
+    flex-wrap: wrap;
+    gap: 10px 30px;
+
+    .mat-mdc-form-field {
+      width: calc(96% / 2);
+    }
+  }
+}

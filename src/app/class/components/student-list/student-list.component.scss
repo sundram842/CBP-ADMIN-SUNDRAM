@@ -1,0 +1,19 @@
+.search-adjust {
+  margin: 24px 0px 18px;
+}
+.scrollTable {
+  width: 100%;
+  max-height: calc(100vh - 200px);
+  overflow: auto;
+  & table {
+    width: 100%;
+    table-layout: fixed;
+    background-color: var(--color1);
+    & th {
+      font-size: 12px;
+      font-weight: 400;
+      background-color: var(--color1);
+      color: var(--color12);
+    }
+  }
+}

@@ -1,0 +1,38 @@
+<section class="cnf-dialog-sec">
+	<mat-dialog-content>
+		<div *ngIf="data.checkCircle" class="check-circle"><mat-icon>done</mat-icon></div>
+		<div *ngIf="data.warningIcon" class="warning-icon">
+			<img src="../../../../assets/images/alert-triangle-outline.png" alt="alert-triangle" />
+		</div>
+		<div class="dialog-content"><span class="success-msz">{{title}}</span></div>
+
+
+
+	<div *ngIf="rejectionStage">
+		<form [formGroup]="commentForm">
+			<mat-form-field class="width100p" appearance="outline">
+				<mat-label>{{message}}</mat-label>
+				<textarea matInput placeholder="" formControlName="comment"></textarea>
+				<mat-error
+					*ngIf="commentForm.controls.comment.errors ">{{getErrorMessage(commentForm.controls.comment)}}</mat-error>
+			</mat-form-field>
+		</form>
+	</div>
+
+
+
+	<div class="btn-sec">
+		<button [class]="acceptButtonClass" color="primary" type="button" mat-dialog-close tabindex="-1"
+			(click)="accept()">{{data?.acceptLabel|translate}}</button>
+		<button [class]="rejectButtonClass" type="button" color="primary" *ngIf="!data.warning"
+			(click)="reject()" tabindex="1">{{data?.rejectLabel|translate}}</button>
+		
+			
+		<!-- <button mat-raised-button mat-dialog-close *ngIf="!warning" tabindex="-1" (click)="reject()">{{"WARNING.OK"|translate}}</button> -->
+	</div>
+</mat-dialog-content>
+</section>
+
+
+<!-- <button>{{data.label}}</button>
+<button>{{data.label}}</button> -->

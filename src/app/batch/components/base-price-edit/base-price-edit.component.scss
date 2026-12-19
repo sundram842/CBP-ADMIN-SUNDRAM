@@ -1,0 +1,36 @@
+.formFieldsWidth {
+  width: 100%;
+  margin-top: 10px;
+}
+.dialog-header {
+  background-color: var(--color5);
+  margin-bottom: 0px;
+  padding: 5px 20px;
+
+  & .title-text {
+    font-size: 14px;
+    color: var(--color22);
+    font-weight: 400;
+    margin-left: 10px;
+  }
+  & .title-text .titleHead {
+    margin-left: 10px;
+  }
+}
+.bottom-stepper-align {
+  background: var(--color5);
+  padding: 5px;
+  & button {
+    color: var(--color1);
+    background-color: var(--primary-color);
+    font-size: 14px;
+    font-weight: 400;
+    margin-right: 15px;
+  }
+}
+.dollar-sign {
+  padding-left: 10px;
+  top: 50%;
+  font-size: 15px;
+  color: var(--color7);
+}

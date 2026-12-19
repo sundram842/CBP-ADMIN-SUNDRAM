@@ -1,0 +1,30 @@
+<h2 mat-dialog-title>Leave request for&nbsp;<span>John McCullum Singh</span> <a
+        [mat-dialog-close]><em></em><em></em></a></h2>
+<mat-dialog-content>
+    <!--?Basic Details Section-->
+    <section class="basicDetailsSec">
+        <p class="sectionHeader"> Basic Details</p>
+        <div class='appointmentDetails' *ngFor="let detail of details">
+            <div class='labels'>
+                <p>{{ detail.label }}</p>
+            </div>
+            <div class="contentPart">
+                <p>{{ detail.value }}</p>
+            </div>
+        </div>
+    </section>
+    <!--?Enroll Classes Section-->
+    <section class="enrollClasses">
+        <p class="sectionHeader"> Enrolled Classes</p>
+        <ul>
+            <li *ngFor="let classItem of classes">
+              {{ classItem.name }} ({{ classItem.count }} class) <span (click)="enrollmentDetailsPopup()"><mat-icon>visibility</mat-icon></span>
+            </li>
+          </ul>
+    </section>
+     <!--?Todo Attachments Section-->
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-raised-button class="rejectBtn" (click)="rejectReasonSelectionPopup()">Reject</button>
+    <button mat-raised-button class="approveBtn" (click)="approveConformationPopup()">Approve</button>
+</mat-dialog-actions>

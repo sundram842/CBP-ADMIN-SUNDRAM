@@ -1,0 +1,92 @@
+.attendance {
+  border: 1px solid var(--color26);
+  margin-top: 20px;
+  border-radius: 4px;
+  .noClassesWrap {
+    text-align: center;
+    padding: 15px;
+    color: var(--color7);
+  }
+}
+
+.student-details {
+  display: flex;
+  justify-content: space-between;
+  background-color: var(--grayBackground);
+  color: var(--color32);
+  border-radius: 4px;
+  height: 45px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  & .student-attend {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    align-items: center;
+    margin-right: 135px;
+  }
+
+  & .student {
+    padding: 10px;
+  }
+
+  & .stu-sec {
+    font-size: 12px;
+    padding: 10px;
+    align-items: center;
+  }
+
+  & .prsnt-sec {
+    font-size: 12px;
+    padding: 10px;
+  }
+
+  & .abs-sec {
+    font-size: 12px;
+    padding: 10px;
+  }
+}
+
+.student-list {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  border-bottom: 1px solid var(--grayBackground);
+  margin-top: 10px;
+  // padding-bottom: 10px;
+
+  & .student-name {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    margin-left: 10px;
+    color: var(--color32);
+    font-size: 14px;
+    cursor: pointer;
+    gap: 10px;
+  }
+
+  & .radio-btn-grp {
+    display: flex;
+    gap: 57px;
+    margin-right: 150px;
+  }
+}
+
+.scrollTable {
+  max-height: calc(100vh - 260px);
+  overflow: auto;
+}
+
+.student-display-name {
+  &:hover {
+    text-decoration: underline;
+  }
+}
+.attendanceWrap.actionWrap {
+  position: fixed;
+  bottom: 25px;
+  right: 30px;
+}

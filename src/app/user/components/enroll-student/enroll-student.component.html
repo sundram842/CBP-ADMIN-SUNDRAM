@@ -1,0 +1,20 @@
+<h2 mat-dialog-title>
+  {{ 'ENROLL.ENROLL_STUDENT' | translate }}
+  <a [mat-dialog-close] class="customclosebtn"><em></em><em></em></a>
+</h2>
+<mat-stepper *ngIf="pages" #stepper linear="true" (selectionChange)="onStepChange($event)">
+  <mat-step *ngFor="let page of pages; let i = index">
+    <ng-template matStepLabel>{{
+      (i === 0 ? 'ENROLL.MEDICAL_HISTORY' : 'ENROLL.CHOOSE_GUARDIAN') | translate
+      }}</ng-template>
+    <survey *ngIf="survey" [model]="survey" id="surveyContainer"></survey>
+    <section class='addStudent-btn' *ngIf="currentIndex ===1">
+      <button mat-stroked-button color="primary" (click)="addStudent()">&plus;&nbsp;{{'STUDENT_SELECTION.ADD_STUDENT' |
+        translate}}</button>
+    </section>
+  </mat-step>
+
+</mat-stepper>
+<div *ngIf="memberLoader" class="pageLoader">
+  <div class="lds-dual-ring"></div>
+</div>

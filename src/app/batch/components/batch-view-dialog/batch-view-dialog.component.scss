@@ -1,0 +1,128 @@
+.dialog-header {
+  margin-bottom: 10px;
+  & .underscore {
+    color: var(--color22);
+  }
+  .title {
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--color7);
+  }
+  & .title-text {
+    font-size: 14px;
+    color: var(--color22);
+    font-weight: 400;
+    text-transform: uppercase;
+    margin-left: 10px;
+    margin-right: 14px;
+  }
+  & .title-text .titleHead {
+    margin-left: 10px;
+  }
+}
+.headerElements {
+  display: flex;
+  justify-content: space-between;
+}
+.icon-header {
+  display: flex;
+  align-items: center;
+  & .mat-icon {
+    width: 25px;
+    height: 25px;
+    border: 1px solid var(--color12);
+    color: var(--color27);
+    opacity: 0.4;
+    cursor: pointer;
+    margin-right: 15px;
+    border-radius: 8px;
+    -webkit-border-radius: 8px;
+    -moz-border-radius: 8px;
+    -ms-border-radius: 8px;
+    -o-border-radius: 8px;
+  }
+}
+.cancel-batch {
+  border: 1px solid var(--warn);
+  font-size: 13px;
+  color: var(--warn) !important;
+  margin-right: 15px;
+  padding: 3px 11px;
+  width: 120px;
+  height: 28px;
+}
+.clone-batch {
+  border: 1px solid var(--color10);
+  font-size: 13px;
+  color: var(--color10) !important;
+  margin-right: 15px;
+  padding: 3px 11px;
+  width: 102px;
+  height: 28px;
+  & .mat-icon {
+    transform: rotate(270deg);
+    -webkit-transform: rotate(270deg);
+    -moz-transform: rotate(270deg);
+    -ms-transform: rotate(270deg);
+    -o-transform: rotate(270deg);
+  }
+}
+.unpublish-batch {
+  border: 1px solid var(--primary-color);
+  font-size: 13px;
+  color: var(--primary-color) !important;
+  margin-right: 15px;
+  padding: 3px 11px;
+  width: 153px;
+  height: 28px;
+}
+.cancel-batch,
+.clone-batch,
+.unpublish-batch:not(:disabled) {
+  background: var(--color1);
+  border-radius: 6px;
+  -webkit-border-radius: 6px;
+  -moz-border-radius: 6px;
+  -ms-border-radius: 6px;
+  -o-border-radius: 6px;
+}
+.classeWrap {
+  padding: 20px 5px;
+  .instructorTitleWrap {
+    font-size: 13px;
+    font-weight: 400;
+    padding: 10px;
+    color: var(--color23);
+    text-align: left;
+  }
+}
+.enrollStudentsWrapper {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 20px 5px;
+  & .enrollStudentsDetails {
+    padding: 15px;
+    border: 1px solid var(--color4);
+    border-radius: 10px;
+    min-width: 33%;
+    h3 {
+      font-size: 16px;
+      font-weight: 400;
+    }
+    span {
+      font-size: 14px;
+    }
+  }
+}
+
+.scrollTable {
+  max-height: calc(100vh - 275px);
+  table {
+    table-layout: fixed;
+    th {
+      font-size: 12px;
+      color: var(--color12);
+    }
+  }
+}

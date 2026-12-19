@@ -1,0 +1,104 @@
+.no-enrollments {
+  text-align: center;
+  margin-top: 60px;
+}
+.dragdrop-container {
+  width: 525px;
+  max-width: 100%;
+  margin: 0 25px 25px 0;
+  display: inline-block;
+  vertical-align: top;
+  padding: 15px;
+  border-radius: 8px 8px 0px 0px;
+  background-color: var(--color15);
+}
+.dragdrop-container .enroll-count {
+  margin-bottom: 0px;
+  font-size: 14px;
+  color: var(--color10);
+  font-weight: 500;
+}
+.dragdrop-list {
+  min-height: 60px;
+  border-radius: 4px;
+  overflow: hidden;
+  display: block;
+}
+
+.dragdrop-box {
+  padding: 10px;
+  margin: 10px 0px;
+  color: rgba(0, 0, 0, 0.87);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  border-left: 2px solid var(--primary-color) !important;
+  box-sizing: border-box;
+  box-shadow: 0px 3px 6px #00000029;
+  border-radius: 2px;
+  cursor: move;
+  background: var(--color1);
+  font-size: 14px;
+}
+.dragdrop-box:hover {
+  border: 1px dashed var(--color12);
+  background-color: var(--color30);
+}
+.item-name-details {
+  color: var(--color7);
+  font-size: 15px;
+  font-weight: 500;
+}
+.year-details {
+  padding-top: 10px;
+  margin-bottom: 0px;
+  font-size: 13px;
+  color: var(--color31);
+  font-weight: 400;
+}
+.status-chips {
+  text-align: right;
+}
+.enroll-date {
+  padding-top: 10px;
+  margin-bottom: 0px;
+  font-size: 13px;
+  color: var(--color31);
+  font-weight: 400;
+}
+.cdk-drag-preview {
+  box-sizing: border-box;
+  border-radius: 4px;
+  box-shadow:
+    0 5px 5px -3px rgba(0, 0, 0, 0.2),
+    0 8px 10px 1px rgba(0, 0, 0, 0.14),
+    0 3px 14px 2px rgba(0, 0, 0, 0.12);
+}
+
+.cdk-drag-placeholder {
+  opacity: 0;
+}
+
+.cdk-drag-animating {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+.dragdrop-list.cdk-drop-list-dragging .dragdrop-box:not(.cdk-drag-placeholder) {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+.outer-container {
+  display: flex;
+  padding-top: 15px;
+}
+.info-details {
+  display: flex;
+  align-items: center;
+  margin-top: 20px;
+  & .mat-icon {
+    color: var(--color25);
+    margin-right: 5px;
+  }
+  & .info-details-text {
+    color: var(--color25);
+  }
+}

@@ -1,0 +1,13 @@
+.event::before {
+  content: '\00B7'; /* Use the Unicode character for bullet (•) */
+  color: var(--primary-color);
+  font-size: 60px;
+  padding-top: 1px;
+}
+.mat-mdc-menu-item {
+  min-height: 25px !important;
+}
+.event:hover {
+  background-color: var(--color5);
+  cursor: pointer;
+}

@@ -1,0 +1,198 @@
+<div *ngIf="loader" class="pageLoader">
+  <div class="custom-loader"></div>
+</div>
+<h2 mat-dialog-title class="dialog-header">
+  {{ 'CLASSES.EDIT_FREQUENCY' | translate }}
+  <span *ngIf="batchDetails?.title" class="title-text">&minus;<span class="titleHead">{{batchDetails?.title}}</span></span>
+  <a  [mat-dialog-close]><em></em><em></em></a>
+</h2>
+<form [formGroup]="classFrequencyForm" class="form-class" (ngSubmit)="checkFrequencyEligibility()">
+  <div class="icon-text-details">
+    <div><mat-icon fontSet="material-icons-outlined">info</mat-icon></div>
+    <div> <span class="icon-text-intervals">
+      <ng-container>{{'BATCHES.TREM_DATE'|translate : { startDate: (termDetails?.startDate | date:'MMM, d yyyy') ?? '-', endDate: (termDetails?.endDate | date:'MMM, d yyyy') ?? '-'} }}</ng-container>
+    </span></div>
+  </div>
+<mat-dialog-content>
+    <mat-form-field appearance="outline"  class="start-date-width">
+      <mat-label>{{'BATCHES.START_DATE' | translate}}</mat-label>
+      <input
+        matInput
+        [min]="termDetails?.startDate" [max]="termDetails?.endDate"
+        [matDatepicker]="picker8"
+        formControlName="from"
+        placeholder="Start Date"
+        required
+        (click)="picker8.open()"
+        (keydown)="onInputKeyDown($event)"
+      />
+      <mat-datepicker-toggle matSuffix [for]="picker8"></mat-datepicker-toggle>
+      <mat-datepicker #picker8></mat-datepicker>
+      <mat-error class="err-adjust" *ngIf="classFrequencyForm.controls.from.invalid">
+        {{
+          getErrorMessage(classFrequencyForm.controls.from, 'BATCHES.START_DATE' | translate,'BATCHES.END_DATE' | translate,'before')
+        }}
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field *ngIf="!recurringValue"  appearance="outline" class="end-date-width">
+      <mat-label>{{'BATCHES.END_DATE' | translate}}</mat-label>
+      
+        <input
+        matInput
+        [min]="classFrequencyForm.controls?.from?.value" [max]="termDetails?.endDate"
+        [matDatepicker]="picker9"
+        formControlName="to"
+        placeholder="End Date"
+        required
+        (click)="picker9.open()"
+        (keydown)="onInputKeyDown($event)"
+        
+      />
+      <mat-datepicker-toggle matSuffix [for]="picker9"></mat-datepicker-toggle>
+      <mat-datepicker #picker9></mat-datepicker>
+      <mat-error class="err-adjust" *ngIf="classFrequencyForm.controls.to.invalid">
+        {{ getErrorMessage(classFrequencyForm.controls.to, 'BATCHES.END_DATE' | translate,'BATCHES.START_DATE' | translate,'after') }}
+      </mat-error>
+    
+    </mat-form-field>
+  
+    <mat-form-field appearance="outline" class="start-time-width">
+      <mat-label>{{'BATCHES.START_TIME' | translate}}</mat-label>
+      <input
+        matInput
+        [ngxTimepicker]="timer"
+        formControlName="startTime"
+        placeholder="Start time"
+      />
+      <mat-icon matSuffix>access_time</mat-icon>
+      <mat-error class="err-adjust" *ngIf="classFrequencyForm.controls.startTime.invalid">
+        {{
+          getErrorMessage(classFrequencyForm.controls.startTime, 'CLASSES.START_TIME' | translate, 'CLASSES.END_TIME' | translate,'more')
+        }}
+      </mat-error>
+    </mat-form-field>
+    <ngx-material-timepicker #timer></ngx-material-timepicker>
+    <mat-form-field appearance="outline" class="end-time-width">
+      <mat-label>{{'BATCHES.END_TIME' | translate}}</mat-label>
+      <input matInput [ngxTimepicker]="timer2" formControlName="endTime" placeholder="End time" />
+      <mat-icon matSuffix>access_time</mat-icon>
+      <ngx-material-timepicker #timer2></ngx-material-timepicker>
+      <mat-error class="err-adjust" *ngIf="classFrequencyForm.controls.endTime.invalid">
+        {{ getErrorMessage(classFrequencyForm.controls.endTime, 'CLASSES.END_TIME' | translate, 'CLASSES.START_TIME' | translate,'less') }}
+      </mat-error>
+    </mat-form-field>
+    <!-- <span class="student-repeats-details">{{ 'CLASSES.MAX_STUDENTS' | translate }}</span> -->
+    <!-- <mat-form-field appearance="outline" class="max-count-width">
+      <mat-label>Count</mat-label>
+      <input type="number" matInput formControlName="assignStudentCount" required />
+    </mat-form-field> -->
+    <!-- <br /> -->
+    <div class="rec-toggle-batchDetails">
+      <div class="rec-toggle-batch">
+        <span class="recc-batch">{{'BATCHES.RECURRING_BATCH' | translate }}</span>
+        <mat-slide-toggle (change)="toggleFunction()" formControlName="recurring"  color="primary"></mat-slide-toggle>
+      </div>
+       
+    <div *ngIf="recurringValue" class="student-repeats-details">{{ 'CLASSES.REPEATS_EVERY' | translate }}</div>
+    <div>
+    <mat-form-field *ngIf="recurringValue" appearance="outline" class="countWidth">
+      <mat-label>{{ 'CLASSES.COUNT' | translate }}</mat-label>
+      <input type="number" matInput formControlName="repeatEvery" />
+      <mat-error class="err-adjust" *ngIf="classFrequencyForm?.controls?.repeatEvery?.invalid">
+        {{ getErrorMessage(classFrequencyForm.controls.repeatEvery, 'CLASSES.COUNT' | translate) }}
+      </mat-error>
+    </mat-form-field>  
+    <mat-form-field *ngIf="recurringValue" appearance="outline" class="countRecWidth">
+      <mat-label>{{ 'CLASSES.RECURRENCE' | translate }}</mat-label>
+      <mat-select
+        formControlName="frequency"
+        (selectionChange)="onRecurrenceSelection($event.value)"
+      >
+        <mat-option *ngFor="let recurrence of recurrenceType" [value]="recurrence.id">{{ recurrence.name }}</mat-option>
+      </mat-select>
+      <mat-error class="err-adjust" *ngIf="classFrequencyForm?.controls?.frequency?.invalid">
+        {{
+          getErrorMessage(
+            classFrequencyForm.controls.frequency,
+            'CLASSES.RECURRENCE' | translate
+          )
+        }}
+      </mat-error>
+    </mat-form-field>
+    </div>
+    <p *ngIf="classFrequencyForm.controls?.frequency?.value === 2">{{'BATCHES.TELL_US_ABOUT_WEEK_PREFERENCE' | translate}}</p>
+    <app-week-recurence
+    *ngIf="recurringValue" 
+      [specialDays]="batchDetails"
+      (daySelection)="onCheckBoxSelect($event)"
+      [class.hidden]="!enableWeekRecurrence"
+      [selectedDay]="selectedDay"
+    ></app-week-recurence>
+    <mat-label *ngIf="recurringValue"  class="formFieldRadioGrp"><span class="repeats-end-details">{{ 'BATCHES.ENDS' | translate }}</span></mat-label>
+    <mat-radio-group *ngIf="recurringValue" class="formFieldRadioGrp">
+      <mat-radio-button
+        class="formFieldRadioBtn"
+        *ngFor="let recurrenceName of recurrenceEndsData"
+        [value]="recurrenceName.name"
+        (change)="onRadioButtonChange($event)"
+        [checked]="selectedRecurrence === recurrenceName.name"
+      >
+        {{ recurrenceName.name }}
+      </mat-radio-button>
+      <mat-form-field appearance="outline" *ngIf="enableRecuurence" class="FormFieldHalfWidth">
+        <mat-label>{{'BATCHES.SELECT_END_DATE' | translate}}</mat-label>
+        <input
+          matInput
+          [min]="classFrequencyForm.controls?.from?.value" [max]="termDetails?.endDate"
+          [matDatepicker]="picker2"
+          formControlName="endDate"
+          placeholder="Select end date"
+        />
+        <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+        <mat-datepicker #picker2></mat-datepicker>
+        <mat-error class="err-adjust" *ngIf="classFrequencyForm.controls.endDate.invalid">
+          {{
+            getErrorMessage(classFrequencyForm.controls.endDate, 'BATCHES.END_DATE' | translate)
+          }}
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline" *ngIf="enableOccurrence" class="FormFieldHalfWidth">
+        <mat-label>{{'BATCHES.SELECT_NO_OF_OCCURRENCE' | translate}}</mat-label>
+        <input type="number" matInput formControlName="endAfterOccurrences" required>
+        <mat-error class="err-adjust" *ngIf="classFrequencyForm.controls.endAfterOccurrences.invalid">
+          {{
+            getErrorMessage(classFrequencyForm.controls.endAfterOccurrences, 'BATCHES.SELECT_NO_OF_OCCURRENCE' | translate)
+          }}
+        </mat-error>
+      </mat-form-field>
+    </mat-radio-group>
+    <mat-error *ngIf="maxOccurenceError && errorMessage === createBatchError.MAX_OCCURENCE_ERROR && recurringValue">{{
+      'FORM_VALIDATIONS.MAX_OCCURENCES_EXCEEDED' | translate }}</mat-error>
+    <mat-error
+      *ngIf="maxOccurenceError && errorMessage === createBatchError.INVALID_MAX_OCCURENCES && recurringValue">{{
+      'FORM_VALIDATIONS.INVALID_MAX_OCCURENCES' | translate }}</mat-error>
+    </div>
+    <app-schedule-details *ngIf="updateEnable && recurringOccurrrences && termDetails?.endDate" [termEndDate]="termDetails?.endDate"  [recurring]="recurringData" (dateRange)="slotFirstDate = $event.fromDate; slotFirstDate= $event.endDate " (maxOccurenceErr)="getMaxOccurenceErr($event)" (loader)="loader = $event"></app-schedule-details>
+     
+    
+    <div  class="icon-text-details custom-detail" *ngIf="!maxOccurenceError">
+      <mat-icon  fontSet="material-icons-outlined">info</mat-icon>
+      <span class="icon-text-intervals">{{ 'BATCHES.THE' | translate }}
+        <ng-container *ngIf="batchDetails?.title">{{ batchDetails?.title | titlecase }}</ng-container>
+        <ng-container>{{ 'BATCHES.BATCH_WILL_START' | translate }}</ng-container>
+        <ng-container>{{ initialDate }}</ng-container>
+        <ng-container>-</ng-container>
+        <ng-container *ngIf="classFrequencyForm?.controls?.to?.value  && !recurringValue">{{ slotFirstDate
+          | date:'MMM d, yyyy' }}</ng-container>
+        <ng-container *ngIf="classFrequencyForm?.controls?.endDate?.value && recurringValue && enableRecuurence">{{classFrequencyForm?.controls?.endDate?.value | date:'MMM d, yyyy'}}</ng-container>
+        <ng-container *ngIf="classFrequencyForm?.controls?.endAfterOccurrences?.value && recurringValue && enableOccurrence">{{
+          slotEndDate | date:'MMM d, yyyy' }}</ng-container> <ng-container> {{ 'BATCHES.IN_THE_RECURRING_INTERVAL' |
+          translate }}</ng-container>
+      </span>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-raised-button color="primary" [disabled]="!updateEnable || !recurringOccurrrences || maxOccurenceError || batchDetails?.status === batchActions.PUBLISHED">{{'BATCHES.UPDATE' | translate}}</button>
+</mat-dialog-actions>
+</form>
+

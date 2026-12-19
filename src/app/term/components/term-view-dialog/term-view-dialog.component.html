@@ -1,0 +1,43 @@
+<h2 class="dialog-header">
+  <div class="headerElements">
+    <div class="icon-header">
+      <mat-icon (click)="redirectTermList()">chevron_left</mat-icon>
+      <div>{{termDetails?.title | titlecase}}
+        <span class="title-text">&minus;<span class="titleHead">{{termDetails?.code}}</span></span>
+      </div>
+    </div>
+    <!-- <div>
+      <button class="cancelTermBtn">
+        {{ 'BATCHES.CANCEL_TERM' | translate }}
+      </button>
+    </div> -->
+  </div>
+  <!-- <a  [mat-dialog-close]><em></em><em></em></a> -->
+</h2>
+
+
+<!-- <mat-icon (click)="redirectTermList()">chevron_left</mat-icon> -->
+  <mat-tab-group animationDuration="0ms" mat-stretch-tabs="false" mat-align-tabs="start">
+    <mat-tab label="Details">
+      <div class="scrollTable">
+        <app-term-view [termId]="termId" (TermDetailsEvent)="termDetails = $event" (adminPermisson)="permission = $event"></app-term-view>
+      </div>
+    </mat-tab>
+    <mat-tab label="Classes">
+      <section class="customView">
+      <app-batch (isContent)="isContent = $event "></app-batch>
+      <div class="no-content" *ngIf="!isContent">
+        <p *ngIf="user?.role !== employeeRole.TENANT_INSTRUCTOR">{{'BATCHES.NO_CONTENT' | translate}}</p>
+        <p *ngIf="user?.role === employeeRole.TENANT_INSTRUCTOR">{{'BATCHES.YOU_CURRENTLY_HAVE_NO_BATCH' | translate}}</p>
+        <button mat-raised-button color="primary" *ngIf="batchPermission.ADMIN_CREATE_BATCH | findIndex : permission?.actions?.batch" (click)="addClass()" >
+          {{'BATCHES.CREATE_BATCHES' | translate}}
+        </button>
+      </div>
+      <div class="add-button-adjust" *ngIf="(batchPermission.ADMIN_CREATE_BATCH | findIndex : permission?.actions?.batch) && isContent && termDetails?.runningStatus !== 'completed' ">
+        <button mat-fab color="primary" (click)="addClass()">
+          <mat-icon>add</mat-icon> 
+        </button> 
+      </div> 
+    </section>
+    </mat-tab>
+  </mat-tab-group>

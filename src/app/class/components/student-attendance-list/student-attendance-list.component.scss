@@ -1,0 +1,31 @@
+.batchSelectionWrap {
+  padding-top: 10px;
+  text-align: right;
+  .mat-mdc-form-field {
+    width: 300px;
+  }
+}
+.scrollTable {
+  max-height: calc(100vh - 200px);
+  overflow: auto;
+  margin: 20px 1px 0 1px;
+  & table {
+    width: 100%;
+    table-layout: fixed;
+    & th {
+      font-size: 12px;
+      font-weight: 400;
+      background-color: var(--color1);
+      color: var(--color12);
+    }
+  }
+  .noClasses {
+    text-align: center;
+    margin: 20px;
+  }
+}
+.termCodeWrap {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color9);
+}

@@ -1,0 +1,151 @@
+<div *ngIf="loader" class="pageLoader">
+  <div class="custom-loader"></div>
+</div>
+<h2 mat-dialog-title class="dialog-header">
+    {{ 'BATCHES.ELIGIBILITY_CRITERIA' | translate }}
+    <span *ngIf="data?.title" class="title-text">&minus;<span class="titleHead">{{data?.title}}</span></span>
+    <a  [mat-dialog-close]><em></em><em></em></a>
+  </h2>
+  <form *ngIf="eligibilityCriteriaForm" [formGroup]="eligibilityCriteriaForm" class="form-class" (ngSubmit)="updateEligibilityCheck()" (keyDown.enter)="$event.preventDefault()">
+  <mat-dialog-content>
+    <div class="plan-info-details">
+      <mat-icon fontSet="material-icons-outlined">info</mat-icon>
+      <span class="plan-info-details-text">{{ 'BATCHES.ELIGIBILITY_CRITERIA_TEXT' | translate }}</span>
+    </div> 
+        <div class="eligibilityList" formArrayName="eligibilityCriteria" *ngFor="let disc of eligibilityArray?.controls; let i = index">
+          <span class="count-increment">
+            <span class="count">{{ i + 1 }}</span>
+          </span>
+          <div class="discount-stepper-details" [formGroupName]="i">
+            <div class="discount-stepper-content">
+              <mat-form-field appearance="outline" class="only-paid-label">
+                <mat-label>{{"BATCHES.SELECT"|translate}}</mat-label>
+                <mat-select formControlName="key" (keydown.enter)="detectCriteria(i)">
+                  <mat-option (click)="detectCriteria(i)" *ngFor="let criteria of criteriaModeData" [value]="criteria.key">{{
+                    criteria.name }}</mat-option>
+                </mat-select>
+                <mat-error class="err-adjust" *ngIf="
+                eligibilityArray &&
+                eligibilityArray.controls[i] &&
+                eligibilityArray.controls[i].get('key')?.hasError('required')
+                ">
+                  {{ 'BATCHES.CRITERIA_MODE' | translate }}
+
+                </mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="dis-mode-label">
+                <mat-label>{{"BATCHES.SELECT" |translate}}</mat-label>
+                <mat-select formControlName="compareOperator">
+                  <!-- <div *ngIf="enableAge">
+                    <mat-option *ngFor="let ins of ageData" [value]="ins.name">{{ ins.name }}</mat-option>
+                  </div>
+                  <div *ngIf="!enableAge">
+                    <mat-option *ngFor="let ins of genderData" [value]="ins.name">{{ ins.name }}</mat-option>
+                  </div> -->
+
+                  <div *ngIf="eligibilityArray.at(i)?.get('enableAge')?.value">
+                    <mat-option *ngFor="let ageValue of ageData" [value]="ageValue.key">{{ ageValue.name }}</mat-option>
+                  </div>
+                  <div *ngIf="!eligibilityArray.at(i)?.get('enableAge')?.value">
+                    <mat-option *ngFor="let gender of genderData" [value]="gender.key">{{ gender.name }}</mat-option>
+                  </div>
+
+                </mat-select>
+                <mat-error class="err-adjust" *ngIf="
+                eligibilityArray &&
+                eligibilityArray.controls[i] &&
+                eligibilityArray.controls[i].get('compareOperator')?.hasError('required')
+                ">
+                  {{ 'BATCHES.CRITERIA_TYPE' | translate }}
+
+                </mat-error>
+              </mat-form-field>
+              <mat-form-field appearance="outline" class="value-label" *ngIf="eligibilityArray.at(i)?.get('key')?.value === 'age'">
+                <input type="number" matInput formControlName="value" min="1" placeholder="Enter value" />
+                <mat-error class="err-adjust" *ngIf="
+                eligibilityArray &&
+                eligibilityArray.controls[i] &&
+                eligibilityArray.controls[i].get('value')?.hasError('required')
+                ">
+                  {{ 'BATCHES.CRITERIA_VALUE' | translate }}
+
+                </mat-error>
+                <mat-error class="err-adjust" *ngIf="
+                eligibilityArray &&
+                eligibilityArray.controls[i] &&
+                eligibilityArray.controls[i].get('value')?.hasError('pattern')
+                ">
+                  {{ 'BATCHES.CRITERIA_VALUE_ERROR' | translate }}
+
+                </mat-error>
+                <mat-error class="err-adjust" *ngIf="
+                eligibilityArray &&
+                eligibilityArray.controls[i] &&
+                eligibilityArray.controls[i].get('value')?.hasError('min')
+                ">
+                  {{ 'VALIDATIONS.NEGATIVE_VALUE' | translate :{ title : 'Age' } }}
+                </mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="value-label" *ngIf="eligibilityArray.at(i)?.get('key')?.value === 'gender' || !eligibilityArray.at(i)?.get('key')?.value">
+                <!-- <input type="text" matInput formControlName="value" placeholder="Enter value" pattern="[a-zA-Z ]*"/> -->
+                <mat-label>Select</mat-label>
+                <mat-select formControlName="value">
+                  <mat-option *ngFor="let gender of genders" [value]="gender.label">{{gender.value}}</mat-option>
+                </mat-select>
+                <mat-error class="err-adjust" *ngIf="
+                eligibilityArray &&
+                eligibilityArray.controls[i] &&
+                eligibilityArray.controls[i].get('value')?.hasError('required')
+                ">
+               {{ 'BATCHES.CRITERIA_VALUE' | translate }}              
+              </mat-error>
+                <mat-error class="err-adjust" *ngIf="
+                  eligibilityArray &&
+                  eligibilityArray.controls[i] &&
+                  eligibilityArray.controls[i].get('value')?.hasError('pattern')
+                  ">
+                  {{ 'BATCHES.CRITERIA_VALUE_ERROR_GENDER' | translate }}
+                </mat-error>
+              </mat-form-field>
+
+            </div>
+            <button class="buttonIcon" mat-icon-button (click)="addCriteria()"
+                *ngIf="i === eligibilityArray.length - 1">
+                <mat-icon class="add-course-btn">add</mat-icon>
+              </button>
+              <button class="buttonIcon" mat-icon-button [disabled]="criteriaDisableCondition()"
+                (click)="deleteCriteria(i)">
+                <mat-icon class="delete-btn">close</mat-icon>
+              </button>
+            <!-- <button class="buttonIcon" mat-icon-button 
+              *ngIf="i === eligibilityArray.length - 1">
+              <mat-icon class="add-course-btn">add</mat-icon>
+            </button>
+            <button class="buttonIcon" mat-icon-button 
+              >
+              <mat-icon class="delete-btn">close</mat-icon>
+            </button> -->
+          </div>
+        </div>
+        <mat-error *ngIf="eligibilityCriteriaForm.hasError('duplicateGenders', 'eligibilityCriteria')" class="err-adjust">
+          {{ 'BATCHES.DUPLICATE_GENDER_ERROR' | translate }}
+        </mat-error>
+        <mat-error *ngIf="eligibilityCriteriaForm.hasError('duplicateAges', 'eligibilityCriteria')" class="err-adjust">
+          {{ 'BATCHES.DUPLICATE_AGE_EQUAL_ERROR' | translate }}
+        </mat-error>
+        <mat-error *ngIf="eligibilityCriteriaForm.hasError('duplicateAgeCriteria', 'eligibilityCriteria')" class="err-adjust">
+          {{ 'BATCHES.DUPLICATE_AGE_ERROR' | translate }}
+        </mat-error>
+        <mat-error *ngIf="eligibilityCriteriaForm.get('eligibilityCriteria')?.hasError('compareValue')" class="err-adjust">
+          {{'BATCHES.AGES_VALUES_VALIDATE'| translate}}
+          </mat-error>
+  </mat-dialog-content>
+ 
+  <mat-dialog-actions align="end">
+    <button mat-raised-button color="primary"[disabled]="!updateEnable">{{ 'BATCHES.UPDATE' | translate }}</button>
+  </mat-dialog-actions>
+</form>
+
+  

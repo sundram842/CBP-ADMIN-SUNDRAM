@@ -1,0 +1,21 @@
+<section class="publishBatchDetails">
+    <h2 mat-dialog-title>
+        {{employeeDetails.status === employeeStatus.ACTIVE ?
+        ('EMPLOYEE.DEACTIVATE_EMPLOYEE'|translate) :('EMPLOYEE.ACTIVATE_EMPLOYEE'|translate)}}
+    </h2>
+    <mat-dialog-content>
+        <p class="pub-text">{{employeeDetails.status === employeeStatus.ACTIVE ?
+            ('EMPLOYEE.DEACTIVATE_EMPLOYEE_CONFIRMATION_MSG'|translate) :
+            ('EMPLOYEE.ACTIVATE_EMPLOYEE_CONFIRMATION_MSG'|translate)
+            }}
+            "{{employeeDetails.employeeDisplayName|titlecase}}({{employeeDetails.employeeId}})"</p>
+    </mat-dialog-content>
+    <mat-dialog-actions align="end">
+        <button mat-button (click)="dialogClose(false)" tabindex="-1">{{'CANCEL.CANCEL'|translate}}</button>
+        <button mat-raised-button color='primary' (click)="dialogClose(true)">
+            {{employeeDetails.status === employeeStatus.ACTIVE ? ('EMPLOYEE.YES_DEACTIVATE'|translate)
+            :('EMPLOYEE.YES_ACTIVATE'|translate)
+            }}
+        </button>
+    </mat-dialog-actions>
+</section>

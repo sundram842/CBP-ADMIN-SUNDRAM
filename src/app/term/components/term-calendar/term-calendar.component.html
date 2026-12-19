@@ -1,0 +1,57 @@
+<section class="calendar-Month-View" [ngSwitch]="view">
+  <app-mwl-demo-utils-calendar-header [(view)]="view" [(viewDate)]="viewDate"/>
+ 
+  <ng-template #customCellTemplate let-day="day">
+    <div class="cal-cell-top">
+      <span class="cal-day-number">{{ day.date | date:"d" }}</span>
+    </div>
+    <div style="margin-top: -25px;" *ngIf="day.events">
+      <div class="eventWrap" *ngFor="let event of day.events; let x = index"  (click)="openTermDialog()">
+        <p class="event" *ngIf="x < 2">
+          <span class="">{{ event?.title }}</span>
+        </p>
+      </div>
+      <div *ngIf="day.events.length > 2" class="moreWrap">
+        <a button [matMenuTriggerFor]="menu">
+          <span
+            >&plus;&nbsp;<span>{{ day.events.length - 2 }}</span
+            >&nbsp;more</span
+          >
+        </a>
+      </div>
+    </div>
+    <mat-menu #menu="matMenu" class="moreEventMenu">
+      <button class="menuClose-btn" (click)="closeMenu(menu)">
+        <mat-icon>close</mat-icon>
+        <!-- Close icon or text -->
+      </button>
+      <h4 class="menuHeader">{{ day.date | date: 'EEEE' }}</h4>
+      <div class="currentDay">
+        <span>{{ day.date | calendarDate: 'monthViewDayNumber' }}</span>
+      </div>
+      <!-- Define the menu content -->
+      <div
+        class="eventWrap"
+        *ngFor="let event of day.events; let x = index"
+        (click)="openTermDialog()"
+      >
+        <p class="event">
+          <span class="">{{ event?.title }}</span>
+        </p>
+      </div>
+      <!-- <button mat-menu-item>Sample Text 2</button> -->
+      <!-- Add more items as needed -->
+    </mat-menu>
+  </ng-template>
+  <mwl-calendar-month-view
+    *ngSwitchCase="CalendarView.Month"
+    [viewDate]="viewDate"
+    [events]="events"
+    [refresh]="refresh"
+    [cellTemplate]="customCellTemplate"
+    (eventTimesChanged)="eventTimesChanged($event)"
+    [locale]="'en'"
+  >
+  <!-- <div> {{viewDate | date:'ccc'}}</div> -->
+  </mwl-calendar-month-view>
+</section>

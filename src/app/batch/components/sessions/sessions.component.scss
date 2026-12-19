@@ -1,0 +1,46 @@
+.scrollTable {
+  width: 100%;
+  max-height: calc(100vh - 190px);
+  overflow: auto;
+  & table {
+    width: 100%;
+    table-layout: fixed;
+    background-color: var(--color1);
+    & th {
+      font-size: 12px;
+      font-weight: 400;
+      background-color: var(--color1);
+      color: var(--color12);
+      pointer-events: none;
+    }
+    tr {
+      cursor: pointer;
+      &:hover:not(th) {
+        background-color: var(--color5);
+      }
+    }
+  }
+
+  .noClasses {
+    text-align: center;
+    margin: 20px;
+  }
+}
+.noData {
+  padding-left: 20px;
+}
+.expected-students,
+.student-count {
+  text-align: center;
+}
+.custmloader {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+.strikethrough {
+  text-decoration: line-through;
+}
+.column-alignment {
+  padding-left: 24px !important;
+}

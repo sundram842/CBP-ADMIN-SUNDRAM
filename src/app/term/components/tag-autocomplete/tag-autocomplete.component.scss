@@ -1,0 +1,12 @@
+.formFieldChipList {
+  width: 100%;
+  margin-top: 15px;
+}
+.fliterFlex {
+  display: flex;
+  padding: 1px 0;
+  & > div {
+    width: 100%;
+    display: flex;
+  }
+}

@@ -1,0 +1,786 @@
+<div *ngIf="loader" class="pageLoader">
+  <div class="custom-loader"></div>
+</div>
+<h2 mat-dialog-title class="dialog-header">
+  {{ header}}
+  <span class="title-text" *ngIf="batchTitle || batch">&minus;
+
+    <span><span class="titleHead">{{ batch | titlecase }}</span></span>
+  </span>
+  <a class="customclosebtn" mat-dialog-close><em></em><em></em></a>
+
+</h2>
+<mat-dialog-content>
+  <mat-horizontal-stepper #stepper class="customstepper" [linear]="true" (selectionChange)="onStapeChange($event)">
+    <!-- term -->
+    <mat-step #batchTypeStep [completed]="classForm?.controls?.termId?.valid">
+      <form [formGroup]="classForm" class="">
+        <div class="stpebody">
+          <ng-template matStepLabel>{{ 'BATCHES.TERM' | translate }}</ng-template>
+          <app-batch-type [term]="batchDetails" (batchType)="onBatchTypeSelect($event)" [termId]="termId" />
+        </div>
+      </form>
+    </mat-step>
+    <!-- Batch Details -->
+    <mat-step #detailStep [stepControl]="classForm" [completed]="detailsEnable">
+      <form [formGroup]="classForm" class="" (keyDown.enter)="$event.preventDefault()">
+        <div class="stpebody">
+          <ng-template matStepLabel>{{ 'BATCHES.BATCHES_DETAILS' | translate }}</ng-template>
+
+          <mat-form-field appearance="outline" class="formFieldsWidth">
+            <mat-label>{{ 'BATCHES.TITLE' | translate }}</mat-label>
+            <input matInput formControlName="title" required />
+            <mat-error class="err-adjust" *ngIf="classForm.controls?.title?.invalid">
+              {{
+              getErrorMessage(classForm.controls.title, 'BATCHES.TITLE' | translate)
+              }}
+            </mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="formFieldsWidth">
+            <mat-label>{{ 'BATCHES.NOTE' | translate }}</mat-label>
+            <textarea matInput formControlName="description" (focus)="visibility()"
+              (blur)="showDescription()"></textarea>
+            <div *ngIf="visible" class="placeholder">{{ 'BATCHES.NOTE_DESCRIPTION' | translate }}</div>
+            <mat-error class="err-adjust" *ngIf="classForm.controls.description.invalid">
+              {{
+              getErrorMessage(
+              classForm.controls.description,
+              'BATCHES.NOTES' | translate
+              )
+              }}
+            </mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="formFieldsWidth">
+            <mat-label>{{ 'CLASSES.INSTRUCTOR' | translate }}</mat-label>
+            <mat-select formControlName="instructor">
+              <mat-option *ngFor="let instructor of instructorData" [value]="instructor.id">{{
+                instructor.displayName
+                }}</mat-option>
+            </mat-select>
+            <mat-error class="err-adjust" *ngIf="classForm.controls.instructor.invalid">
+              {{
+              getErrorMessage(
+              classForm.controls.instructor,
+              'CLASSES.INSTRUCTOR' | translate
+              )
+              }}
+            </mat-error>
+          </mat-form-field>
+          <!-- <app-tag-autocomplete #tagAutoComplete [formGroup]="classForm" (tagsType)="selectedTag($event)"/>       -->
+          <mat-form-field appearance="outline" class="formFieldsWidth">
+            <mat-label>{{ 'CLASSES.FEE_PER_CLASS' | translate }}</mat-label>
+            <span *ngIf="dollarVisible" class="dollar-sign" matPrefix>$ &nbsp;</span>
+            <input matInput type="number" formControlName="feePerClass" required (focus)="dollarVisibility()">
+            <mat-error class="err-adjust" *ngIf="classForm.controls.feePerClass.invalid">
+              {{
+              getErrorMessage(
+              classForm.controls.feePerClass,
+              'CLASSES.FEE_PER_SESSION' | translate
+              )
+              }}
+            </mat-error>
+          </mat-form-field>
+          <!-- <mat-form-field appearance="outline" class="min-age-width">
+            <mat-label>{{ 'CLASSES.MIN_AGE' | translate }}</mat-label>
+            <input type="number" matInput formControlName="minAge"  required (keyup)="onAgeChange()"/>
+            <mat-error *ngIf="classForm.controls.minAge.invalid" class="err-adjust">
+              {{
+              getErrorMessage(
+              classForm.controls.minAge,
+              'CLASSES.MIN_AGE' | translate 
+              )
+              }}
+            </mat-error>
+         
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="max-age-width">
+            <mat-label>{{ 'CLASSES.MAX_AGE' | translate }}</mat-label>
+            <input type="number" matInput formControlName="maxAge"  required (keyup)="onAgeChange()" />
+            <mat-error *ngIf="classForm.controls.maxAge.invalid" class="err-adjust">
+              {{
+              getErrorMessage(
+              classForm.controls.maxAge,
+              'CLASSES.MAX_AGE' | translate | translate
+              )
+              }}
+            </mat-error>
+          </mat-form-field> -->
+          <mat-form-field appearance="outline" class="formFieldsWidth">
+            <mat-label>{{'CLASSES.MAX_STUDENTS' | translate}}</mat-label>
+            <input type="number" matInput formControlName="maxCapacity" required />
+            <mat-error class="err-adjust" *ngIf="classForm.controls.maxCapacity.invalid">
+              {{
+              getErrorMessage(
+              classForm.controls.maxCapacity,
+              'CLASSES.MAX_STUDENTS' | translate
+              )
+              }}
+            </mat-error>
+
+          </mat-form-field>
+          <!-- <mat-form-field appearance="outline" class="max-age-width">
+            <mat-label>Gender</mat-label>
+            <mat-select formControlName="gender">
+              <mat-option *ngFor="let item of gender" [value]="item.name">{{
+                item.name
+              }}</mat-option>
+            </mat-select>
+            <mat-error class="err-adjust" *ngIf="classForm.controls.gender.invalid">
+              {{
+                getErrorMessage(
+                  classForm.controls.gender,
+                  'CLASSES.GENDER' | translate | translate
+                )
+              }}
+            </mat-error>
+          </mat-form-field> -->
+
+          <p>{{ 'BATCHES.ELIGIBILITY_CRITERIA' | translate }}</p>
+          <div class="eligibilityList" formArrayName="eligibilityCriteria"
+            *ngFor="let disc of eligibilityArray?.controls; let i = index">
+            <span class="count-increment">
+              <span class="count">{{ i + 1 }}</span>
+            </span>
+            <div class="discount-stepper-details" [formGroupName]="i">
+              <div class="discount-stepper-content">
+                <mat-form-field appearance="outline" class="only-paid-label">
+                  <mat-label>Select</mat-label>
+                  <mat-select formControlName="key" (keydown.enter)="detectCriteria(i)">
+                    <mat-option (click)="detectCriteria(i)" *ngFor="let key of criteriaModeData" [value]="key.key">{{
+                      key.name }}</mat-option>
+                  </mat-select>
+                  <mat-error class="err-adjust" *ngIf="
+                  eligibilityArray &&
+                  eligibilityArray.controls[i] &&
+                  eligibilityArray.controls[i].get('key')?.hasError('required')
+                  ">
+                    {{ 'BATCHES.CRITERIA_MODE' | translate }}
+
+                  </mat-error>
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="dis-mode-label">
+                  <mat-label>Select</mat-label>
+                  <mat-select formControlName="compareOperator">
+                    <!-- <div *ngIf="enableAge">
+                      <mat-option *ngFor="let ins of ageData" [value]="ins.name">{{ ins.name }}</mat-option>
+                    </div>
+                    <div *ngIf="!enableAge">
+                      <mat-option *ngFor="let ins of genderData" [value]="ins.name">{{ ins.name }}</mat-option>
+                    </div> -->
+
+                    <div *ngIf="eligibilityArray.at(i)?.get('enableAge')?.value">
+                      <mat-option *ngFor="let age of ageData" [value]="age.key">{{ age.name }}</mat-option>
+                    </div>
+                    <div *ngIf="!eligibilityArray.at(i)?.get('enableAge')?.value">
+                      <mat-option *ngFor="let gender of genderData" [value]="gender.key">{{ gender.name }}</mat-option>
+                    </div>
+
+                  </mat-select>
+                  <mat-error class="err-adjust" *ngIf="
+                  eligibilityArray &&
+                  eligibilityArray.controls[i] &&
+                  eligibilityArray.controls[i].get('compareOperator')?.hasError('required')
+                  ">
+                    {{ 'BATCHES.CRITERIA_TYPE' | translate }}
+
+                  </mat-error>
+                </mat-form-field>
+                <!-- <mat-form-field *ngIf="ageInput" appearance="outline" class="value-label">
+                  <input type="number" matInput formControlName="criteriaValue" placeholder="" />
+                </mat-form-field> -->
+                <!-- <mat-form-field *ngIf="eligibilityArray.at(i)?.get('ageInput')?.value" appearance="outline" class="value-label"> -->
+                <mat-form-field appearance="outline" class="value-label"
+                  *ngIf="eligibilityArray.at(i)?.get('enableAge')?.value">
+                  <input type="number" matInput formControlName="value" min="1" max="125" placeholder="Enter value" />
+                  <mat-error class="err-adjust" *ngIf="
+                  eligibilityArray &&
+                  eligibilityArray.controls[i] &&
+                  eligibilityArray.controls[i].get('value')?.hasError('required')
+                  ">
+                    {{ 'BATCHES.CRITERIA_VALUE' | translate }}
+
+                  </mat-error>
+                  <mat-error class="err-adjust" *ngIf="
+                  eligibilityArray &&
+                  eligibilityArray.controls[i] &&
+                  eligibilityArray.controls[i].get('value')?.hasError('max')
+                  ">
+                    {{ 'VALIDATIONS.MAX_AGE' | translate }}
+
+                  </mat-error>
+                  <mat-error class="err-adjust" *ngIf="
+                  eligibilityArray &&
+                  eligibilityArray.controls[i] &&
+                  eligibilityArray.controls[i].get('value')?.hasError('min')
+                  ">
+                    {{ 'VALIDATIONS.NEGATIVE_VALUE' | translate :{ title : 'Age' } }}
+                  </mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="value-label"
+                  *ngIf="!eligibilityArray.at(i)?.get('enableAge')?.value">
+                  <!-- <input type="text" matInput formControlName="value" placeholder="" />
+                  <mat-error class="err-adjust" *ngIf="
+                  eligibilityArray &&
+                  eligibilityArray.controls[i] &&
+                  eligibilityArray.controls[i].get('value')?.hasError('required')
+                  ">
+                    {{ 'BATCHES.CRITERIA_VALUE' | translate }}
+
+                  </mat-error>
+                  <mat-error class="err-adjust" *ngIf="
+                  eligibilityArray &&
+                  eligibilityArray.controls[i] &&
+                  eligibilityArray.controls[i].get('value')?.hasError('pattern')
+                  ">
+                    {{ 'BATCHES.CRITERIA_VALUE_ERROR' | translate }}
+
+                  </mat-error> -->
+                  <mat-label>Select</mat-label>
+                  <mat-select formControlName="value">
+                    <mat-option *ngFor="let gender of genders" [value]="gender.label">{{gender.value}}</mat-option>
+                  </mat-select>
+                  <mat-error class="err-adjust" *ngIf="
+                  eligibilityArray &&
+                  eligibilityArray.controls[i] &&
+                  eligibilityArray.controls[i].get('value')?.hasError('required')
+                  ">
+                 {{ 'BATCHES.CRITERIA_VALUE' | translate }}              
+                </mat-error>
+                  <mat-error class="err-adjust" *ngIf="
+                    eligibilityArray &&
+                    eligibilityArray.controls[i] &&
+                    eligibilityArray.controls[i].get('value')?.hasError('pattern')
+                    ">
+                    {{ 'BATCHES.CRITERIA_VALUE_ERROR_GENDER' | translate }}
+                  </mat-error>
+                </mat-form-field>
+
+                <!-- <div *ngIf="eligibilityArray.at(i).valid">
+                  <span class="cur-per-class">{{displayCriteria(i)}}</span>
+                </div> -->
+                <!-- <div class="currency-multiple"
+                  *ngIf="eligibilityArray.at(i).valid && criteriaValue !== null  && criteriaMode !== null && criteriaType !== null">
+                  <p class="currency-classvalue">{{criteriaMode}}<span *ngIf="criteriaType==='Less than'">
+                      < </span><span *ngIf="criteriaType==='Greater than'"> > </span><span
+                          *ngIf="criteriaType==='Equals to'"> = </span>{{criteriaValue}}</p>
+                </div> -->
+                <!-- <div class="currency-multiple"
+                  *ngIf="eligibilityArray.at(i).valid && criteriaValue !== null  && criteriaMode !== null && criteriaType !== null">
+                  <p class="currency-classvalue">{{this.eligibilityArray.at(i)?.get('criteriaMode')?.value}}<span
+                      *ngIf="this.eligibilityArray.at(i)?.get('criteriaType')?.value==='Less than'">
+                      < </span><span *ngIf="this.eligibilityArray.at(i)?.get('criteriaType')?.value==='Greater than'"> >
+                        </span><span *ngIf="this.eligibilityArray.at(i)?.get('criteriaType')?.value==='Equals to'"> =
+                        </span>{{ this.eligibilityArray.at(i)?.get('criteriaValue')?.value}}</p>
+                </div> -->
+              </div>
+              <button class="buttonIcon" mat-icon-button (click)="addCriteria()"
+                *ngIf="i === eligibilityArray.length - 1">
+                <mat-icon class="add-course-btn">add</mat-icon>
+              </button>
+              <button class="buttonIcon" mat-icon-button [disabled]="criteriaDisableCondition()"
+                (click)="deleteCriteria(i)">
+                <mat-icon class="delete-btn">close</mat-icon>
+              </button>
+            </div>
+          </div>
+          <mat-error *ngIf="classForm.hasError('duplicateGenders', 'eligibilityCriteria')" class="err-adjust">
+            {{ 'BATCHES.DUPLICATE_GENDER_ERROR' | translate }}
+          </mat-error>
+          <mat-error *ngIf="classForm.hasError('duplicateAges', 'eligibilityCriteria')" class="err-adjust">
+            {{ 'BATCHES.DUPLICATE_AGE_EQUAL_ERROR' | translate }}
+          </mat-error>
+          <mat-error *ngIf="classForm.hasError('duplicateAgeCriteria', 'eligibilityCriteria')" class="err-adjust">
+            {{ 'BATCHES.DUPLICATE_AGE_ERROR' | translate }}
+          </mat-error>
+          <mat-error *ngIf="!classForm.get('eligibilityCriteria')?.hasError('lessthanValue') && classForm.get('eligibilityCriteria')?.hasError('compareGreaterValue')" class="err-adjust">
+            {{'BATCHES.AGES_VALUES_VALIDATE1'| translate}}
+          </mat-error>
+          <mat-error *ngIf="classForm.get('eligibilityCriteria')?.hasError('lessthanValue')" class="err-adjust">
+          
+            {{'BATCHES.AGES_VALUES_VALIDATE'| translate}}
+            </mat-error>
+
+          <!-- configuration -->
+          <p>{{ 'BATCHES.CONFIGURATION' | translate }}</p>
+          <section class="rec-toggle-batchDetails">
+            <div class="rec-toggle-batch">
+              <div>
+                <span class="recc-batch">{{'BATCHES.CONFIGURATION_TITLE' | translate}}</span>
+                <P class="placeholder">{{'BATCHES.CONFIGURATION_DESCRIPTION' | translate}}
+                </P>
+              </div>
+              <mat-slide-toggle formControlName="allowEnrollmentDuringTenure" color="primary"></mat-slide-toggle>
+            </div>
+            <div class="student-repeats-details" *ngIf="classFormControls.allowEnrollmentDuringTenure.value"></div>
+            <div *ngIf="classFormControls.allowEnrollmentDuringTenure.value">
+              <mat-radio-group color="primary" class="formFieldRadioGrp" formControlName="chargeForCompleteClasses">
+                <mat-radio-button class="formFieldRadioBtn" [value]=true [checked]="true">
+                  <span>{{'BATCHES.CHARGE_TOTAL_AMOUNT_TITLE' | translate}}</span>
+                  <p class="placeholder">
+                    {{'BATCHES.CHARGE_TOTAL_AMOUNT_DESCRIPTION' | translate}}
+                  </p>
+                </mat-radio-button>
+
+                <mat-radio-button class="formFieldRadioBtn" [value]=false>
+                  <span> {{'BATCHES.CHARGE_REMAIN_CLASS' | translate}}</span>
+                  <p class="placeholder">
+                    {{'BATCHES.CHARGE_REMAIN_CLASS_DESCRIPTION' | translate}}
+                  </p>
+                </mat-radio-button>
+              </mat-radio-group>
+            </div>
+          </section>
+        </div>
+
+        <!-- <mat-dialog-actions class="bottom-stepper-align"> -->
+        <div class="steperbottom">
+          <button mat-stroked-button color="primary" matStepperPrevious class="back-btn">{{ 'BATCHES.BACK' | translate
+            }}</button>
+          <button [disabled]="!detailsEnable" mat-raised-button color="primary" class="pull-right" (click)="getTitle()">
+            {{ 'BATCHES.NEXT' | translate }}
+          </button>
+        </div>
+      </form>
+    </mat-step>
+    <!-- Frequency -->
+    <mat-step #frequencyStep [stepControl]="classForm" [completed]="frequencyEnable && recurringOccurrrences">
+      <form [formGroup]="classForm" class="" (keyDown.enter)="$event.preventDefault()">
+        <div class="stpebody">
+          <div class="icon-text-details">
+            <div><mat-icon fontSet="material-icons-outlined">info</mat-icon></div>
+            <div> <span class="icon-text-intervals">
+                <ng-container>{{'BATCHES.TREM_DATE' | translate : { startDate: (termDetails?.startDate | date:'MMM d, yyyy') ?? '-', endDate:
+                  (termDetails?.endDate | date:'MMM d, yyyy' ) ?? '-'} }}</ng-container>
+              </span></div>
+          </div>
+          <ng-template matStepLabel>{{ 'BATCHES.FREQUENCY' | translate }}</ng-template>
+          <mat-form-field appearance="outline" class="start-date-width">
+            <mat-label>{{'BATCHES.START_DATE' | translate}}</mat-label>
+            <input matInput [matDatepicker]="picker3" [min]="viewDate" [max]="termDetails?.endDate"
+              formControlName="from" placeholder="Start Date" (click)="picker3.open()"
+              (keydown)="onInputKeyDown($event)" required />
+            <mat-datepicker-toggle matSuffix [for]="picker3"></mat-datepicker-toggle>
+            <mat-datepicker #picker3></mat-datepicker>
+            <mat-error class="err-adjust" *ngIf="classForm.controls.from.invalid">
+              {{
+              getErrorMessage(classForm.controls.from, 'BATCHES.START_DATE' | translate,'BATCHES.END_DATE' |
+              translate,'before')
+              }}
+            </mat-error>
+          </mat-form-field>
+          <mat-form-field *ngIf="!recurringValue" appearance="outline" class="end-date-width">
+            <mat-label>{{'BATCHES.END_DATE' | translate}}</mat-label>
+            <input matInput [matDatepicker]="picker4" [min]="classForm.controls?.from?.value"
+              [max]="termDetails?.endDate" formControlName="to" placeholder="End Date" required (click)="picker4.open()"
+              (keydown)="onInputKeyDown($event)" />
+            <mat-datepicker-toggle matSuffix [for]="picker4"></mat-datepicker-toggle>
+            <mat-datepicker #picker4></mat-datepicker>
+            <mat-error class="err-adjust" *ngIf="classForm.controls.to.invalid">
+              {{ getErrorMessage(classForm.controls.to, 'BATCHES.END_DATE' | translate,'BATCHES.START_DATE' |
+              translate,'after') }}
+            </mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="start-time-width">
+            <mat-label>{{'BATCHES.START_TIME' | translate}}</mat-label>
+            <input matInput [ngxTimepicker]="timer" formControlName="startTime" placeholder="Start time" required />
+            <ngx-material-timepicker-toggle matSuffix [for]="timer"
+              class="customAccessTime"></ngx-material-timepicker-toggle>
+            <ngx-material-timepicker #timer></ngx-material-timepicker>
+            <mat-error class="err-adjust" *ngIf="classForm.controls.startTime.invalid">
+              {{ getErrorMessage(classForm.controls.startTime, 'CLASSES.START_TIME' | translate,'CLASSES.END_TIME' |
+              translate,'more') }}
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="end-time-width">
+            <mat-label>{{'BATCHES.END_TIME' | translate}}</mat-label>
+            <input matInput [ngxTimepicker]="timer2" formControlName="endTime" placeholder="End time" required />
+            <ngx-material-timepicker-toggle matSuffix [for]="timer2"
+              class="customAccessTime"></ngx-material-timepicker-toggle>
+            <ngx-material-timepicker #timer2></ngx-material-timepicker>
+            <mat-error class="err-adjust" *ngIf="classForm.controls.endTime.invalid">
+              {{
+              getErrorMessage(
+              classForm.controls.endTime,
+              'CLASSES.END_TIME' | translate,'CLASSES.START_TIME' | translate,'less'
+              )
+              }}
+            </mat-error>
+          </mat-form-field>
+
+          <!-- <span class="student-repeats-details">{{ 'CLASSES.MAX_STUDENTS' | translate }}</span>
+          <mat-form-field appearance="outline" class="max-count-width">
+            <mat-label>Count</mat-label>
+            <input type="number" matInput formControlName="assignStudentCount" required />
+          </mat-form-field> -->
+          <!-- <mat-error *ngIf="classForm.controls.assignStudentCount.invalid">
+          {{
+            getErrorMessage(
+              classForm.controls.assignStudentCount,
+              'CLASSES.ASSIGNED_STUDENT_COUNT' | translate 
+            )
+          }} </mat-error
+        > -->
+          <!-- <br /> -->
+          <div class="rec-toggle-batchDetails">
+            <div class="rec-toggle-batch">
+              <span class="recc-batch">{{'BATCHES.RECURRING_BATCH' | translate }}</span>
+              <mat-slide-toggle formControlName="recurring" (click)="toogleBtn()" color="primary"></mat-slide-toggle>
+            </div>
+            <!-- <mat-slide-toggle formControlName="recurring" (click)="toogleBtn()"><span class="recc-batch">{{
+                        'BATCHES.RECURRING_BATCH' | translate }}</span></mat-slide-toggle> -->
+
+
+            <div *ngIf="recurringValue" class="student-repeats-details">{{ 'CLASSES.REPEATS_EVERY'
+              | translate }}</div>
+            <div>
+              <mat-form-field *ngIf="recurringValue" appearance="outline" class="countWidth">
+                <mat-label>{{ 'CLASSES.COUNT' | translate }}</mat-label>
+                <input type="number" matInput formControlName="repeatEvery" required />
+                <mat-error class="err-adjust" *ngIf="classForm.controls.repeatEvery.invalid">
+                  {{ getErrorMessage(classForm.controls.repeatEvery, 'CLASSES.COUNT' | translate) }}
+                </mat-error>
+              </mat-form-field>
+              <mat-form-field *ngIf="recurringValue" appearance="outline" class="countRecWidth">
+                <mat-label>{{ 'CLASSES.RECURRENCE' | translate }}</mat-label>
+                <mat-select formControlName="frequency" (selectionChange)="onRecurrenceSelection($event.value)">
+                  <mat-option *ngFor="let recurrence of recurrenceType" [value]="recurrence.id">{{
+                    recurrence.name
+                    }}</mat-option>
+                </mat-select>
+                <mat-error class="err-adjust" *ngIf="classForm.controls.frequency.invalid">
+                  {{
+                  getErrorMessage(
+                  classForm.controls.frequency,
+                  'CLASSES.RECURRENCE' | translate
+                  )
+                  }}
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <!-- <span *ngIf="classForm.controls?.recurring?.value" class="student-repeats-details">{{ 'CLASSES.REPEATS_EVERY' | translate }}</span>
+          <mat-form-field *ngIf="classForm?.controls?.recurring?.value" appearance="outline" class="example-interval-width">
+            <mat-label>{{ 'CLASSES.COUNT' | translate }}</mat-label>
+            <input type="number" matInput formControlName="repeatCount" />
+            <mat-error class="err-adjust" *ngIf="classForm.controls.repeatCount.invalid">
+              {{ getErrorMessage(classForm.controls.repeatCount, 'CLASSES.COUNT' | translate) }}
+            </mat-error>
+          </mat-form-field>
+          <mat-form-field *ngIf="classForm.controls?.recurring?.value" appearance="outline" class="example-interval-width">
+            <mat-label>{{ 'CLASSES.RECURRENCE' | translate }}</mat-label>
+            <mat-select formControlName="recurrenceEndType" (selectionChange)="onRecurrenceSelection($event.value)">
+              <mat-option *ngFor="let ins of recurrenceType" [value]="ins">{{
+                ins.name
+                }}</mat-option>
+            </mat-select>
+            <mat-error class="err-adjust" *ngIf="classForm.controls.recurrenceEndType.invalid">
+              {{
+              getErrorMessage(
+              classForm.controls.recurrenceEndType,
+              'CLASSES.RECURRENCE' | translate
+              )
+              }}
+            </mat-error>
+          </mat-form-field> -->
+            <!-- <br /> -->
+            <p *ngIf="classForm.controls?.frequency?.value === 2">{{'BATCHES.TELL_US_ABOUT_WEEK_PREFERENCE' |
+              translate}}</p>
+            <app-week-recurence *ngIf="recurringValue" [specialDays]="batchDetails" [selectedDay]="selectedDay"
+              (daySelection)="onCheckBoxSelect($event)" [class.hidden]="!enableWeekRecurrence"></app-week-recurence>
+            <!-- <mat-label *ngIf="recurringValue" class="formFieldRadioGrp"><span
+              class="repeats-end-details">{{
+              'BATCHES.ENDS' | translate
+              }}</span></mat-label>
+          <mat-radio-group *ngIf="recurringValue" class="formFieldRadioGrp" #recurrenceEndType
+            formControlName="recurrenceEndType"> -->
+            <!-- formControlName="recurrenceEnds" -->
+            <!-- <mat-radio-button class="formFieldRadioBtn" *ngFor="let rec of recurrenceEnds" [value]="rec.name"
+              (change)="onRadioButtonChange($event)">
+              {{ rec.name }}
+              <mat-form-field appearance="outline" *ngIf="enableRecuurence && rec.name===occurence.END_OF_DAY "
+                class="FormFieldHalfWidth">
+                <mat-label>{{'BATCHES.SELECT_END_DATE' | translate}}</mat-label>
+                <input matInput [min]="endDate" [matDatepicker]="picker2" formControlName="recurrenceEndDate"
+                  placeholder="Select end date" />
+                <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+                <mat-datepicker #picker2></mat-datepicker>
+              </mat-form-field>
+              <mat-form-field appearance="outline" *ngIf="enableOccurrence && rec.name===occurence.OCCURENCE_BEFORE_ENDS ">
+                <mat-label>{{ 'BATCHES.SELECT_NO_OF_OCCURRENCE' | translate }}</mat-label>
+                <mat-select formControlName="endAfterOccurrences">
+                  <mat-option *ngFor="let occ of occurrrences" [value]="occ.id">{{
+                    occ.name
+                    }}</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </mat-radio-button> -->
+
+
+
+
+            <!-- <mat-form-field  appearance="outline" *ngIf="enableRecuurence" class="example-half-width">
+              <mat-label>{{'BATCHES.SELECT_END_DATE' | translate}}</mat-label>
+              <input matInput [min]="classForm?.controls?.endDate?.value" [matDatepicker]="picker2" formControlName="recurrenceEndDate"
+                placeholder="Select end date" />
+              <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+              <mat-datepicker #picker2></mat-datepicker>
+            </mat-form-field>
+            <mat-form-field   appearance="outline" *ngIf="enableOccurrence " >
+              <mat-label>{{ 'BATCHES.SELECT_NO_OF_OCCURRENCE' | translate }}</mat-label>
+              <mat-select formControlName="endAfterOccurrences">
+                <mat-option *ngFor="let occ of occurrrences" [value]="occ.id">{{
+                  occ.name
+                  }}</mat-option>
+              </mat-select>
+            </mat-form-field> -->
+
+
+            <!-- </mat-radio-group> -->
+            <mat-label *ngIf="recurringValue" class="formFieldRadioGrp"><span class="repeats-end-details">{{
+                'BATCHES.ENDS' | translate }}</span></mat-label>
+            <mat-radio-group color="primary" *ngIf="recurringValue" class="formFieldRadioGrp"
+              formControlName="recurrenceEnds">
+              <mat-radio-button class="formFieldRadioBtn" *ngFor="let rec of recurrenceEndsData" [value]="rec.name"
+                (change)="onRadioButtonChange($event)" [checked]="selectedRecurrence === rec.name">
+                {{ rec.name }}
+              </mat-radio-button>
+              <mat-form-field appearance="outline" *ngIf="enableRecuurence" class="FormFieldHalfWidth">
+                <mat-label>{{'BATCHES.SELECT_END_DATE' | translate}}</mat-label>
+                <input matInput [min]="classForm.controls?.from?.value" [max]="termDetails?.endDate"
+                  [matDatepicker]="picker2" formControlName="endDate" placeholder="Select end date" required />
+                <mat-error class="err-adjust" *ngIf="classForm.controls.endDate.invalid">
+                  {{
+                  getErrorMessage(classForm.controls.endDate, 'BATCHES.END_DATE' | translate,'BATCHES.START_DATE' |
+                  translate,'after')
+                  }}
+                </mat-error>
+                <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+                <mat-datepicker #picker2></mat-datepicker>
+              </mat-form-field>
+              <mat-form-field appearance="outline" *ngIf="enableOccurrence" class="FormFieldHalfWidth">
+                <mat-label>{{'BATCHES.SELECT_NO_OF_OCCURRENCE' | translate}}</mat-label>
+                <input type="number" matInput formControlName="endAfterOccurrences" required
+                  (input)="verifyOccurenceChange()" />
+                <mat-error class="err-adjust" *ngIf="classForm.controls.endAfterOccurrences.invalid">
+                  {{
+                  getErrorMessage(classForm.controls.endAfterOccurrences, 'BATCHES.SELECT_NO_OF_OCCURRENCE' | translate)
+                  }}
+                </mat-error>
+                <!-- <mat-select formControlName="endAfterOccurrences">
+          <mat-option *ngFor="let occ of occurrrences" [value]="occ.id">{{ occ.name }}</mat-option>
+        </mat-select> -->
+                <!-- <mat-error class="err-adjust" *ngIf="classForm.controls.endAfterOccurrences.invalid">
+          {{
+          getErrorMessage(
+          classForm.controls.endAfterOccurrences,
+          'BATCHES.SELECT_NO_OF_OCCURRENCE' | translate
+          )
+          }}
+          </mat-error> -->
+              </mat-form-field></mat-radio-group>
+            <mat-error *ngIf="maxOccurenceError && errMsg === createBatchError.MAX_OCCURENCE_ERROR && recurringValue">{{
+              'FORM_VALIDATIONS.MAX_OCCURENCES_EXCEEDED' | translate }}</mat-error>
+            <mat-error
+              *ngIf="maxOccurenceError && errMsg === createBatchError.INVALID_MAX_OCCURENCES && recurringValue">{{
+              'FORM_VALIDATIONS.INVALID_MAX_OCCURENCES' | translate }}</mat-error>
+          </div>
+          <!--?TODO List of occurences-->
+          <app-schedule-details
+            *ngIf="selectedIndex === 2 && frequencyEnable && recurringOccurrrences && termDetails?.endDate"
+            [termEndDate]="termDetails?.endDate" [recurring]="recurringData"
+            (dateRange)="slotEndDate = $event.endDate; slotFirstDate = $event.fromDate "
+            (maxOccurenceErr)="getMaxOccurenceErr($event)" (loader)=" loader = $event "
+            (totalNoOfClassOccurrences)="totalClassesCount($event)"></app-schedule-details>
+          <div
+            *ngIf="slotFirstDate && slotEndDate"
+            class="icon-text-details">
+            <div *ngIf="!maxOccurenceError && recurringOccurrrences"><mat-icon
+                fontSet="material-icons-outlined">info</mat-icon></div>
+            <div *ngIf="!maxOccurenceError && recurringOccurrrences">
+              <span class="icon-text-intervals">{{ 'BATCHES.THE' | translate }}
+                <ng-container *ngIf="header">{{ header }}</ng-container>
+                <ng-container>{{ 'BATCHES.BATCH_WILL_START' | translate }}</ng-container>
+                <ng-container>{{ slotFirstDate | date:'MMM d, yyyy'
+                  }}</ng-container>
+                <ng-container>-</ng-container>
+                <!-- <ng-container *ngIf="classForm?.controls?.to?.value  && !recurringValue">{{
+                  classForm?.controls?.to?.value | date:'MMM d, yyyy' }}</ng-container> -->
+                <!-- <ng-container
+                  *ngIf="classForm?.controls?.endDate?.value && recurringValue && enableRecuurence">{{classForm?.controls?.endDate?.value
+                  | date:'MMM d, yyyy' }}</ng-container> -->
+                <ng-container>{{
+                  slotEndDate | date:'MMM d, yyyy' }}</ng-container> <ng-container> {{
+                  'BATCHES.IN_THE_RECURRING_INTERVAL' | translate }}</ng-container>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- <mat-dialog-actions class="bottom-stepper-align"> -->
+        <div class="steperbottom">
+          <button mat-stroked-button color="primary" matStepperPrevious class="back-btn">{{ 'BATCHES.BACK' | translate
+            }}</button>
+
+          <button [disabled]="!frequencyEnable || !recurringOccurrrences || maxOccurenceError || occurenceMinValueError"
+            mat-raised-button color="primary" class="pull-right" (click)="getDataForSummary()">
+            {{ 'BATCHES.NEXT' | translate }}
+          </button>
+        </div>
+      </form>
+      <!-- </mat-dialog-actions> -->
+    </mat-step>
+    <!-- Plans -->
+    <!-- <mat-step #discountStep [stepControl]="classForm" [completed]="discountStepEnable">
+      <form [formGroup]="classForm" class="">
+        <div class="stpebody">
+          <ng-template matStepLabel>{{ 'CLASSES.PLANS' | translate }}</ng-template>
+          <div>
+            <a class="base-price-details">{{ 'BATCHES.BASE_PRICE' | translate }} {{ classForm.controls.feePerClass.value | currency }} {{ 'BATCHES.PER_CLASS' | translate }}</a>
+          </div>
+          <div class="flexList" formArrayName="plans" *ngFor="let disc of discountArray?.controls; let i = index">
+            <div class="count-incrementAdd">
+              <span class="count">{{ i + 1 }}</span>
+            </div>
+
+            <div class="titleField" [formGroupName]="i">
+              <mat-form-field appearance="outline" class="titleFieldWidth">
+                <mat-label>{{ 'BATCHES.TITLE' | translate }}</mat-label> -->
+    <!-- <mat-select formControlName="discountPaidFor">
+                  <mat-option *ngFor="let ins of DurationData" [value]="ins.name">{{
+                    ins.name
+                    }}</mat-option>
+                </mat-select> -->
+    <!-- <input type="text" matInput formControlName="title" placeholder="" />
+                <mat-error class="err-adjust" *ngIf="
+          discountArray &&
+          discountArray.controls[i] &&
+          discountArray.controls[i].get('title')?.hasError('required')
+        ">
+                  {{ 'CLASSES.DISCOUNT_PAID_ERR' | translate }}
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="applicableBatch" [formGroupName]="i">
+              <mat-form-field appearance="outline" class="applicableBatchField">
+                <mat-label>{{ 'BATCHES.APPLICABLE_BATCHES' | translate }}</mat-label>
+                <mat-select formControlName="applicableBatchIds" multiple  >
+                  <mat-select-trigger>{{ getSelectedItems(i) }}</mat-select-trigger>
+                  <mat-option *ngFor="let item of applicapableBatchesList" [value]="item">
+                    {{item.title}}
+                  </mat-option>
+                </mat-select>
+
+              </mat-form-field>
+            </div>
+
+            <div class="discountField" [formGroupName]="i">
+              <mat-form-field appearance="outline" class="discountFieldWidth">
+                <mat-label>{{ 'CLASSES.DISCOUNT_MODE' | translate }}</mat-label>
+                <mat-select formControlName="discountType">
+                  <mat-option (click)="totalDiscount(i)" *ngFor="let discountType of discountModeData" [value]="discountType.name">{{
+                    discountType.name
+                    }}
+                  </mat-option>
+                </mat-select>
+                <mat-error class="err-adjust" *ngIf="
+          discountArray &&
+          discountArray.controls[i] &&
+          discountArray.controls[i].get('discountType')?.hasError('required')
+        ">
+                  {{ 'CLASSES.DISCOUNT_MODE_ERR' | translate }}
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="valueField" [formGroupName]="i">
+              <mat-form-field appearance="outline" class="valueFieldWidth">
+                <mat-label> {{ 'BATCHES.VALUE' | translate }}</mat-label>
+                <span *ngIf="discountArray.at(i)?.get('dollarVisible')?.value" class="dollar-sign" matPrefix>$
+                  &nbsp;</span>
+                <span *ngIf="!discountArray.at(i)?.get('dollarVisible')?.value && discountArray.controls[i].get('discountType')?.touched" class="percent-sign" matSuffix>%
+                  &nbsp;</span>
+                <input type="number" matInput formControlName="discountValue" placeholder="" />
+                <mat-error class="err-adjust" *ngIf="
+          discountArray &&
+          discountArray.controls[i] &&
+          discountArray.controls[i].get('discountValue')?.hasError('required')
+        ">
+                  {{ 'CLASSES.DISCOUNT_VALUE_ERR' | translate }}
+                </mat-error>
+              </mat-form-field>
+              <div *ngIf="discountArray.at(i).valid">
+                <span class="cur-per-class">{{totalDiscount(i) | currency}} {{ 'BATCHES.PER_CLASS' | translate }}</span>
+              </div> -->
+    <!-- <div *ngIf="discountArray.at(i).valid">$204</div> -->
+    <!-- </div>
+            <div class="currency-multiple" *ngIf="discountArray.at(i).valid && classValue !== null">
+              <p *ngIf="classValue" class="currency-classvalue">{{classValue*12 | currency}}</p>
+              <div class="multiple-sec">
+                <span class="multiple-classes">{{ totalDiscount(i) | currency }}{{ 'CLASSES.MULTIPLY' | translate }} {{ 'BATCHES.12_CLASSES' | translate }}</span>
+              </div>
+            </div>
+
+            <div>
+              <button class="buttonIcon" *ngIf="i === discountArray.length - 1" mat-icon-button
+                (click)="addDiscounts()">
+                <mat-icon class="add-course-btn">add</mat-icon>
+              </button>
+
+              <button class="buttonIcon" mat-icon-button [disabled]="discountDisableCondition()"
+                (click)="deleteDiscount(i)">
+                <mat-icon fontSet="material-icons-outlined" class="delete-btn">close</mat-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+       -->
+    <!-- <mat-dialog-actions class="bottom-stepper-align"> -->
+    <!-- <div class="steperbottom">
+          <button mat-stroked-button color="primary" matStepperPrevious class="back-btn">{{ 'BATCHES.BACK' | translate }}</button>
+          <button mat-raised-button color="primary" class="pull-right" (click)="discountStepBtn()"
+            [disabled]="!discountStepEnable">
+            {{ 'BATCHES.NEXT' | translate }}
+          </button>
+        </div>
+      </form> -->
+    <!-- </mat-dialog-actions> -->
+    <!-- </mat-step> -->
+    <!-- Summary -->
+    <mat-step #summaryStep [stepControl]="classForm">
+      <form [formGroup]="classForm" class="">
+        <div class="stpebody">
+          <ng-template matStepLabel>{{ 'BATCHES.SUMMARY' | translate }}</ng-template>
+          <ng-container *ngIf="createBatchError.ERROR_BATCH_START_DATE_NOT_VALID === errorMessage">
+            <div class="batchFrequency">
+              <mat-error class="cautionIconDetails"><mat-icon
+                  fontSet="material-icons-outlined">warning_amber</mat-icon><span
+                  class="errmsgText">{{'BATCHES.FREQUENCY_ERRORS.WARN_INFO_UNABLE_TO_CREATE_BATCH_WITH_START_DATE' | translate}}</span></mat-error>
+            </div>
+          </ng-container>
+          <ng-container *ngIf="createBatchError.ERROR_BATCH_END_DATE_NOT_VALID === errorMessage">
+            <div class="batchFrequency">
+              <mat-error class="cautionIconDetails"><mat-icon
+                  fontSet="material-icons-outlined">warning_amber</mat-icon><span
+                  class="errmsgText">{{'BATCHES.FREQUENCY_ERRORS.WARN_INFO_UNABLE_TO_CREATE_BATCH_WITH_END_DATE' | translate}}</span></mat-error>
+            </div>
+          </ng-container>
+          <app-batch-summary *ngIf="summaryData !== undefined" [summaryData]="summaryData" [instructor]="instructor"
+            [endDate]="slotEndDate" [classesCount]="totalNoOfOccurrences" [selectedDay]="selectedDay" [enableWeekRecurrence]="enableWeekRecurrence"/>
+        </div>
+
+        <!-- <mat-dialog-actions class="bottom-stepper-align"> -->
+        <div class="steperbottom">
+          <button mat-stroked-button color="primary" matStepperPrevious class="back-btn">{{ 'BATCHES.BACK' | translate
+            }}</button>
+          <button mat-raised-button color="primary" class="pull-right" (click)="createClass()">
+            {{ 'GLOBAL.CREATE' | translate }}
+          </button>
+        </div>
+      </form>
+      <!-- </mat-dialog-actions> -->
+    </mat-step>
+
+  </mat-horizontal-stepper>
+</mat-dialog-content>

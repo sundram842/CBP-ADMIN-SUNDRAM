@@ -1,0 +1,28 @@
+<h2 mat-dialog-title class="dialog-header">
+  {{ 'BATCHES.PAY_SCALE' | translate }}
+  <span class="title-text" *ngIf="data">&minus;<span class="titleHead">{{ data.code}}</span></span>
+  <a  [mat-dialog-close]><em></em><em></em></a>
+</h2>
+<mat-dialog-content>
+  <form [formGroup]="payCycleForm" class="form-class">
+      <mat-radio-group class="formFieldRadioGrp" formControlName="pay">
+        <mat-radio-button
+          class="formFieldRadioBtn"
+          *ngFor="let pay of payCycleData"
+          [value]="pay.id"
+        >
+          {{ pay.name }}
+        </mat-radio-button>
+      </mat-radio-group>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button
+    [disabled]="!payCycleForm.valid"
+    mat-raised-button
+    color="primary"
+    (click)="editPayCycle()"
+  >
+    {{ 'GLOBAL.UPDATE' | translate }}
+  </button>
+</mat-dialog-actions>

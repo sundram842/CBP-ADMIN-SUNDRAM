@@ -1,0 +1,120 @@
+<div *ngIf="loader" class="pageLoader">
+  <div class="custom-loader"></div>
+</div>
+
+<section *ngIf="studentList?.length">
+  <section class="userInputWrap"  >
+    <section class="searchwrapper">
+      <input matInput (keyup)="applyFilter($event)" placeholder="Search by Name" #input />
+      <mat-icon>search</mat-icon>
+    </section>
+    <section class="selectWrap">
+      <mat-form-field appearance="outline" class="">
+        <mat-label>{{ 'BATCHES.APPLICABLE_BATCHES' | translate }}</mat-label>
+        <mat-select [formControl]="statusControl" multiple>
+  
+          <mat-select-trigger>
+            {{statusControl.value[0]?.title| titlecase}}
+            <span *ngIf="(statusControl.value.length || 0) > 1" class="">
+              (+{{(statusControl.value.length || 0) -1}} more)
+            </span>
+          </mat-select-trigger>
+          <div class="optionWrap">
+            <mat-option *ngFor="let applicableBatch of classesList" [value]="applicableBatch">
+              {{ applicableBatch.title }}
+            </mat-option>
+          </div>
+          <div class="actionWrap">
+            <button mat-stroked-button color="primary" (click)="closeMatSelectOptions()" tabindex="-1">
+              {{'GLOBAL.CLEAR'| translate}}
+            </button>
+            <button mat-raised-button color="primary" [disabled]="disableSubmit"
+              (click)="postFilterData()">{{'GLOBAL.SUBMIT'| translate}}</button>
+          </div>
+        </mat-select>
+      </mat-form-field>
+    </section>
+  </section>
+  
+  <section class="studentListWraper"  >
+    <ng-container></ng-container>
+    
+    <div class="scrollTable mat-elevation-z8">
+      <table mat-table [dataSource]="dataSource">
+  
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef> {{'STUDENTS.STUDENT_NAME' | translate}} </th>
+          <td mat-cell *matCellDef="let element"> {{element.displayName ?? '-' | titlecase}} </td>
+        </ng-container>
+  
+        <ng-container matColumnDef="age">
+          <th mat-header-cell *matHeaderCellDef> {{'STUDENTS.AGE' | translate}}</th>
+          <td mat-cell *matCellDef="let element"> {{element.age ?? '-'}}&nbsp;<span *ngIf="element.age">{{"MEMBERS.YRS" |
+              translate}}</span></td>
+        </ng-container>
+  
+        <!-- <ng-container matColumnDef="email">
+          <th mat-header-cell *matHeaderCellDef> {{'STUDENTS.EMAIL' | translate}}</th>
+          <td mat-cell *matCellDef="let element"> {{element.email ?? '-'}} </td>
+        </ng-container> -->
+  
+        <!-- <ng-container matColumnDef="enrolledBatches">
+          <th mat-header-cell *matHeaderCellDef class="text-right">{{'STUDENTS.ENROLLED_BATCHES' | translate}}</th>
+          <td mat-cell *matCellDef="let element" class="text-right">{{element.enrolledBatchesCount}}</td>
+        </ng-container>
+   -->
+   <ng-container matColumnDef="enrolledBatches">
+    <th mat-header-cell *matHeaderCellDef >{{'STUDENTS.ENROLLED_BATCHES' | translate}}</th>
+    <td mat-cell *matCellDef="let element">{{element.enrolledBatchesCount}}</td>
+  </ng-container>
+
+        <!-- <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef> {{'STUDENTS.STATUS' | translate}} </th>
+          <td mat-cell *matCellDef="let element"> {{element.status | titlecase}} </td>
+        </ng-container> -->
+  
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef> {{"SPECIALDAY.ACTIONS"|translate}} </th>
+          <td mat-cell *matCellDef="let element">
+            <ng-container *ngIf="(rewardPermission.ADMIN_ADD_REWARDS | findIndex : permission?.actions?.reward); else noData">
+              <button
+                mat-icon-button
+                [matMenuTriggerFor]="menu"
+                (click)="$event.stopPropagation()"
+                aria-label="More actions"
+              >
+                <mat-icon fontSet="material-icons-outlined">more_vert</mat-icon>
+              </button>
+              <mat-menu #menu="matMenu" class="actionsMenu">
+                <button mat-menu-item (click)="openRewardDialog(element)">
+                  {{ 'STUDENTS.REWARD' | translate }}
+                </button>
+              </mat-menu>
+            </ng-container>
+            
+            <ng-template #noData>
+              <span class="noData"> - </span>
+            </ng-template>
+            
+          </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="displayedColumns;sticky:true;"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;" (click)="openStudentView(row.studentId)"></tr>
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell text-center noRecordsFound" colspan="4">
+            {{"BATCHES.NODATAMATCHING"|translate}}
+          </td>
+        </tr>
+      </table>
+    </div>
+   <ng-container>
+  
+  
+   </ng-container>
+   
+  </section> 
+</section>
+<section *ngIf="!studentList?.length" colspan="6">
+  <div class="noClasses">{{ 'STUDENTS.NO_STUDENTS' | translate }}</div>
+
+</section>

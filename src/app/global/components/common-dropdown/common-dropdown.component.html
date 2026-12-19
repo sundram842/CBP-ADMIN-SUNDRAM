@@ -1,0 +1,15 @@
+<mat-form-field class="filterselect active">
+  <label>{{label}}</label>
+  <mat-select [formControl]="selectCtrl" #singleSelect [multiple]="isMultiple"
+    (selectionChange)="onChange(singleSelect.value)">
+    <mat-option>
+      <ngx-mat-select-search placeholderLabel="Enter {{label}}" [toggleAllCheckboxChecked]="isChecked"
+        (toggleAll)="toggleSelectAll($event)" [showToggleAllCheckbox]="isMultiple" [formControl]="listFilterCtrl"
+        noEntriesFoundLabel="'No records found'"></ngx-mat-select-search>
+    </mat-option>
+    <mat-option value="all" *ngIf="!isMultiple">All</mat-option>
+    <mat-option *ngFor="let value of filteredList | async" [value]="getValue(value)">
+      {{getText(value) | titlecase}}
+    </mat-option>
+  </mat-select>
+</mat-form-field>

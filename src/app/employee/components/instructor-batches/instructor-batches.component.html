@@ -1,0 +1,82 @@
+<div *ngIf="loader" class="pageLoader">
+  <div class="custom-loader"></div>
+</div>
+
+<h2 mat-dialog-title  class="dialog-header">
+  <span><span class="titleHead">{{ 'BATCHES.CONFLICTING_BATCHES' | translate }}</span></span>
+      <!-- <span class="title-text">&minus;<span class="titleHead">{{ employeeData?.employeeDisplayName || '-' }}</span></span>
+      <span class="title-text">&minus;<span class="titleHead">{{ employeeData?.employeeId || '-' }}</span></span> -->
+  <a class="customclosebtn" mat-dialog-close><em></em><em></em></a>
+</h2>
+<mat-dialog-content>
+  <h5 class="sectionHeader">Conflicting Batches for {{ employeeData?.employeeDisplayName || '-' }}  ({{conlictBatchesList.length}})</h5>
+  <section class="scrollTable mat-elevation-z8" *ngIf="!enableDeactivate">
+    <table mat-table [dataSource]="dataSource">
+      <ng-container matColumnDef="class">
+        <th mat-header-cell *matHeaderCellDef>{{ 'CLASSES.BATCH' | translate }}</th>
+        <td mat-cell *matCellDef="let element">{{ element.title ?? '-' }}</td>
+      </ng-container>
+      <ng-container matColumnDef="batchCode">
+        <th mat-header-cell *matHeaderCellDef>{{ 'BATCHES.BATCH_CODE' | translate }}</th>
+        <td mat-cell *matCellDef="let element">{{ element.batchCode ?? '-' }}</td>
+      </ng-container>
+      <ng-container matColumnDef="termCode">
+        <th mat-header-cell *matHeaderCellDef>{{ 'CLASSES.TERM_CODE' | translate }}</th>
+        <td mat-cell *matCellDef="let element">{{ element.term?.code ?? '-'}}</td>
+      </ng-container>
+      <ng-container matColumnDef="enrolledList">
+        <th mat-header-cell *matHeaderCellDef>{{ 'CLASSES.ENROLLED_LIST' | translate }}</th>
+        <td mat-cell *matCellDef="let element">{{ element.studentsCount ?? '-'}}</td>
+      </ng-container>
+      <ng-container matColumnDef="classStart">
+        <th mat-header-cell *matHeaderCellDef>{{ 'CLASSES.CLASS_START' | translate }}</th>
+        <td mat-cell *matCellDef="let element"> {{  element.from | date:'MMM, dd YYYY'  }} {{ 'BATCHES.TO' | translate | lowercase }} {{element.to | date:'MMM, dd YYYY' }}</td>
+      </ng-container>
+      <ng-container matColumnDef="instructor">
+        <th mat-header-cell *matHeaderCellDef>{{ 'CLASSES.INSTRUCTOR' | translate }}</th>
+        <td mat-cell *matCellDef="let element">{{element.instructor.displayName ?? '-'}}</td>
+      </ng-container>
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>{{ 'CLASSES.STATUS' | translate }}</th>
+        <td mat-cell *matCellDef="let element"><span [ngClass]="{
+          'greenChip': element.status === BatchCancel.PUBLISHED,
+          'blueChip': element.status === BatchCancel.DRAFT,
+          'yellowChip': element.status === BatchCancel.UNPUBLISHED,
+          'orangeChip': element.status === BatchCancel.CANCELLED
+        }">{{ element.status ?? '-' }}</span></td>
+      </ng-container>
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>{{ 'SERVICE.ACTIONS' | translate }}</th>
+        <td mat-cell *matCellDef="let element">
+          <button mat-icon-button [matMenuTriggerFor]="menu" (click)="$event.stopPropagation();">
+            <mat-icon>more_vert</mat-icon>
+            <mat-menu #menu="matMenu">
+              <button mat-menu-item (click)="$event.stopPropagation();changeInstructor(element)">
+                {{ 'CLASSES.CHANGE_INSTRUCTOR' | translate }}
+              </button>
+            </mat-menu>
+          </button>
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns;sticky:true;"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell text-center noRecordsFound" colspan="8">
+          {{"BATCHES.NODATAMATCHING"|translate}}
+        </td>
+      </tr>
+    </table>
+  </section>
+  <div *ngIf="enableDeactivate">
+    <p class="infoText">{{"BATCHES.NO_CONFLICT_BATCHES_TEXT"|translate}}
+      “{{employeeData.employeeDisplayName}}”</p>
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button mat-button tabindex="-1" (click)="closeDialog()">
+    {{"BATCHES.CANCEL" | translate}}
+  </button>
+  <button [disabled]="!enableDeactivate" mat-raised-button color="primary"
+    (click)="deactivateEmployee()">{{"BATCHES.DEACTIVATE"|translate}}</button>
+</mat-dialog-actions>

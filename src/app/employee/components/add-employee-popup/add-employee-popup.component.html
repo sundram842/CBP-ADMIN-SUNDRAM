@@ -1,0 +1,447 @@
+<div *ngIf="loader" class="pageLoader">
+  <div class="custom-loader"></div>
+</div>
+
+<h2 mat-dialog-title class="dialog-header">
+  {{ (employee?.formStatus === formStatus.UPDATE ? 'EMPLOYEE.EDIT_EMPLOYEE_DETAILS' : 'PROFILE.NEW_EMPLOYEE') |
+  translate }}
+
+  <ng-container *ngIf="employee?.formStatus === formStatus.UPDATE">
+    <span class="title-text">&minus;<span class="titleHead">{{ employeeDetails?.employmentId || '-' }}</span></span>
+    <span [ngClass]="{
+      'greenChip': employeeDetails?.status === employeeStatus.ACTIVE,
+      'greyChip': employeeDetails?.status === employeeStatus.INACTIVE,
+      'orangeChip': employeeDetails?.status === employeeStatus.REGISTER
+    }">
+      {{ (employeeDetails?.status || '-') | titlecase }}
+    </span>
+  </ng-container>
+
+  <a class="customclosebtn" [mat-dialog-close]><em></em><em></em></a>
+</h2>
+
+<mat-dialog-content *ngIf="employee.formStatus === formStatus.CREATE">
+  <mat-horizontal-stepper #stepper [linear]="true" class="customstepper" (selectionChange)="getSummaryDetails(true)">
+
+    <!-- Basic details  -->
+    <mat-step [stepControl]="employeeForm" [completed]="basicDeatilsValid">
+      <form action="" [formGroup]="employeeForm">
+        <div class="stpebody">
+          <ng-template matStepLabel>{{ 'BATCHES.BASIC_DETAILS' | translate }}</ng-template>
+          <p class="title">{{'EMPLOYEE.PERSONAL_INFORMATION'| translate}}</p>
+          <div class="basicDetail">
+            <mat-form-field appearance="outline">
+              <mat-label>{{'EMPLOYEE.TITLE'| translate}}</mat-label>
+              <mat-select formControlName="title">
+                <mat-option *ngFor="let title of titles" [value]="title.title">{{title.title}}</mat-option>
+             </mat-select>
+             <mat-error  class="err-adjust" *ngIf="employeeForm.controls['title']?.invalid">
+              {{ getErrorMessage(employeeForm.controls['title'], 'EMPLOYEE.TITLE'| translate ) }}
+             </mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'PROFILE.FIRST_NAME' | translate }}</mat-label>
+            <input matInput formControlName="firstName" type="text">
+            <mat-error
+              *ngIf="employeeForm.get('firstName')?.invalid">
+              {{ getErrorMessage(employeeForm.controls.firstName, 'PROFILE.FIRST_NAME' | translate) }}
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'PROFILE.LAST_NAME' | translate }}</mat-label>
+            <input matInput formControlName="lastName" type="text">
+
+            <mat-error
+              *ngIf="employeeForm.get('lastName')?.invalid ">
+              {{ getErrorMessage(employeeForm.controls.lastName,'PROFILE.LAST_NAME' | translate ) }}
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'PROFILE.DISPLAY_NAME' | translate }}</mat-label>
+            <input matInput formControlName="displayName" type="text">
+            <mat-error
+              *ngIf="employeeForm.get('displayName')?.invalid">
+              {{ getErrorMessage(employeeForm.controls.displayName, 'PROFILE.DISPLAY_NAME' | translate) }}
+            </mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>{{'PROFILE.GENDER'|translate}}</mat-label>
+            <mat-select formControlName="gender">
+              <mat-option *ngFor="let gender of genders" [value]="gender.value">
+                {{ gender.label }}
+              </mat-option>
+            </mat-select>
+            <mat-error class="err-adjust" *ngIf="employeeForm.controls['gender'].invalid"> 
+              {{getErrorMessage(employeeForm.controls.gender,'PROFILE.GENDER'|translate )}}
+            </mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="start-date-width">
+            <mat-label>{{'EMPLOYEE.DATE_OF_BIRTH'| translate}}</mat-label>
+            <input matInput [matDatepicker]="picker3" formControlName="dob" placeholder="Start Date"
+              (click)="picker3.open()" required [max]="maxDate"/>
+            <mat-datepicker-toggle matSuffix [for]="picker3"></mat-datepicker-toggle>
+            <mat-datepicker #picker3></mat-datepicker>
+
+            <mat-error class="err-adjust" *ngIf="employeeForm.controls['dob'].invalid">
+              {{ getErrorMessage(employeeForm.controls.dob, 'EMPLOYEE.DATE_OF_BIRTH'| translate) }}
+            </mat-error>
+          </mat-form-field>
+         </div>
+         <p class="title">{{'EMPLOYEE.COMMUNICATION_INFORMATION'| translate}}</p>
+         <div class="employeeInformation">
+          <mat-form-field appearance="outline">
+            <mat-label>{{'PROFILE.EMAIL'|translate}}</mat-label>
+            <input matInput formControlName="email" type="email">
+            <mat-icon matSuffix fontSet="material-icons-outlined">email</mat-icon>
+            <mat-error
+              *ngIf="employeeForm.controls['email'].invalid">
+              {{getErrorMessage(employeeForm.controls.email, 'PROFILE.EMAIL'|translate)}}
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>{{"PROFILE.CONTACT_NUMBER"| translate}}</mat-label>
+            <input matInput formControlName="contactNumber" type="text" placeholder="(212)-443-4344">
+            <mat-icon matSuffix fontSet="material-icons-outlined">contact_phone</mat-icon>
+            <mat-error *ngIf="employeeForm.controls['contactNumber'].invalid">
+              {{getErrorMessage(employeeForm.controls.contactNumber, 'PROFILE.CONTACT_NUMBER' | translate ) }}
+            </mat-error>
+
+          </mat-form-field>
+            <div class="fullWidthAddress">
+              <mat-form-field appearance="outline">
+                <mat-label>{{'EMPLOYEE.ADDRESS/STREET'| translate}}</mat-label>
+                <textarea matInput formControlName="address1" type="text"></textarea>
+                <mat-error *ngIf="employeeForm.controls['address1'].invalid">
+                  {{ getErrorMessage(employeeForm.controls.address1, 'EMPLOYEE.ADDRESS/STREET'| translate ) }}
+                </mat-error>
+
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>{{'EMPLOYEE.APT/SUITE/FLOOR'|translate}}</mat-label>
+                <textarea matInput formControlName="address2" type="text"></textarea>
+                <mat-error *ngIf="employeeForm.controls['address2'].invalid">
+                  {{ getErrorMessage(employeeForm.controls.address2, 'EMPLOYEE.ADDRESS/STREET'| translate ) }}
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="location">
+              <mat-form-field appearance="outline">
+                <mat-label>{{'EMPLOYEE.CITY'|translate}}</mat-label>
+                <input matInput formControlName="city" type="text">
+                <mat-error *ngIf="employeeForm.controls['city'].invalid">
+                  {{getErrorMessage(employeeForm.controls.city , 'EMPLOYEE.CITY'|translate) }}
+                </mat-error>
+
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>{{'EMPLOYEE.STATE' | translate }}</mat-label>
+                <mat-select formControlName="state">
+                  <mat-option *ngFor="let state of stateOptions" [value]="state.key">{{state.value}}</mat-option>
+                </mat-select>
+                <mat-error class="err-adjust" *ngIf="employeeForm.controls['state'].invalid">
+                  {{getErrorMessage(employeeForm.controls.state, 'EMPLOYEE.STATE' | translate)}}
+                </mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>{{'EMPLOYEE.POSTAL_CODE' | translate}}</mat-label>
+                <input matInput formControlName="postalCode" type="text" min="0" (input)="preventNegative($event)">
+                <mat-error class="err-adjust" *ngIf="employeeForm.controls['postalCode'].invalid">
+                  {{ getErrorMessage(employeeForm.controls.postalCode, 'EMPLOYEE.POSTAL_CODE' | translate) }}
+                </mat-error>
+              </mat-form-field>
+            </div>
+        </div>
+      </div>
+      <div class="steperbottom">
+        <button type="button" mat-raised-button color="primary" matStepperNext class="pull-right">
+          {{ 'BATCHES.NEXT' | translate }}
+        </button>
+      </div>
+      </form>
+    </mat-step>
+    <mat-step [stepControl]="employeeForm"
+      [completed]="employeeForm.controls['role'].valid && employeeForm.controls['dateOfJoin'].valid">
+      <ng-template matStepLabel>{{'EMPLOYEE.EMPLOYE_DETAILS'| translate }}</ng-template>
+      <form action="" [formGroup]="employeeForm">
+        <div class="stpebody">
+          <div class="basicDetail">
+            <mat-form-field appearance="outline">
+              <mat-label>{{'EMPLOYEE.ROLE'| translate}}</mat-label>
+               <mat-select formControlName="role" required>
+                  <mat-option *ngFor="let role of roles" [value]="role.value" [disabled]="UserRole === role.value">{{role.label}}</mat-option>
+               </mat-select>
+               <mat-error  class="err-adjust" *ngIf="employeeForm.controls['role'].invalid">
+                {{ getErrorMessage(employeeForm.controls['role'], 'EMPLOYEE.ROLE'| translate) }}
+               </mat-error>
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="start-date-width">
+              <mat-label>{{'EMPLOYEE.DATE_OF_JOINING'| translate}}</mat-label>
+              <input matInput [matDatepicker]="picker4" formControlName="dateOfJoin" placeholder="Start Date"
+                (click)="picker4.open()" required [max]="dateOfJoinMaxDate" readonly />
+              <mat-datepicker-toggle matSuffix [for]="picker4"></mat-datepicker-toggle>
+              <mat-datepicker #picker4></mat-datepicker>
+              <mat-error class="err-adjust" *ngIf="employeeForm.controls['dateOfJoin'].invalid">
+                {{ getErrorMessage(employeeForm.controls.dateOfJoin,'EMPLOYEE.DATE_OF_JOINING'| translate ) }}
+              </mat-error>
+            </mat-form-field>
+          </div>
+        </div>
+        <div class="steperbottom">
+          <button mat-stroked-button color="primary" matStepperPrevious class="back-btn">{{ 'BATCHES.BACK' | translate
+            }}</button>
+          <button type="button" mat-raised-button color="primary" (click)="getSummaryDetails()" class="pull-right">
+            {{ 'BATCHES.NEXT' | translate }}
+          </button>
+        </div>
+      </form>
+    </mat-step>
+    <mat-step>
+      <ng-template matStepLabel>{{'EMPLOYEE.SUMMARY'|translate}}</ng-template>
+      <form [formGroup]="employeeForm">
+        <div class="stpebody">
+
+          <!--?Info Section, here this section will display for operator only-->
+          <div class="infoWrap" *ngIf="summaryData?.role !== role.TENANT_INSTRUCTOR">
+          <p>{{'EMPLOYEE.Employee_Creation_info' | translate}}</p>
+          </div>
+
+          <div class="summary-basic-details">
+            <p>{{ 'BATCHES.BASIC_DETAILS' | translate }}</p>
+          </div>
+          <div class="summary-content">
+            <div class="summary-content-left">
+              <p>{{ 'EMPLOYEE.NAME' | translate }}</p>
+            </div>
+            <div class="summary-content-right">
+              <p>{{ (summaryData?.firstName+' '+summaryData?.lastName) | titlecase }}</p>
+            </div>
+          </div>
+          <div class="summary-content">
+            <div class="summary-content-left">
+              <p>{{ 'EMPLOYEE.DISPLAYNAME' | translate }}</p>
+            </div>
+            <div class="summary-content-right">
+              <p>{{ (summaryData?.displayName | titlecase) ?? '-'}}</p>
+            </div>
+          </div>
+          <div class="summary-content">
+            <div class="summary-content-left">
+              <p>{{ 'EMPLOYEE.GENDER' | translate }}</p>
+            </div>
+            <div class="summary-content-right">
+              <p>{{ (summaryData?.gender |titlecase) ?? '-' }}</p>
+            </div>
+          </div>
+          <div class="summary-content">
+          </div>
+          <div class="summary-content">
+            <div class="summary-content-left">
+              <p>{{ 'EMPLOYEE.DATE_OF_BIRTH' | translate }}</p>
+            </div>
+            <div class="summary-content-right">
+              <p>{{( summaryData?.dob | date: 'MMM dd, yyyy') ?? '-' }}</p>
+            </div>
+          </div>
+          <div class="summary-content">
+            <div class="summary-content-left">
+              <p>{{ 'EMPLOYEE.EMAIL' | translate }}</p>
+            </div>
+            <div class="summary-content-right">
+              <p>{{ summaryData?.email ?? '-' }}</p>
+            </div>
+          </div>
+          <div class="summary-content">
+            <div class="summary-content-left">
+              <p>{{ 'EMPLOYEE.CONTACT_NUMBER' | translate }}</p>
+            </div>
+            <div class="summary-content-right">
+              <p>{{ summaryData?.contactNumber ?? '-' }}</p>
+            </div>
+          </div>
+          <div class="summary-content">
+            <div class="summary-content-left">
+              <p>{{ 'EMPLOYEE.ADDRESS' | translate }}</p>
+            </div>
+            <div class="summary-content-right">
+              <p>{{ (address | titlecase)?? '-' }}</p>
+            </div>
+          </div>
+          <div class="summary-communication-information">
+            <p>{{ 'EMPLOYEE.EMPLOYMENT_INFORMATION' | translate }}</p>
+          </div>
+          <div class="summary-content">
+            <div class="summary-content-left">
+              <p>{{ 'EMPLOYEE.ROLE' | translate }}</p>
+            </div>
+            <div class="summary-content-right">
+              <p>{{ summaryData?.role === role.TENANT_INSTRUCTOR ? ('EMPLOYEE.TEANANT_INSTRUCTOR'|translate) :
+                ('EMPLOYEE.TENANT_OPEARATOR'| translate) }}</p>
+            </div>
+          </div>
+          <div class="summary-content">
+            <div class="summary-content-left">
+              <p>{{ 'EMPLOYEE.DATE_OF_JOINING' | translate }}</p>
+            </div>
+            <div class="summary-content-right">
+              <p>{{ (summaryData?.dateOfJoin | date: 'MMM dd, yyyy') ?? '-' }}</p>
+            </div>
+          </div>
+        </div>
+        <div class="steperbottom">
+          <button mat-stroked-button color="primary" matStepperPrevious class="back-btn">{{ 'BATCHES.BACK' | translate
+            }}</button>
+          <button mat-raised-button color="primary" (click)="addEmployee()" class="pull-right">
+            {{ 'EMPLOYEE.ADD' | translate }}
+          </button>
+        </div>
+      </form>
+    </mat-step>
+  </mat-horizontal-stepper>
+</mat-dialog-content>
+<form [formGroup]="employeeForm" *ngIf="employee.formStatus === formStatus.UPDATE && !loader"
+  (ngSubmit)="updateEmployee()">
+  <mat-dialog-content>
+    <p class="title">{{'EMPLOYEE.PERSONAL_INFORMATION'| translate}}</p>
+    <div class="basicDetail">
+      <mat-form-field appearance="outline">
+        <mat-label>{{'EMPLOYEE.TITLE'| translate}}</mat-label>
+        <mat-select formControlName="title">
+          <mat-option *ngFor="let title of titles" [value]="title.title">{{title.title}}</mat-option>
+        </mat-select>
+        <mat-error class="err-adjust" *ngIf="employeeForm.controls?.['title']?.invalid">
+          {{ getErrorMessage(employeeForm.controls['title'], 'EMPLOYEE.TITLE'| translate ) }}
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'PROFILE.FIRST_NAME' | translate }}</mat-label>
+        <input matInput formControlName="firstName" type="text">
+        <mat-error *ngIf="employeeForm.get('firstName')?.invalid">
+          {{ getErrorMessage(employeeForm.controls.firstName, 'PROFILE.FIRST_NAME' | translate) }}
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'PROFILE.LAST_NAME' | translate }}</mat-label>
+        <input matInput formControlName="lastName" type="text">
+
+        <mat-error *ngIf="employeeForm.get('lastName')?.invalid ">
+          {{ getErrorMessage(employeeForm.controls.lastName,'PROFILE.LAST_NAME' | translate ) }}
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'PROFILE.DISPLAY_NAME' | translate }}</mat-label>
+        <input matInput formControlName="displayName" type="text">
+        <mat-error *ngIf="employeeForm.get('displayName')?.invalid">
+          {{ getErrorMessage(employeeForm.controls.displayName, 'PROFILE.DISPLAY_NAME' | translate) }}
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>{{'PROFILE.GENDER'|translate}}</mat-label>
+        <mat-select formControlName="gender">
+          <mat-option *ngFor="let gender of genders" [value]="gender.value">
+            {{ gender.label }}
+          </mat-option>
+        </mat-select>
+        <mat-error class="err-adjust" *ngIf="employeeForm.controls?.['gender']?.hasError('required')"> {{
+          'FORM_VALIDATIONS.REQUIRED' |
+          translate:{ name: 'PROFILE.GENDER' | translate } }}</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="start-date-width">
+        <mat-label>{{'EMPLOYEE.DATE_OF_BIRTH'| translate}}</mat-label>
+        <input matInput [matDatepicker]="picker3" formControlName="dob" placeholder="Start Date"
+          (click)="picker3.open()" required [max]="maxDate" readonly />
+        <mat-datepicker-toggle matSuffix [for]="picker3"></mat-datepicker-toggle>
+        <mat-datepicker #picker3></mat-datepicker>
+        <mat-error class="err-adjust" *ngIf="employeeForm.controls['dob'].hasError('required')">
+          {{ 'FORM_VALIDATIONS.REQUIRED' | translate:{ name: 'EMPLOYEE.DATE_OF_BIRTH'| translate } }}
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="start-date-width">
+        <mat-label>{{'EMPLOYEE.DATE_OF_JOINING'| translate}}</mat-label>
+        <input matInput [matDatepicker]="picker4" formControlName="dateOfJoin" placeholder="Start Date"
+          (click)="picker4.open()" required [max]="dateOfJoinMaxDate" readonly />
+        <mat-datepicker-toggle matSuffix [for]="picker4"></mat-datepicker-toggle>
+        <mat-datepicker #picker4></mat-datepicker>
+        <mat-error class="err-adjust" *ngIf="employeeForm.controls['dateOfJoin'].invalid">
+          {{ getErrorMessage(employeeForm.controls.dateOfJoin,'EMPLOYEE.DATE_OF_JOINING'| translate ) }}
+        </mat-error>
+      </mat-form-field>
+    </div>
+    <p class="title">{{'EMPLOYEE.COMMUNICATION_INFORMATION'| translate}}</p>
+    <div class="employeeInformation">
+      <mat-form-field appearance="outline">
+        <mat-label>{{'PROFILE.EMAIL'|translate}}</mat-label>
+        <input matInput formControlName="email" type="email">
+        <mat-icon matSuffix fontSet="material-icons-outlined">email</mat-icon>
+        <mat-error *ngIf="employeeForm.controls['email'].invalid">
+          {{getErrorMessage(employeeForm.controls.email, 'PROFILE.EMAIL'|translate)}}
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>{{"PROFILE.CONTACT_NUMBER"| translate}}</mat-label>
+        <input matInput formControlName="contactNumber" type="text" placeholder="(212)-443-4344">
+        <mat-icon matSuffix fontSet="material-icons-outlined">contact_phone</mat-icon>
+        <mat-error *ngIf="employeeForm.controls['contactNumber'].invalid">
+          {{getErrorMessage(employeeForm.controls.contactNumber, 'PROFILE.CONTACT_NUMBER' | translate ) }}
+        </mat-error>
+
+      </mat-form-field>
+      <div class="fullWidthAddress">
+        <mat-form-field appearance="outline">
+          <mat-label>{{'EMPLOYEE.ADDRESS/STREET'| translate}}</mat-label>
+          <textarea matInput formControlName="address1" type="text"></textarea>
+          <mat-error *ngIf="employeeForm.controls['address1'].invalid">
+            {{ getErrorMessage(employeeForm.controls.address1, 'EMPLOYEE.ADDRESS/STREET'| translate ) }}
+          </mat-error>
+
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>{{'EMPLOYEE.APT/SUITE/FLOOR'|translate}}</mat-label>
+          <textarea matInput formControlName="address2" type="text"></textarea>
+          <mat-error *ngIf="employeeForm.controls['address2'].invalid">
+            {{ getErrorMessage(employeeForm.controls.address2, 'EMPLOYEE.ADDRESS/STREET'| translate ) }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="location">
+        <mat-form-field appearance="outline">
+          <mat-label>{{'EMPLOYEE.CITY'|translate}}</mat-label>
+          <input matInput formControlName="city" type="text">
+          <mat-error *ngIf="employeeForm.controls['city'].invalid">
+            {{getErrorMessage(employeeForm.controls.city , 'EMPLOYEE.CITY'|translate) }}
+          </mat-error>
+
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>{{'EMPLOYEE.STATE' | translate }}</mat-label>
+          <mat-select formControlName="state">
+            <mat-option *ngFor="let state of stateOptions" [value]="state.key">{{state.value}}</mat-option>
+          </mat-select>
+          <mat-error class="err-adjust" *ngIf="employeeForm.controls['state'].invalid">
+            {{getErrorMessage(employeeForm.controls.state, 'EMPLOYEE.STATE' | translate)}}
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>{{'EMPLOYEE.POSTAL_CODE'|translate}}</mat-label>
+          <input matInput formControlName="postalCode" type="text">
+          <mat-error class="err-adjust" *ngIf="employeeForm.controls['postalCode'].invalid">
+            {{getErrorMessage(employeeForm.controls.postalCode, 'EMPLOYEE.POSTAL_CODE'|translate) }}
+          </mat-error>
+
+
+        </mat-form-field>
+      </div>
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button type="submit" mat-raised-button color="primary" [disabled]="!employeeForm.valid">{{'PROFILE.UPDATE' |
+      translate}}</button>
+  </mat-dialog-actions>
+</form>

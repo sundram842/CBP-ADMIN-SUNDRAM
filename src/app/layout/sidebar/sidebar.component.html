@@ -1,0 +1,77 @@
+<section class="leftsidebar">
+  <mat-accordion class="menunav">
+    <div class="module" [routerLinkActive]="'active'">
+      <div class="sectionHeader">{{'DASHBOARD.SERVICES' | translate}}</div>
+      <mat-expansion-panel [disabled]="true">
+        <mat-expansion-panel-header [collapsedHeight]="'20px'" [expandedHeight]="'48px'">
+          <mat-panel-title class="catalog_menu menuIcon">
+            <a routerLink="/terms" routerLinkActive="current">
+              <span>{{'BATCHES.TERMS' | translate}}</span>
+            </a>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+      </mat-expansion-panel>
+      <mat-expansion-panel [disabled]="true">
+        <mat-expansion-panel-header [collapsedHeight]="'20px'" [expandedHeight]="'48px'">
+          <mat-panel-title class="catalog_menu menuIcon">
+            <a routerLink="/batches" routerLinkActive="current">
+              <span>{{'BATCHES.BATCHES' | translate}}</span>
+            </a>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+      </mat-expansion-panel>
+      <mat-expansion-panel [disabled]="true">
+        <mat-expansion-panel-header [collapsedHeight]="'20px'" [expandedHeight]="'48px'">
+          <mat-panel-title class="catalog_menu menuIcon">
+            <a routerLink="/classes" routerLinkActive="current">
+              <span>{{'BATCHES.CLASSES' | translate}}</span>
+            </a>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+      </mat-expansion-panel>
+      <mat-expansion-panel [disabled]="true">
+        <mat-expansion-panel-header [collapsedHeight]="'20px'" [expandedHeight]="'48px'">
+          <mat-panel-title class="catalog_menu menuIcon">
+            <a routerLink="/special-days" routerLinkActive="current">
+              <span>{{'BATCHES.SPECIAL_DAYS' | translate}}</span>
+            </a>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+      </mat-expansion-panel>
+      <!-- <mat-expansion-panel [disabled]="true">
+        <mat-expansion-panel-header [collapsedHeight]="'20px'" [expandedHeight]="'48px'">
+          <mat-panel-title class="catalog_menu menuIcon">
+            <a routerLink="/leave-requests" routerLinkActive="current">
+              <span>{{'BATCHES.LEAVE_REQUESTS' | translate}}</span>
+            </a>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+      </mat-expansion-panel> -->
+    </div>
+    <div class="module"[routerLinkActive]="'active'">
+      <div class="sectionHeader">{{'DASHBOARD.MANAGE_ENTITIES' | translate}}</div>
+      <mat-expansion-panel [disabled]="true" *ngIf="loginRole !== roles.TENANT_INSTRUCTOR">
+        <mat-expansion-panel-header [collapsedHeight]="'20px'" [expandedHeight]="'48px'">
+          <mat-panel-title class="catalog_menu menuIcon">
+            <a routerLink="/employees" routerLinkActive="current">
+              <span>{{'EMPLOYEE.EMPLOYEES' | translate}}</span>
+            </a>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+      </mat-expansion-panel>
+      <mat-expansion-panel [disabled]="true">
+        <mat-expansion-panel-header [collapsedHeight]="'20px'" [expandedHeight]="'48px'">
+          <mat-panel-title class="catalog_menu menuIcon">
+            <a routerLink="/student" routerLinkActive="current">
+              <span>{{'DASHBOARD.Students' | translate}}</span>
+            </a>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+      </mat-expansion-panel>
+    </div>
+  </mat-accordion>
+
+  <div class="fixedfooter" (click)="changeLocation()">
+    <div class="locationWrap"><span><mat-icon fontSet="material-icons-outlined">location_on</mat-icon><span>{{locationDisplayName}}</span></span><mat-icon >chevron_right</mat-icon></div>
+  </div>
+</section>

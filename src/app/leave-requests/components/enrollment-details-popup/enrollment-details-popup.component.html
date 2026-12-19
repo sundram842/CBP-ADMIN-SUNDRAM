@@ -1,0 +1,21 @@
+<h2 mat-dialog-title>
+    <!--?Enrolled Class Title/name-->
+    <span class="title">Bollywood on Tuesday</span>
+    <!--?Term Title/name-->
+    <span class="subTitle">&nbsp;&minus;&nbsp;Term03</span>
+    <a [mat-dialog-close]><em></em><em></em></a>
+</h2>
+<mat-dialog-content>
+    <!--?Basic Details Two Coloumn Layout-->
+    <section class="basicDetailsSec">
+        <p class="sectionHeader"> Basic Details</p>
+        <div class='appointmentDetails' *ngFor="let detail of details">
+            <div class='labels'>
+                <p>{{ detail.label }}</p>
+            </div>
+            <div class="contentPart">
+                <p>{{ detail.value }}</p>
+            </div>
+        </div>
+    </section>
+</mat-dialog-content>

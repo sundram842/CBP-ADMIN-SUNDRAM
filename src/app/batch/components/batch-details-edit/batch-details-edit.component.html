@@ -1,0 +1,51 @@
+<h2 mat-dialog-title>
+  {{ 'BATCHES.EDIT_DETAILS' | translate }}
+  <span *ngIf="data?.title" class="title-text">&minus;<span class="titleHead">{{data?.title}}</span></span>
+  <a [mat-dialog-close]><em></em><em></em></a>
+</h2>
+<form [formGroup]="classDetailsEditForm" (ngSubmit)="updateBatch()">
+  <mat-dialog-content>
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'BATCHES.TITLE' | translate }}</mat-label>
+      <input matInput formControlName="title" required />
+      <mat-error class="err-adjust" *ngIf="classDetailsEditForm.controls.title.invalid">
+        {{
+        getErrorMessage(classDetailsEditForm.controls.title, 'BATCHES.TITLE' | translate)
+        }}
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'BATCHES.NOTE' | translate }}</mat-label>
+      <textarea matInput formControlName="description"></textarea>
+      <mat-error class="err-adjust" *ngIf="editFormCnt['description'].hasError('required')">
+        {{'BATCHES.DESCRIPTION' | translate}}
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>{{'CLASSES.MAX_STUDENTS' | translate}}</mat-label>
+      <input type="number" matInput formControlName="maxCapacity" required />
+      <mat-error class="err-adjust" *ngIf="editFormCnt['maxCapacity'].invalid">
+        {{
+        getErrorMessage(
+          classDetailsEditForm.controls.maxCapacity,
+        'CLASSES.MAX_STUDENTS' | translate
+        )
+        }}
+      </mat-error>
+      <mat-error class="err-adjust" *ngIf="!editFormCnt['maxCapacity'].hasError('required') && editFormCnt['maxCapacity'].hasError('lessValue')">
+        {{'BATCHES.ERROR.PREVIOUS_VALUE_ERROR'| translate}}
+      </mat-error>
+    </mat-form-field>
+  </mat-dialog-content>
+  <div class="icon-text-details">
+    <div><mat-icon fontSet="material-icons-outlined">info</mat-icon></div>
+    <div><span class="icon-text-intervals">
+     {{'BATCHES.EDIT_BASIC_INFO_TEXT'| translate : {value : this.batchDetails?.maxCapacity} }}
+    </span></div>
+    
+  </div>
+  <mat-dialog-actions align="end">
+    <button mat-raised-button type="submit" color="primary" [disabled]="!updateEnable">{{ 'BATCHES.UPDATE' | translate
+      }}</button>
+  </mat-dialog-actions>
+</form>

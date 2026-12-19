@@ -1,0 +1,86 @@
+<div *ngIf="loader" class="pageLoader">
+  <div class="custom-loader"></div>
+</div>
+<div class="employeeDetailsContainer">
+  <div class="employeeDetailsWrapper">
+    <p class="basicDetails">{{ 'EMPLOYEE.EMP_BASIC_DETAILS' | translate }}</p>
+
+    <div class="employeeSummaryDetails">
+      <p class="titleText">{{ 'EMPLOYEE.NAME' | translate }}</p>
+      <p class="titleContent zeromargin">
+        {{ (employeeDetails?.firstName ? (employeeDetails?.firstName | titlecase) : '-') + ' ' +
+        (employeeDetails?.lastName ?? '') | titlecase }}
+      </p>
+    </div>
+    <div class="employeeSummaryDetails">
+      <p class="titleText">{{ 'EMPLOYEE.EMPLOYEMENT_ID' | translate }}</p>
+      <p class="titleContent zeromargin">{{employeeDetails?.employmentId ?? '-'}}</p>
+    </div>
+    <div class="employeeSummaryDetails">
+      <p class="titleText">{{ 'EMPLOYEE.DISPLAY_NAME' | translate }}</p>
+      <p class="titleContent zeromargin">{{(employeeDetails?.displayName ?? '-') | titlecase}}</p>
+    </div>
+    <div class="employeeSummaryDetails">
+      <p class="titleText">{{ 'EMPLOYEE.GENDER' | translate }}</p>
+      <p class="titleContent zeromargin">
+        {{employeeDetails?.gender | titlecase}}
+      </p>
+    </div>
+    <div class="employeeSummaryDetails">
+      <p class="titleText">{{ 'EMPLOYEE.DATE_OF_BIRTH' | translate }}</p>
+      <p class="titleContent zeromargin">{{employeeDetails?.dob | date: 'MMM dd, yyyy'}}</p>
+    </div>
+    <div class="employeeSummaryDetails">
+      <p class="titleText">{{ 'EMPLOYEE.EMAIL' | translate }}</p>
+      <p class="titleContent zeromargin">{{employeeDetails?.email ?? '-'}}</p>
+    </div>
+    <div class="employeeSummaryDetails">
+      <p class="titleText">{{ 'EMPLOYEE.CONTACT_NO' | translate }}</p>
+      <p class="titleContent zeromargin">{{employeeDetails?.contactNumber ?? '-'}}</p>
+    </div>
+    <div class="employeeSummaryDetails">
+      <p class="titleText">{{ 'EMPLOYEE.ADDRESS' | translate }}</p>
+      <p class="titleContent zeromargin">{{employeeDetails?.fullAddress?.locationFullName ?? '-'}}</p>
+    </div>
+    <div>
+      <div class="employeeSummaryDetails">
+        <p class="titleText">{{ 'EMPLOYEE.ROLE' | translate }}</p>
+        <p class="titleContent zeromargin"> {{employeeDetails?.role ? ('EMPLOYEE.' + employeeDetails?.role| translate) :
+          '-'}} </p>
+      </div>
+      <div class="employeeSummaryDetails">
+        <p class="titleText">{{ 'EMPLOYEE.DATE_OF_JOINING' | translate }}</p>
+        <p class="titleContent zeromargin">
+          {{(employeeDetails?.doj | date: 'MMM dd, yyyy') ?? '-'}}
+        </p>
+      </div>
+    </div>
+  </div>
+  <button mat-button class="add-btn-details" (click)="editBasicDetails()" color="primary">
+    <span>{{"GLOBAL.EDIT"| translate}}</span>
+  </button>
+</div>
+<div class="employeeDetailsContainer" *ngIf="employeeDetails?.role !== employeeRole.TENANT_INSTRUCTOR">
+  <div class="employeeDetailsWrapper">
+    <p class="basicDetails">{{ 'EMPLOYEE.ASSIGNED_LOCATIONS' | translate }}</p>
+    <div class="employeeSummaryDetails employeeText">
+      <ng-container *ngIf="employeeDetails?.employeeLocations?.length; else noLocations">
+        <p class="titleText">{{ 'EMPLOYEE.LOCATION' | translate }}</p>
+        <div class="titleContent">
+          <ul>
+            <li *ngFor="let location  of employeeDetails?.employeeLocations">
+              {{location.displayName.toLocaleLowerCase() | titlecase}}
+            </li>
+          </ul>
+        </div>
+      </ng-container>
+      <ng-template #noLocations>
+        <p>{{'EMPLOYEE.NO_LOCATIONS'| translate}}</p>
+      </ng-template>
+    </div>
+  </div>
+  <button [disabled]="employeeDetails?.status=== employeeStatusEnum?.REGISTER" class="add-btn-details"
+    (click)="assignLocation()" mat-button color="primary">
+    <span>{{"EMPLOYEE.MANAGE"| translate}}</span>
+  </button>
+</div>

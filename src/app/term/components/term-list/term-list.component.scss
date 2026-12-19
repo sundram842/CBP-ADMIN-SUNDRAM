@@ -1,0 +1,105 @@
+table {
+  width: 100%;
+}
+
+.mat-mdc-form-field {
+  font-size: 14px;
+  width: 100%;
+}
+
+td,
+th {
+  width: 20%;
+}
+.scrollTable {
+  width: 100%;
+  max-height: calc(100vh - 220px);
+  overflow: auto;
+  margin-bottom: 20px;
+  & table {
+    width: 100%;
+    table-layout: fixed;
+    background-color: var(--color1);
+    & th {
+      font-size: 12px;
+      font-weight: 400;
+      background-color: var(--color1);
+      color: var(--color12);
+      pointer-events: none;
+    }
+    tr {
+      cursor: pointer;
+      &:hover:not(th) {
+        background-color: var(--color5);
+      }
+    }
+    .status {
+      text-align: center !important;
+    }
+  }
+}
+.addBtn {
+  color: var(--color1);
+}
+.batch-width {
+  text-align: left;
+}
+.batch-count {
+  padding-left: 50px !important;
+}
+.mat-btn-toggle-grp-details {
+  & .mat-btn-toggle-grp {
+    width: 65%;
+    display: flex;
+    justify-content: space-between;
+    & .toggle-btn-grp-sec {
+      & .list-grid-btn {
+        width: 15%;
+        & .mat-button-toggle-group {
+          border-radius: 4px;
+          & .mat-button-toggle {
+            & .mat-icon {
+              font-size: 20px;
+              height: auto;
+              width: auto;
+            }
+          }
+        }
+      }
+      & .day-week-btn {
+        width: 15%;
+        & .mat-button-toggle-group {
+          border-radius: 4px;
+          & .mat-button-toggle {
+            & .mat-icon {
+              font-size: 20px;
+              height: auto;
+              width: auto;
+            }
+          }
+        }
+      }
+    }
+    & .date-range {
+      width: 37%;
+      & h3 {
+        display: flex;
+        color: var(--color10);
+        font-size: 24px;
+        font-weight: 600;
+        & mat-icon {
+          color: var(--primary-color);
+          cursor: pointer;
+          font-size: 30px;
+          width: 30px;
+          height: 30px;
+        }
+      }
+    }
+  }
+}
+.custmloader {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}

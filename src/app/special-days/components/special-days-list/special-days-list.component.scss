@@ -1,0 +1,11 @@
+.noRecordsFound {
+  padding: 16px;
+  min-height: 48px;
+  &:hover {
+    pointer-events: none;
+    cursor: default;
+  }
+}
+.noData {
+  padding-left: 20px;
+}

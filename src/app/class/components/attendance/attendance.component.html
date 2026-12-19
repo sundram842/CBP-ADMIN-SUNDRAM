@@ -1,0 +1,41 @@
+<div *ngIf="loader" class="pageLoader">
+  <div class="custom-loader"></div>
+</div>
+    <!-- <div class="add-new-student">
+      <button class="add-btn-details" (click)="assignStudents()">
+        <mat-icon>add</mat-icon>
+        <span>{{'ATTENDANCE.ADD_STUDENT' | translate}}</span>
+      </button>
+    </div> -->
+    <section class="attendance scrollTable">
+      <div class="student-details">
+        <div class="student stu-sec">{{'ATTENDANCE.STUDENT' | translate}} {{'ATTENDANCE.MARKED_ATTENDANCE'| translate : {attendance: classAttendance?.length ?? 0, classStudents: classStudents?.length ?? 0} }}</div>
+        <div class="student student-attend">
+          <div class="prsnt-sec">{{'ATTENDANCE.PRESENT' | translate}}</div>
+        <div class="abs-sec">{{'ATTENDANCE.ABSENT' | translate}}</div>
+        </div>
+      </div>
+      <div *ngIf="(!classStudents || !classStudents?.length) && !loader" class="noClassesWrap">{{ 'CLASSES.NO_EXPECTED_STUDENTS' | translate }}</div>
+      <ul *ngIf="classStudents">
+        <li *ngFor="let student of classStudents" class="student-list">
+          <div class="student-name">
+            <img src="../../../../assets/images/Count.jpg" />
+            <span class="student-display-name" (click)="openStudentView(student.id)">{{ student.displayName }}
+            </span>
+            <span class="yellowChip" *ngIf="student?.source === studentSource.TRIAL">{{'ATTENDANCE.TRIAL_CLASS'| translate}}</span>
+          </div> 
+          <mat-radio-group class="radio-btn-grp" aria-label="Select an option" [value]="student.attendanceStatus" (change)="saveAttendance($event,student)">
+            
+              <mat-radio-button class="radio-present" value="present" [disabled]="classDetails.instructor?.id !== permission.userId && !(classPermission.ADMIN_UPDATE_STUDENT_ATTENDANCE | findIndex : permission?.actions?.class)"></mat-radio-button>
+              
+            
+            
+              <mat-radio-button class="radio-absent" value="absent" [disabled]="classDetails.instructor?.id !== permission.userId && !(classPermission.ADMIN_UPDATE_STUDENT_ATTENDANCE | findIndex : permission?.actions?.class)"></mat-radio-button>
+          
+          </mat-radio-group>
+        </li>
+      </ul>
+    </section>
+    <div class="attendanceWrap actionWrap" *ngIf="classDetails?.isTrial && currentDate <= classDate">
+      <button mat-fab color="primary" (click)="addStudent()"><mat-icon>add</mat-icon></button>
+    </div>
